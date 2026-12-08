@@ -16,9 +16,10 @@ from dataclasses import replace
 
 import numpy as np
 
-import mpc_foc_sim as sim
+import ctrl_foc_mpc as ca
+import vehicle as veh
 
-OUT = sim.OUT_DIR
+OUT = veh.OUT_DIR
 PROP_DIAMETER_MM = 65.0
 
 
@@ -29,15 +30,15 @@ def tip_gap_mm(arm_mm: float) -> float:
 
 def evaluate(cfg, arm_mm=None, duration=8.0, scenario="disturb"):
     t0 = time.perf_counter()
-    quad = sim.Sim(cfg, arm_mm=arm_mm)
+    quad = veh.Sim(cfg, ca.FOCMPCController(cfg), arm_mm=arm_mm)
     log = quad.run(scenario, duration=duration)
-    metrics = sim.compute_metrics(log)
+    metrics = veh.compute_metrics(log)
 
     # 设计裕度：最大滚转力矩（保持总推力时单侧到 0、另一侧到 Tmax）
     M = np.zeros((quad.model.nv, quad.model.nv))
-    sim.mujoco.mj_fullM(quad.model, M, quad.data.qM)
+    veh.mujoco.mj_fullM(quad.model, M, quad.data.qM)
     ixx = float(M[3, 3])
-    arm = abs(float(quad.model.body_pos[sim.body_id(quad.model, "motor0")][0]))
+    arm = abs(float(quad.model.body_pos[veh.body_id(quad.model, "motor0")][0]))
     metrics["roll_accel_max"] = 2.0 * arm * quad.thrust_max / max(ixx, 1e-12)
     metrics["wall_s"] = time.perf_counter() - t0
     metrics["tip_gap_mm"] = (tip_gap_mm(arm_mm) if arm_mm is not None
@@ -69,7 +70,7 @@ def main():
         return
 
     duration = 6.0 if args.quick else 8.0
-    base = sim.Config()
+    base = veh.Config()
     if args.quick:
         base = replace(base, horizon=12, mpc_iters=90)
 

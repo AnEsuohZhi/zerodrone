@@ -1,143 +1,104 @@
-# zerodrone — 110mm PCB 机架四旋翼
+# zerodrone — 110mm 双方案四旋翼（A: FOC+MPC / B: ESC+PID）
 
-110mm 对角轴距、2.5 英寸桨、2S–3S 的一体化 PCB 机架四旋翼。控制栈：
+两个**平行**项目，共享同一架 110mm True-X 机体、2.5 英寸桨、2S–3S 电池和 MuJoCo 模型：
 
+- **A — FOC + MPC**：H7 直驱 4 路 FOC（电感编码器 + 相电流），50–100 Hz 带约束 MPC，
+  目标低速精确力矩/抗饱和。
+- **B — 无感 ESC + 串级 PID**：DShot600 + 15–20 A 四合一电调，无编码器/相电流，
+  作为先飞兜底和 A 的对照组。
+
+## 当前状态（2026-12-09）
+
+| 项 | 状态 |
+|---|---|
+| 共享机体 YAML + MuJoCo 模型 | 完成，140 g / 110 mm |
+| A/B 控制器拆分 + 同机对标 | 完成，14 个测试通过 |
+| 4 层板框/孔位/IMU 槽/编码器避让几何 | A/B SVG+JSON 已生成；KiCad 闭合轮廓待 pcbnew |
+| A/B 固件 C 代码 | 未开始；`fw_*/README.md` 只有接口/任务预算 |
+| A/B 原理图/PCB | 未开始；`kicad-cli` 未安装 |
+| BOM | 受控模板；料号/封装待核对，**禁止下单** |
+| 下一步 | 先打样 B，验证机架/振动/散热；A 等 B 数据后再打板 |
+
+## 目录
+
+```text
+AGENTS.md                 双方案规范、红线、频率预算、当前状态
+shared/
+  airframe_110mm.yaml     共享物理参数
+  gen_outline_110mm.py    板框/孔位/IMU 槽/编码器避让几何
+  out/outline_A.*          A 变体预览 + 几何 JSON
+  out/outline_B.*          B 变体预览 + 几何 JSON
+sim/
+  drone_110mm.xml         共享 MJCF
+  vehicle.py              共享被控对象/气动/传感器/混控/姿态/功耗/调度
+  ctrl_foc_mpc.py         A：MPC + FOC + 编码器
+  ctrl_esc_pid.py         B：PID + DShot ESC + 陀螺低通
+  benchmark_ab.py         一键 A/B 对标
+  sweep_params.py         轴距/转速/倾角设计扫描（额外分析）
+  test_sim.py             14 个测试
+fw_a_foc_mpc/             20k FOC / 1k 姿态 / 50–100 Hz MPC 接口与预算
+fw_b_esc_pid/             DShot / 串级 PID / Betaflight 兜底说明
+hw_a_foc_mpc/             A 原理图/PCB 约束
+hw_b_esc_pid/             B 原理图/PCB 约束
+bom/                      bom_a.csv / bom_b.csv / bom_compare.md
 ```
-位置/轨迹 MPC (50 Hz，带倾角/推力约束)
-        ↓ 推力矢量 + 偏航
-姿态/角速度环 (1 kHz) → 混控（总推力优先的饱和处理）
-        ↓ 四路推力
-FOC 转速/力矩内环 (5 kHz 等效，含母线电压/电流/力矩限幅、编码器量化)
-        ↓
-MuJoCo 刚体 + 气动模型 (T = k_f·ω², Q = k_m·ω²)
+
+## 快速开始
+
+Windows 下 `vehicle.py` 会自动把非法的 `MUJOCO_GL=egl` 改为 `disable`，无需手动设置。
+
+```powershell
+py -3 -m pytest sim -q
+py -3 sim/benchmark_ab.py
+py -3 sim/sweep_params.py
+py -3 shared/gen_outline_110mm.py --variant A --check
+py -3 shared/gen_outline_110mm.py --variant B --check
 ```
 
-方案 B 变体：位置 PID (50 Hz) → 姿态 PD (1 kHz) → 混控 → **DShot 无感 ESC**
-（2 ms 传输延迟 + 3 ms 转速跟踪 + 250 Hz 陀螺低通）。两套方案共享同一架模型和同一套执行器限幅。
+产物：
 
-阶段 1 的目标是**在画板之前**把轴距、推重比、倾角预算、控制频率和饱和行为定下来。
-当前模型参数是 2.5 寸 / 1103 电机 / 2S 450mAh 的典型估算值，**不是最终 BOM 参数**。
+- `sim/out/benchmark_ab.csv` / `.png`：悬停、阶跃、阵风 × A/B。
+- `sim/out/sweep.csv` / `.png`：设计扫描。
+- `shared/out/outline_A|B.svg` / `.json`：板框预览与几何基准。
 
----
+## A/B 对标结果（同机、同限幅）
 
-## 阶段 1 状态（2026-12-08）：完成
-
-### 验证结果（`sim/out/metrics.csv`）
-
-| 场景 | 3D RMSE | 最大倾角 | 备注 |
-|------|---------|----------|------|
-| 悬停/起飞 0.5→1.0 m | 26 mm | 6.5° / 35° | 1.5 s 内姿态收敛 |
-| 0.4 m 横向阶跃 | 26 mm | 18.2° / 35° | 调节 0.73 s，超调 7 mm |
-| 圆轨迹 R=0.4 m + 高度正弦 | 18 mm | 6.4° / 35° | 速度 0.31 m/s |
-| 0.8 N 侧风（MPC） | 67 mm | 34.7° / 35° | 最大偏移 0.278 m，1.39 s 恢复 |
-| 0.8 N 侧风（PD 基线） | 92 mm | 29.5° / 35° | 最大偏移 0.339 m，1.74 s 恢复 |
-
-MPC 平均求解 0.5–1.1 ms（Python/NumPy，20 步时域），本机最坏约 4.8 ms；离 20 ms 控制周期仍有 4× 余量。
-这些数字用于**相对比较**，不代表 MCU 上的最终耗时。
-
-> 注：本表的“PD 基线”与 A 共用 FOC 内环，只用于单独比较 MPC/PID 控制律；
-> 下面 A/B 表中的 B 是**无感 ESC 内环**，两者不是同一个东西。
-
-### 参数扫描结论（`sim/out/sweep.csv`, `sweep.png`）
-
-- **轴距 100–120 mm**：0.8 N 侧风响应几乎不变（最大偏移 0.277–0.279 m），说明该量级下控制受**倾角约束**而非滚转力矩限制。
-  100 mm 的叶尖间隙只有 5.7 mm，110 mm 为 12.8 mm，120 mm 为 19.9 mm；滚转加速度上限在 105 mm 附近见顶（约 1287 rad/s²），更长的臂开始被惯量抵消。
-  **110 mm 是“间隙足够、控制不吃亏”的折中点**。
-- **转速上限 20k–30k rpm**：推重比 1.55→3.49，但 0.8 N 侧风响应不变，因为恢复过程先撞到 35° 倾角约束。
-  20k rpm 仅够应付该扰动，建议 ≥24k（T/W ≥2.2）给姿态控制留余量。
-- **倾角上限 20°–40°**：20° 时 0.8 N 侧风已超出可用倾角（实际倾角 23.5°，偏移 0.368 m）；35° 时实际 34.7°、偏移 0.278 m，是能覆盖该扰动的最小档位。
-  **35° 作为基线**，并在 MPC 指令上留 10% 裕量（`tilt_cmd_margin=0.9`）。
-
-### 已覆盖的验证
-
-- MJCF 质量/几何/悬停配平（1 s 漂移 < 1e-3 m）。
-- 盒约束 QP 与 SciPy L-BFGS-B 的目标值一致性（<1e-4）。
-- 混控往返、饱和时保持总推力、力矩方向不变。
-- 姿态误差符号、FOC 转速环跟踪与力矩限幅。
-- 参考滤波器速度/加速度限幅、圆轨迹解析导数、MPC 倾角/垂向边界。
-- 五个闭环场景 + MPC/PD 抗扰对比。
-
-### 明确未覆盖 / 假设
-
-- 气动系数 `k_f`、`k_m`、电机 `R/k_e/k_t/J` 为估算值，BOM 锁定后必须替换并重跑。
-- 无桨叶-机体/地面碰撞、地面效应、电池电压跌落、电调死区、磁干扰、机架振动。
-- 电机位置扫描只移动安装点，**机臂质量仍按 110 mm 基准**；对 100–120 mm 的结论影响 <3%。
-- 倾角约束作用在 MPC 的**加速度指令**上；强侧风下实际姿态可能短暂超过指令限幅（表中 34.7°/35° 已接近边界）。
-- 圆轨迹只控制位置，偏航保持 0°（侧飞），不是完整 6-DOF 轨迹跟踪。
-- IMU 噪声（0.004 rad/s）、1 ms 控制延迟、12-bit 编码器量化已建模；未建模真实振动谱。
-
----
-
-## A/B 对标（2026-12-09）：B 兜底，A 冲上限
-
-同一架 110mm、同一 `k_f/k_m`、质量、单电机力矩/电流/推力上限，只换控制架构与内环。
-运行 `py -3 sim/benchmark_ab.py` 生成 `sim/out/benchmark_ab.{csv,png}`。
-
-| 指标 | A: FOC + MPC | B: ESC + PID | 差异 |
-|------|--------------|--------------|------|
+| 指标 | A: FOC+MPC | B: ESC+PID | 差异 |
+|---|---|---|---|
 | 悬停 3D RMSE | 26 mm | 39 mm | A 低 32% |
-| 0.4 m 阶跃 RMSE | 26 mm | 38 mm | A 低 32% |
-| 阶跃调节时间 | 0.73 s | 0.70 s | B 快 4% |
+| 阶跃 RMSE | 26 mm | 38 mm | A 低 32% |
+| 阶跃调节 | 0.73 s | 0.70 s | B 快 4% |
 | 阶跃超调 | 7 mm | 15 mm | A 低 52% |
 | 阵风 RMSE | 67 mm | 92 mm | A 低 27% |
 | 阵风峰值偏移 | 0.278 m | 0.338 m | A 低 18% |
 | 阵风恢复 | 1.39 s | 1.74 s | A 快 20% |
 | 阵风最大倾角 | 34.7° | 29.3° | A 用满 35° 包线 |
-| 悬停功耗 | 37.34 W | 37.33 W | 模型内相同 |
-| 控制求解 | 0.57–0.93 ms | 0.07–0.08 ms | B 低一个数量级 |
+| 悬停功耗 | 37.3 W | 37.3 W | 模型内相同 |
+| 控制求解 | 0.53–0.90 ms | 0.07–0.08 ms | B 低一个数量级 |
 
-结论：
+结论：A 在阵风鲁棒性/跟踪精度上更好，并通过 ≥15% 门槛；但 B 的阶跃并不慢，且功耗相同、
+算力低一个数量级、硬件简单得多。**B 先飞，A 持续迭代**。
 
-- A 在阵风峰值和恢复时间上分别好 **18% / 20%**，通过 `AGENTS.md` 的 ≥15% 门槛；
-  代价是 H7 + 4×DRV8316R + 4×编码器、相电流采样、更难的机臂走线，以及约 8–12× 的计算量。
-- B 在阶跃响应上并不慢（0.70 s），只是超调约为 A 的 2 倍；它只用了 29° 倾角就恢复，说明“更保守但够用”。
-- **悬停功耗在模型内没有差异**：两边稳态转速相同。FOC 的低速力矩线性度、静音和换向纹波没有建模，
-  不能据此宣称 A 更省电或更安静。
-- B 是“调好的理想无感电调”抽象（无换向失败、无低速失步、无电调死区），也未实现双向 DShot RPM 滤波/动态陷波；
-  位置环含参考加速度前馈，角加速度前馈未建模。因此这个对比对 B 偏乐观；A 的编码器量化/FOC 滞后已建模。
-  结论只用于控制架构排序。
+## 共享硬件红线
 
-落地顺序仍是：**先打样 B（AIO ESC + 纯无源机臂）验证机架/振动/散热，再打 A 的 FOC 板**。
+- 4 层、2.0 mm、外层 2 oz / 内层 1 oz、True-X 110 mm、机臂 11 mm、根部 R6。
+- 中心 25.5×25.5 mm M2；电机端 9×9 mm M2；XT30；ELRS；VTX SH1.0 + LC；SWD/Type-C。
+- **机臂禁止 VBAT+**；只走 U/V/W（A 另加编码器信号）。
+- A 的每个电机中心 Ø8 mm、4 层全部 keepout；IMU 放 U 型槽 + 独立 3.3V_IMU LDO。
 
----
+## 重要边界
 
-## 快速开始
+- 气动/电机参数是 2.5 寸 / 1103 / 2S 的估算值，BOM 锁定后必须替换。
+- B 是“调好的理想无感电调”抽象：无换向失败/低速失步/死区，未实现双向 DShot RPM 滤波；
+  对 B 偏乐观。A 的 FOC 是 5 kHz 等效，不是 20 kHz 开关级仿真。
+- 悬停功耗相同只代表稳态转速相同；FOC 的静音/低速线性度/换向纹波未建模。
+- 轴距扫描只移动电机安装点，机臂质量仍按 110 mm 基准（误差 <3%）。
+- 板框脚本输出 SVG/JSON，不是可制造的 `.kicad_pcb`；安装 KiCad 后需做 union + R6 圆角 + DRC。
+- `kicad-cli`、`arm-none-eabi-gcc` 未安装；C 编译和 DRC 尚不可执行。
 
-```powershell
-# 不需要手动设置 MUJOCO_GL：脚本在 Windows 上会自动把非法的 egl 覆盖为 disable
-py -3 -m pytest sim -q
-py -3 sim/mpc_foc_sim.py --scenario all
-py -3 sim/sweep_params.py
-py -3 sim/benchmark_ab.py
-py -3 sim/sweep_params.py --replot
-```
+## 下一阶段
 
-产物在 `sim/out/`（已 gitignore）：
-
-- `hover.png` / `step.png` / `track.png` / `disturb.png` / `disturb_pid.png`：位置、姿态、角速度、推力、倾角裕度、求解时间。
-- `metrics.csv`：五个场景的指标。
-- `sweep.csv` / `sweep.png`：轴距、转速上限、倾角上限扫描。
-- `benchmark_ab.csv` / `benchmark_ab.png`：A/B 的阶跃、阵风、功耗与求解时间对比。
-
-## 目录
-
-```
-AGENTS.md                 项目规则、硬件/固件约束
-sim/drone_110mm.xml       MJCF：几何、质量、惯量、执行器限幅、传感器
-sim/mpc_foc_sim.py        MPC/PID、姿态、混控、FOC、ESC、编码器、闭环与出图
-sim/benchmark_ab.py       A/B 同机并行对标（step / gust / hover）
-sim/sweep_params.py       设计参数扫描
-sim/test_sim.py           12 个控制/模型测试
-```
-
-## 环境
-
-- Python 3.11.9（`py -3`），MuJoCo 3.3.3，numpy 2.4.6，scipy 1.17.1，matplotlib。
-- `kicad-cli`、`arm-none-eabi-gcc` **尚未安装**；阶段 3–5 的 DRC 和阶段 2 的固件编译前必须先补齐。
-
-## 下一阶段（阶段 2）
-
-1. 把 `MPC`、`PIDPosition`、`Mixer`、`AttitudeController`、`MotorLoop`、`ESCMotor` 的公共数学抽成
-   `fw/foc_loop.c/h`、`fw/mpc_ctrl.c/h`、`fw/pid_ctrl.c/h`，保持 SI 量纲与当前接口；A/B 共用混控和姿态层。
-2. 用仿真日志做离线回放测试，逐位对比 C 与 Python 的输出；重点验证 QP 的 20 步、90 变量在目标 MCU 上的最坏耗时。
-3. 阶段 3 先打 **B 板**（AIO ESC + 无源机臂）做机架/振动/散热验证；A 板用 `hw_a_foc_mpc/` 单独迭代。
+1. 安装 KiCad，读取 `shared/out/outline_B.json`，生成 B 的闭合 Edge.Cuts + 原理图 + DRC。
+2. 打样 B，测机架强度、IMU 振动、ESC 温度；同时安装 `arm-none-eabi-gcc`。
+3. 阶段 2：把 A/B 共用混控/姿态与各自 MPC/PID/FOC 抽成 C，离线回放对齐仿真。
+4. B 数据回来后，再启动 A 的 FOC 板（编码器 keepout/相电流/热设计）。

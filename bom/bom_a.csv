@@ -1,0 +1,15 @@
+ref,function,part_family,package,qty,status,notes
+U1,MCU,STM32H743/H723,TBD,1,candidate,"H7 单芯 4 路 FOC + MPC；具体后缀/封装待核对"
+U2-U5,3-phase driver,DRV8316R,TBD,4,candidate,"3-PWM + 内置电流采样；散热/封装待核对"
+U6,IMU,ICM-42688-P,LGA-14,1,candidate,"封装待核对；U 型槽 + 3.3V_IMU"
+ENC1-ENC4,inductive encoder,TBD,TBD,4,TBD,"Ø8 mm 四层 keepout；供应商/接口待定"
+U7,5V buck,TPS54302,SOT-23-6,1,candidate,"封装待核对"
+U8-U9,3.3V LDO,LP5907,SOT-23-5,2,candidate,"1 路数字/接收机，1 路 IMU 独立"
+J1,battery,XT30,THT,1,candidate,
+J2,ELRS receiver,JST-SH 1.0 4P,SMD,1,candidate,
+J3,VTX,SH1.0 4P,SMD,1,candidate,
+J4,SWD,2.54 mm 4P,THT,1,candidate,
+J5,USB Type-C,16P,SMD,1,candidate,
+D1,TVS,TVS diode,TBD,1,candidate,"钳位电压按 3S 选；待核对"
+C1-C2,bulk capacitor,low-ESR solid cap,TBD,2,candidate,"XT30 入口；容值/耐压待定"
+R1,bus current shunt,shunt resistor,2512,1,candidate,"母线总回流；阻值待定"

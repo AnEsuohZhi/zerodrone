@@ -1,0 +1,40 @@
+# hw_a_foc_mpc — 方案 A 硬件（FOC + MPC）
+
+共享机架几何来自 `shared/airframe_110mm.yaml` 与 `shared/gen_outline_110mm.py --variant A`。
+当前目录**没有 KiCad 工程/原理图/PCB**，只有设计约束；`kicad-cli` 未安装，禁止声称已完成 DRC。
+
+## 板级参数
+
+- 4 层、2.0 mm、外层 2 oz / 内层 1 oz、True-X 110 mm、机臂宽 11 mm、根部 R6。
+- 中心 25.5×25.5 mm M2；电机端 9×9 mm M2；XT30；ELRS UART；VTX SH1.0 + LC；SWD/Type-C。
+- 主控 STM32H743/H723；4×DRV8316R（3-PWM + 内置电流采样）；4× 电感编码器。
+
+## 关键布局红线
+
+1. **编码器避让**：每个电机中心 Ø8 mm，4 层全部禁止铺铜/走线；地平面必须挖空。
+   几何见 `shared/out/outline_A.json` 的 `encoder_keepouts`。
+2. **机臂禁止 VBAT+**：机臂只走 U/V/W 与编码器信号；电池正极只在中心板。
+3. **IMU 孤岛**：ICM-42688-P 放在 U 型铣槽内，跨槽蛇形线，独立 3.3V_IMU LDO；
+   IMU 下方完整地平面，远离 DC-DC 电感/电机相线。
+4. **功率环路**：每路 DRV8316R 的 PVDD 去耦 + 相线等长；母线固态电容靠近 XT30；
+   TVS 在入口；相电流采样走差分/开尔文。
+5. **热**：4 颗 DRV8316R 分散在机臂根部，避免中心叠热；2 oz 铜 + 过孔阵列。
+
+## 接口
+
+| 接口 | 说明 |
+|---|---|
+| XT30 | 2S–3S 输入，TVS + 低 ESR 固态电容 |
+| ELRS | UART RX/TX + 5V/GND |
+| VTX | SH1.0，LC 滤波 5V，可选 OSD UART |
+| SWD | TCK/TMS/3V3/GND |
+| Type-C | 调试/配置（仅 USB2） |
+
+## 状态
+
+- [x] 共享 YAML + A 变体 outline SVG/JSON（`shared/out/outline_A.*`）
+- [ ] KiCad 原理图（电源树 → MCU → 4×DRV8316R → 编码器 → IMU → 接口）
+- [ ] PCB 布局/布线（编码器 keepout、功率环路、IMU 孤岛）
+- [ ] `kicad-cli pcb drc` 0 short
+- [ ] Gerber/钻孔/STEP
+- [ ] BOM 与 `bom/bom_a.csv` 位号一一对应

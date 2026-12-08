@@ -1,0 +1,14 @@
+ref,function,part_family,package,qty,status,notes
+U1,MCU,STM32F405/F722,LQFP,1,candidate,"或与 A 共用 H7；具体型号待核对"
+ESC1,4-in-1 ESC,15-20A AIO ESC,TBD,1,candidate,"DShot600；电流/高度/孔位待核对"
+U2,IMU,ICM-42688-P,LGA-14,1,candidate,"封装待核对；U 型槽 + 3.3V_IMU"
+U3,5V buck,TPS54302,SOT-23-6,1,candidate,
+U4,3.3V LDO,LP5907,SOT-23-5,1,candidate,"IMU/数字可分开时改为 2 颗"
+J1,battery,XT30,THT,1,candidate,
+J2,ELRS receiver,JST-SH 1.0 4P,SMD,1,candidate,
+J3,VTX,SH1.0 4P,SMD,1,candidate,
+J4,SWD,2.54 mm 4P,THT,1,candidate,
+J5,USB Type-C,16P,SMD,1,candidate,
+D1,TVS,TVS diode,TBD,1,candidate,"钳位电压按 3S 选；待核对"
+C1-C2,bulk capacitor,low-ESR solid cap,TBD,2,candidate,
+R1,bus current shunt,shunt resistor,2512,1,candidate,"仅母线总电流；无相电流"

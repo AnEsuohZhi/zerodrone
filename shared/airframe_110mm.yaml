@@ -1,0 +1,61 @@
+# 110mm 四旋翼共享机体基准（A/B 两份硬件共用）
+# 本文件是设计意图；MuJoCo 的 drone_110mm.xml 是动力学实现。
+# benchmark_ab.py / check_airframe() 在启动时校验轴距与质量没有漂移。
+airframe:
+  name: zerodrone-110
+  wheelbase_mm: 110.0          # 对角电机中心距
+  prop_diameter_mm: 65.0       # 2.5 inch
+  arm_width_mm: 11.0
+  arm_root_radius_mm: 6.0
+  center_plate_mm: 48.0
+  board:
+    layers: 4
+    thickness_mm: 2.0
+    copper_outer_oz: 2.0
+    copper_inner_oz: 1.0
+    material: FR-4
+  mounting:
+    center_hole_pitch_mm: 25.5
+    center_hole_diameter_mm: 2.2   # M2 clearance
+    motor_hole_pitch_mm: 9.0
+    motor_hole_diameter_mm: 2.2
+  imu:
+    part: ICM-42688-P
+    island_mm: [10.0, 10.0]
+    slot_width_mm: 1.2
+    supply: 3.3V_IMU
+  mass:
+    all_up_g: 140.0
+    airframe_g: 56.0           # PCB + 飞控/图传/线束
+    battery_g: 52.0
+    motors_g: 22.0
+    props_g: 10.0
+  variants:
+    A:
+      encoder_keepout_diameter_mm: 8.0   # 机臂末端，4 层全避让
+      encoder_keepout_layers: 4
+    B:
+      encoder_keepout_diameter_mm: 0.0
+      encoder_keepout_layers: 0
+
+battery:
+  chemistry: LiPo
+  cells: 2-3
+  capacity_mah: 450
+  voltage_nominal_v: 7.4-11.1
+  voltage_max_v: 12.6
+  connector: XT30
+
+limits:
+  tilt_max_deg: 35.0
+  thrust_per_motor_n: 1.27
+  torque_per_motor_nm: 0.030
+  current_per_motor_a: 12.0
+  motor_rpm_max: 30000
+  imu_gyro_noise_rad_s: 0.004
+
+interfaces:
+  receiver: ELRS_UART_5V_GND
+  video: SH1.0_LC_filtered_5V
+  debug: SWD_and_TypeC
+  battery: XT30

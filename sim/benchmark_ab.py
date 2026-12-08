@@ -18,7 +18,9 @@ from dataclasses import replace
 
 import numpy as np
 
-import mpc_foc_sim as sim
+import vehicle as veh
+import ctrl_foc_mpc as ca
+import ctrl_esc_pid as cb
 
 CASES = (("hover", "hover"), ("step", "step"), ("gust", "disturb"))
 SCHEMES = ("A", "B")
@@ -28,14 +30,14 @@ COLOR = {"A": "tab:blue", "B": "tab:orange"}
 
 def make_sim(scheme: str, quick: bool = False):
     if scheme == "A":
-        cfg = sim.Config()
+        cfg = veh.Config()
         if quick:
             cfg = replace(cfg, horizon=12, mpc_iters=90)
-        return sim.Sim(cfg, inner="foc", controller="mpc")
-    cfg = replace(sim.Config(), gyro_lpf_hz=250.0)
+        return veh.Sim(cfg, ca.FOCMPCController(cfg))
+    cfg = replace(veh.Config(), gyro_lpf_hz=250.0)
     if quick:
         cfg = replace(cfg, horizon=12, mpc_iters=90)
-    return sim.Sim(cfg, inner="esc", controller="pid")
+    return veh.Sim(cfg, cb.ESCPIDController(cfg))
 
 
 def run_all(quick: bool = False, duration=None):
@@ -44,10 +46,11 @@ def run_all(quick: bool = False, duration=None):
     for case, scenario in CASES:
         for scheme in SCHEMES:
             quad = make_sim(scheme, quick)
+            veh.check_airframe(quad.model, quad.data)
             wall = time.perf_counter()
             log = quad.run(scenario, duration)
             wall = time.perf_counter() - wall
-            metrics = sim.compute_metrics(log)
+            metrics = veh.compute_metrics(log)
             metrics["case"] = case
             metrics["scheme"] = scheme
             metrics["controller"] = log["controller"]
@@ -173,12 +176,12 @@ def main():
     ap.add_argument("--no-plot", action="store_true")
     args = ap.parse_args()
 
-    sim.OUT_DIR.mkdir(parents=True, exist_ok=True)
+    veh.OUT_DIR.mkdir(parents=True, exist_ok=True)
     results, rows = run_all(args.quick, args.duration)
-    write_csv(rows, sim.OUT_DIR / "benchmark_ab.csv")
+    write_csv(rows, veh.OUT_DIR / "benchmark_ab.csv")
     if not args.no_plot:
-        plot_compare(results, sim.OUT_DIR / "benchmark_ab.png")
-    print(f"benchmark -> {sim.OUT_DIR / 'benchmark_ab.csv'}")
+        plot_compare(results, veh.OUT_DIR / "benchmark_ab.png")
+    print(f"benchmark -> {veh.OUT_DIR / 'benchmark_ab.csv'}")
 
 
 if __name__ == "__main__":
