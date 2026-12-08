@@ -10,8 +10,8 @@
     m2 左后 (-x,+y)   m3 左前 (+x,+y)
   对角同向：m0/m2 CW(-)，m1/m3 CCW(+)。
   轴距 105mm：电机中心到原点半径 52.5mm，坐标 ±37.123mm。
-  质量预算（g）：板 5.0 + 四臂 5.6 + 电控堆叠 12.0 + 图传 4.0
-                + 电池 24.0 + 电机 14.4 + 桨 4.2 + 线束 2.8 = 72.0
+  质量预算（g）：板 4.5 + 四臂 5.2 + 电控堆叠 9.5 + 图传 3.5
+                + 电池 23.0 + 电机 14.0 + 桨 4.0 + 线束 1.3 = 65.0
   气动：T = k_f*w^2, Q = k_m*w^2；本文件只定义结构/质量/执行器力矩限幅。
 -->
 <mujoco model="zerodrone_105mm">
@@ -33,94 +33,94 @@
     <body name="frame" pos="0 0 0.30">
       <freejoint name="free"/>
       <!-- 中心板 34 x 34 x 2.0 mm，四角 45° 倒角在板框脚本中实现 -->
-      <geom name="plate" type="box" size="0.017 0.017 0.001" mass="0.005"
+      <geom name="plate" type="box" size="0.017 0.017 0.001" mass="0.0045"
             rgba="0.08 0.35 0.15 1"/>
       <!-- 四根机臂：10 mm 宽，根部 R6；中心到电机 52.5 mm -->
-      <geom name="arm_fl" type="box" size="0.01775 0.005 0.001" mass="0.0014"
+      <geom name="arm_fl" type="box" size="0.01775 0.005 0.001" mass="0.0013"
             pos="0.024573 0.024573 0" euler="0 0 45" rgba="0.08 0.35 0.15 1"/>
-      <geom name="arm_fr" type="box" size="0.01775 0.005 0.001" mass="0.0014"
+      <geom name="arm_fr" type="box" size="0.01775 0.005 0.001" mass="0.0013"
             pos="0.024573 -0.024573 0" euler="0 0 -45" rgba="0.08 0.35 0.15 1"/>
-      <geom name="arm_rl" type="box" size="0.01775 0.005 0.001" mass="0.0014"
+      <geom name="arm_rl" type="box" size="0.01775 0.005 0.001" mass="0.0013"
             pos="-0.024573 0.024573 0" euler="0 0 -45" rgba="0.08 0.35 0.15 1"/>
-      <geom name="arm_rr" type="box" size="0.01775 0.005 0.001" mass="0.0014"
+      <geom name="arm_rr" type="box" size="0.01775 0.005 0.001" mass="0.0013"
             pos="-0.024573 -0.024573 0" euler="0 0 45" rgba="0.08 0.35 0.15 1"/>
 
       <!-- H743 + DRV8316R/AIO ESC 堆叠，12 g -->
       <geom name="stack" type="box" size="0.010 0.010 0.003" pos="0 0 0.004"
-            mass="0.012" rgba="0.15 0.25 0.45 1"/>
+            mass="0.0095" rgba="0.15 0.25 0.45 1"/>
       <!-- 图传/相机 4 g，前置 -->
       <geom name="vtx" type="box" size="0.005 0.005 0.004" pos="0.015 0 0.005"
-            mass="0.004" rgba="0.2 0.2 0.2 1"/>
+            mass="0.0035" rgba="0.2 0.2 0.2 1"/>
       <!-- 2S 350-450mAh 电池 24 g，下挂 -->
       <geom name="battery" type="box" size="0.024 0.011 0.006" pos="0 -0.002 -0.011"
-            mass="0.024" rgba="0.35 0.12 0.1 1"/>
+            mass="0.023" rgba="0.35 0.12 0.1 1"/>
       <!-- 线束/护圈/焊点 2.8 g -->
       <geom name="harness" type="box" size="0.008 0.006 0.002" pos="0 0 -0.004"
-            mass="0.0028" rgba="0.3 0.3 0.3 1"/>
+            mass="0.0013" rgba="0.3 0.3 0.3 1"/>
       <site name="ref" pos="0 0 0" size="0.001" rgba="0.2 0.8 1 1"/>
       <site name="imu" pos="0 0 0.007" size="0.0015" rgba="1 0.6 0 1"/>
 
       <!-- 电机 + 2 寸桨转子 -->
       <body name="motor0" pos="0.037123 -0.037123 0.0045">
-        <geom name="motor0_body" type="cylinder" size="0.0065 0.0035" mass="0.0036"
+        <geom name="motor0_body" type="cylinder" size="0.0065 0.0035" mass="0.0035"
               rgba="0.55 0.55 0.6 1"/>
         <body name="rotor0" pos="0 0 0.004">
           <joint name="rotor0_joint" type="hinge" axis="0 0 1"/>
           <geom name="rotor0_hub" type="cylinder" size="0.003 0.0012" mass="0.00025"
                 contype="0" conaffinity="0" rgba="0.1 0.1 0.1 1"/>
           <geom name="rotor0_blade_a" type="box" size="0.01175 0.0025 0.0005"
-                pos="0.01375 0 0" mass="0.0004" contype="0" conaffinity="0"
+                pos="0.01375 0 0" mass="0.000375" contype="0" conaffinity="0"
                 rgba="0.1 0.1 0.1 1"/>
           <geom name="rotor0_blade_b" type="box" size="0.01175 0.0025 0.0005"
-                pos="-0.01375 0 0" mass="0.0004" contype="0" conaffinity="0"
+                pos="-0.01375 0 0" mass="0.000375" contype="0" conaffinity="0"
                 rgba="0.1 0.1 0.1 1"/>
         </body>
       </body>
 
       <body name="motor1" pos="-0.037123 -0.037123 0.0045">
-        <geom name="motor1_body" type="cylinder" size="0.0065 0.0035" mass="0.0036"
+        <geom name="motor1_body" type="cylinder" size="0.0065 0.0035" mass="0.0035"
               rgba="0.55 0.55 0.6 1"/>
         <body name="rotor1" pos="0 0 0.004">
           <joint name="rotor1_joint" type="hinge" axis="0 0 1"/>
           <geom name="rotor1_hub" type="cylinder" size="0.003 0.0012" mass="0.00025"
                 contype="0" conaffinity="0" rgba="0.1 0.1 0.1 1"/>
           <geom name="rotor1_blade_a" type="box" size="0.01175 0.0025 0.0005"
-                pos="0.01375 0 0" mass="0.0004" contype="0" conaffinity="0"
+                pos="0.01375 0 0" mass="0.000375" contype="0" conaffinity="0"
                 rgba="0.1 0.1 0.1 1"/>
           <geom name="rotor1_blade_b" type="box" size="0.01175 0.0025 0.0005"
-                pos="-0.01375 0 0" mass="0.0004" contype="0" conaffinity="0"
+                pos="-0.01375 0 0" mass="0.000375" contype="0" conaffinity="0"
                 rgba="0.1 0.1 0.1 1"/>
         </body>
       </body>
 
       <body name="motor2" pos="-0.037123 0.037123 0.0045">
-        <geom name="motor2_body" type="cylinder" size="0.0065 0.0035" mass="0.0036"
+        <geom name="motor2_body" type="cylinder" size="0.0065 0.0035" mass="0.0035"
               rgba="0.55 0.55 0.6 1"/>
         <body name="rotor2" pos="0 0 0.004">
           <joint name="rotor2_joint" type="hinge" axis="0 0 1"/>
           <geom name="rotor2_hub" type="cylinder" size="0.003 0.0012" mass="0.00025"
                 contype="0" conaffinity="0" rgba="0.1 0.1 0.1 1"/>
           <geom name="rotor2_blade_a" type="box" size="0.01175 0.0025 0.0005"
-                pos="0.01375 0 0" mass="0.0004" contype="0" conaffinity="0"
+                pos="0.01375 0 0" mass="0.000375" contype="0" conaffinity="0"
                 rgba="0.1 0.1 0.1 1"/>
           <geom name="rotor2_blade_b" type="box" size="0.01175 0.0025 0.0005"
-                pos="-0.01375 0 0" mass="0.0004" contype="0" conaffinity="0"
+                pos="-0.01375 0 0" mass="0.000375" contype="0" conaffinity="0"
                 rgba="0.1 0.1 0.1 1"/>
         </body>
       </body>
 
       <body name="motor3" pos="0.037123 0.037123 0.0045">
-        <geom name="motor3_body" type="cylinder" size="0.0065 0.0035" mass="0.0036"
+        <geom name="motor3_body" type="cylinder" size="0.0065 0.0035" mass="0.0035"
               rgba="0.55 0.55 0.6 1"/>
         <body name="rotor3" pos="0 0 0.004">
           <joint name="rotor3_joint" type="hinge" axis="0 0 1"/>
           <geom name="rotor3_hub" type="cylinder" size="0.003 0.0012" mass="0.00025"
                 contype="0" conaffinity="0" rgba="0.1 0.1 0.1 1"/>
           <geom name="rotor3_blade_a" type="box" size="0.01175 0.0025 0.0005"
-                pos="0.01375 0 0" mass="0.0004" contype="0" conaffinity="0"
+                pos="0.01375 0 0" mass="0.000375" contype="0" conaffinity="0"
                 rgba="0.1 0.1 0.1 1"/>
           <geom name="rotor3_blade_b" type="box" size="0.01175 0.0025 0.0005"
-                pos="-0.01375 0 0" mass="0.0004" contype="0" conaffinity="0"
+                pos="-0.01375 0 0" mass="0.000375" contype="0" conaffinity="0"
                 rgba="0.1 0.1 0.1 1"/>
         </body>
       </body>

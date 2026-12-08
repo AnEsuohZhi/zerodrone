@@ -28,9 +28,9 @@ airframe:
     neck_mm: 2.5
     supply: 3.3V_IMU
   mass:
-    all_up_g: 72.0
-    airframe_g: 30.0           # PCB + H743/驱动/图传/线束
-    battery_g: 24.0
+    all_up_g: 65.0
+    airframe_g: 24.0           # PCB + H743/驱动/图传/线束
+    battery_g: 23.0
     motors_g: 14.0
     props_g: 4.0
   variants:
@@ -53,7 +53,7 @@ battery:
 
 limits:
   tilt_max_deg: 35.0
-  thrust_per_motor_n: 0.58
+  thrust_per_motor_n: 0.90
   torque_per_motor_nm: 0.0072
   current_per_motor_a: 6.0
   motor_rpm_max: 30000

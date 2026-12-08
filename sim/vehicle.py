@@ -37,7 +37,7 @@ AIRFRAME_PATH = ROOT_DIR / "shared" / "airframe_105mm.yaml"
 OUT_DIR = SIM_DIR / "out"
 
 k_f_default = 1.0e-7      # N/(rad/s)^2  (2 inch / 51 mm)
-k_m_default = 1.0e-9      # N*m/(rad/s)^2
+k_m_default = 8.0e-10     # N*m/(rad/s)^2  (Q/T = 0.008 m)
 
 SPIN = (-1.0, 1.0, -1.0, 1.0)   # m0 右前 CW, m1 右后 CCW, m2 左后 CW, m3 左前 CCW
 
@@ -171,7 +171,7 @@ class Config:
     # MPC
     mpc_dt: float = 0.02
     horizon: int = 20
-    q_pos: float = 6.0
+    q_pos: float = 8.0
     q_vel: float = 1.0
     q_terminal: float = 8.0
     r_acc: float = 0.05
@@ -451,7 +451,8 @@ class Sim:
         if cfg.rpm_cap > 0:
             w_cap = min(w_cap, cfg.rpm_cap * 2.0 * math.pi / 60.0)
         self.w_cap = w_cap
-        self.thrust_max = cfg.k_f * (0.90 * w_cap) ** 2
+        # 6A × 0.0072 N*m、Q/T=0.008 -> 0.90 N/轴
+        self.thrust_max = cfg.k_f * w_cap ** 2
         self.mixer = Mixer(self.rotor_xy, self.thrust_max, cfg.k_f, cfg.k_m)
         self.att = AttitudeController(cfg)
 

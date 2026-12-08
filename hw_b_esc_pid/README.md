@@ -25,6 +25,8 @@
 ## 状态
 
 - [x] 共享 YAML + B 变体 outline SVG/JSON（`shared/out/outline_B.*`）
+- [x] `board_105mm.kicad_pcb` 直出 + 静态检查（105mm/20 NPTH/无 keepout/Edge.Cuts 闭合）
+- [ ] KiCad 打开确认封装语法并跑 DRC
 - [ ] AIO ESC 选型/高度/电流能力核对
 - [ ] KiCad 原理图（电源、MCU、DShot 排针、IMU、接口）
 - [ ] PCB 布局/布线（无源机臂、ESC 叠装、IMU 孤岛）

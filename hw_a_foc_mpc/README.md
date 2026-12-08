@@ -33,6 +33,8 @@
 ## 状态
 
 - [x] 共享 YAML + A 变体 outline SVG/JSON（`shared/out/outline_A.*`）
+- [x] `board_105mm.kicad_pcb` 直出 + 静态检查（105mm/20 NPTH/4 keepout/Edge.Cuts 闭合）
+- [ ] KiCad 打开确认封装/keepout 语法并跑 DRC
 - [ ] KiCad 原理图（电源树 → MCU → 4×DRV8316R → MT6701 → IMU → 接口）
 - [ ] PCB 布局/布线（MT6701 局部 keepout、功率环路、IMU 孤岛）
 - [ ] `kicad-cli pcb drc` 0 short

@@ -17,7 +17,7 @@ import vehicle as veh
 def test_mjcf_loads_with_expected_mass_and_geometry():
     m, d = veh.load_model()
     assert m.nu == 4
-    assert abs(veh.total_mass(m) - 0.072) < 0.005
+    assert abs(veh.total_mass(m) - 0.065) < 0.003
     mujoco.mj_forward(m, d)
     xy = np.array([d.xpos[veh.body_id(m, f"rotor{i}")][:2] for i in range(4)])
     assert np.allclose(np.abs(xy), 0.037123, atol=1e-6)
@@ -30,7 +30,7 @@ def test_airframe_yaml_matches_mjcf():
     m, d = veh.load_model()
     out = veh.check_airframe(m, d)
     assert abs(out["wheelbase_mm"] - 105.0) < 0.5
-    assert abs(out["mass_g"] - 72.0) < 2.0
+    assert abs(out["mass_g"] - 65.0) < 1.5
 
 
 def test_hover_trim_stays_level_for_one_second():
@@ -119,7 +119,7 @@ def test_setpoint_filter_respects_limits_without_mutating_state():
 
 def test_mpc_respects_tilt_and_vertical_bounds():
     cfg = veh.Config()
-    ctrl = ca.MPC(cfg, mass=0.072, thrust_max_total=4.0 * 0.583)
+    ctrl = ca.MPC(cfg, mass=0.065, thrust_max_total=4.0 * 0.90)
     n = ctrl.N
     ps = np.tile([2.0, -1.0, 1.0], (n, 1))
     vs = np.zeros((n, 3))

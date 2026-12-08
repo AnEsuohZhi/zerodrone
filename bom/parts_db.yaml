@@ -6,6 +6,7 @@ project:
   battery: "2S LiPo (6.6V - 8.4V)"
   pcb_layers: 4
   pcb_thickness_mm: 2.0
+  all_up_g: 65.0
   status: locked
 
 shared_components:

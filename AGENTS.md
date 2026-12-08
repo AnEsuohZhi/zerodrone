@@ -13,8 +13,9 @@
 ## 2. 仓库目录规范
 - `AGENTS.md` — 本规范与双方案约束。
 - `shared/`
-  - `airframe_105mm.yaml` — 共享物理参数（105mm、51mm 桨、72g、2S、限幅）。
-  - `gen_outline_105mm.py` — 共享 4 层 PCB 板框/孔位/IMU 槽/编码器局部避让。
+  - `airframe_105mm.yaml` — 共享物理参数（105mm、51mm 桨、65g、2S、限幅）。
+  - `gen_outline_105mm.py` — 直出 KiCad 8/9 `.kicad_pcb`（`--scheme a|b`、`--check`）。
+  - `gen_preview_105mm.py` — SVG/JSON 预览与尺寸检查（`--variant A|B`）。
   - `out/outline_A|B.{json,svg}` — 几何评审件。
 - `sim/`
   - `drone_105mm.xml` — 共享 MJCF。
@@ -82,15 +83,17 @@
 - `sim/ctrl_foc_mpc.py` / `ctrl_esc_pid.py`：A/B 控制器。
 - `sim/benchmark_ab.py`：A/B 对标，输出 `sim/out/benchmark_ab.{csv,png}`。
 - `sim/test_sim.py`：14 个测试；`sweep_params.py`：可选设计扫描。
-- `shared/gen_outline_105mm.py`：输出 105mm A/B SVG+JSON；KiCad 闭合 Edge.Cuts 待 pcbnew。
+- `shared/gen_outline_105mm.py`：直出 A/B `.kicad_pcb`；静态检查括号/20 NPTH/A 4 keepout/Edge.Cuts 闭合。
+  `gen_preview_105mm.py` 仍输出 SVG/JSON。KiCad DRC/STEP 待 `kicad-cli`。
 
-### 6.3 A/B 基线（同一架 105mm、72g、51mm 桨、2S）
-同一 `k_f=1e-7`、`k_m=1e-9`、`tau_max=0.0072`、`i_max=6A`；B 含 2 ms DShot + 8 ms 转速跟踪 + 250 Hz 陀螺低通；功耗同一模型。
+### 6.3 A/B 基线（同一架 105mm、65g、51mm 桨、2S）
+同一 `k_f=1e-7`、`k_m=8e-10`、`tau_max=0.0072`、`i_max=6A`、`thrust_max=0.90 N/轴`；B 含 2 ms DShot + 8 ms 转速跟踪 + 250 Hz 陀螺低通；功耗同一模型。
 
-- A：悬停 RMSE **11.5 mm**，阶跃 **12.9 mm / 0.79 s / 2.2 mm 超调**，阵风 **65.8 mm / 0.294 m / 1.28 s**，求解 **0.5–0.9 ms**。
-- B：悬停 **17.2 mm**，阶跃 **18.7 mm / 0.75 s / 3.1 mm**，阵风 **89.1 mm / 0.358 m / 1.52 s**，求解 **0.07–0.08 ms**。
-- 悬停功耗均 **17.6 W**；A 阵风峰值 **−18%**、恢复 **−16%**，通过 ≥15% 门槛。
+- A：悬停 RMSE **7.8 mm**，阶跃 **10.5 mm / 0.79 s / 1.5 mm 超调**，阵风 **67.3 mm / 0.319 m / 1.02 s**，求解 **0.5–0.9 ms**。
+- B：悬停 **15.6 mm**，阶跃 **17.4 mm / 0.76 s / 2.6 mm**，阵风 **97.7 mm / 0.395 m / 1.59 s**，求解 **0.07–0.08 ms**。
+- 悬停功耗均 **13.4 W**；A 阵风峰值 **−19%**、恢复 **−36%**，通过 ≥15% 门槛。
 - **结论：B 先打样；A 等 B 机架/振动数据后再打板。**
 
 ### 6.4 产物
-- `sim/out/` 已 gitignore；`shared/out/` 的 SVG/JSON 提交；`hw_*/build/` 只放 KiCad/Gerber 产物。
+- `sim/out/` 已 gitignore；`shared/out/` 的 SVG/JSON 提交；`hw_a_foc_mpc/board_105mm.kicad_pcb` 与
+  `hw_b_esc_pid/board_105mm.kicad_pcb` 提交；`hw_*/build/` 只放 KiCad/Gerber/STEP 产物。
