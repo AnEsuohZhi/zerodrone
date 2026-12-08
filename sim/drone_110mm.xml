@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  110mm 轴距微型四旋翼 — MuJoCo 物理基准模型
+  ---------------------------------------------------------------
+  用途：在 PCB 打样前验证轴距、桨叶间隙、推重比、转动惯量与
+        执行器饱和；为 fw/ 下的 FOC 与 MPC 提供被控对象。
+  约定：
+    * 机体坐标系：x 前、y 左、z 上；原点在 PCB 几何中心附近。
+    * 电机按 X 型布局，编号 m0..m3：
+        m0 右前 (+x,-y)   m1 右后 (-x,-y)
+        m2 左后 (-x,+y)   m3 左前 (+x,+y)
+      对角同向：m0/m2 顺时针(-)，m1/m3 逆时针(+)。
+    * 质量、惯量均由 geom 形状 + 显式 mass 计算；电机位置是参数扫描
+      的唯一入口（sweep_params.py 运行时修改 body_pos）。
+    * 气动模型在 mpc_foc_sim.py 中施加：
+        推力 T = k_f * w * |w|，阻力矩 Q = k_m * w * |w|
+      因此本文件只定义结构、质量与执行器力矩限幅。
+  参数来源：2.5 寸桨 / 1103 电机 / 3S 450mAh 的典型值，待 BOM 锁定后复核。
+-->
+<mujoco model="zerodrone_110mm">
+  <compiler angle="degree" autolimits="true"/>
+  <option timestep="0.0002" integrator="implicitfast" gravity="0 0 -9.81" cone="elliptic"/>
+  <statistic center="0 0 0.05" extent="0.25"/>
+
+  <default>
+    <geom friction="0.7 0.005 0.0001" solref="0.004 1"/>
+    <motor ctrlrange="-0.03 0.03" gear="1"/>
+    <joint damping="0" armature="1e-7"/>
+  </default>
+
+  <worldbody>
+    <light pos="0 0 1" dir="0 0 -1" diffuse="0.8 0.8 0.8"/>
+    <geom name="floor" type="plane" size="2 2 0.1" pos="0 0 0"
+          rgba="0.25 0.25 0.28 1" friction="0.9 0.01 0.0001"/>
+
+    <body name="frame" pos="0 0 0.30">
+      <freejoint name="free"/>
+      <!-- 中心板 48 x 48 x 2.0 mm，FR-4 4 层 -->
+      <geom name="plate" type="box" size="0.024 0.024 0.001" mass="0.020"
+            rgba="0.08 0.35 0.15 1"/>
+      <!-- 四根机臂 40 x 12 x 2.0 mm；中心到电机 55 mm -->
+      <geom name="arm_fl" type="box" size="0.020 0.006 0.001" mass="0.0035"
+            pos="0.0247 0.0247 0" euler="0 0 45" rgba="0.08 0.35 0.15 1"/>
+      <geom name="arm_fr" type="box" size="0.020 0.006 0.001" mass="0.0035"
+            pos="0.0247 -0.0247 0" euler="0 0 -45" rgba="0.08 0.35 0.15 1"/>
+      <geom name="arm_rl" type="box" size="0.020 0.006 0.001" mass="0.0035"
+            pos="-0.0247 0.0247 0" euler="0 0 -45" rgba="0.08 0.35 0.15 1"/>
+      <geom name="arm_rr" type="box" size="0.020 0.006 0.001" mass="0.0035"
+            pos="-0.0247 -0.0247 0" euler="0 0 45" rgba="0.08 0.35 0.15 1"/>
+
+      <!-- 飞控/电调堆叠 20 x 20 x 6 mm -->
+      <geom name="stack" type="box" size="0.010 0.010 0.003" pos="0 0 0.004"
+            mass="0.014" rgba="0.15 0.25 0.45 1"/>
+      <!-- 图传/相机 12 x 12 x 8 mm，前置 -->
+      <geom name="vtx" type="box" size="0.006 0.006 0.004" pos="0.018 0 0.006"
+            mass="0.008" rgba="0.2 0.2 0.2 1"/>
+      <!-- 3S 450mAh 电池 36 x 21 x 12 mm，下挂 -->
+      <geom name="battery" type="box" size="0.018 0.0105 0.006" pos="0 -0.002 -0.013"
+            mass="0.052" rgba="0.35 0.12 0.1 1"/>
+      <site name="ref" pos="0 0 0" size="0.001" rgba="0.2 0.8 1 1"/>
+      <site name="imu" pos="0 0 0.007" size="0.0015" rgba="1 0.6 0 1"/>
+
+      <!-- 四个电机 + 转子（转子只做旋转，几何不参与碰撞） -->
+      <body name="motor0" pos="0.03889 -0.03889 0.005">
+        <geom name="motor0_body" type="cylinder" size="0.007 0.004" mass="0.0055"
+              rgba="0.55 0.55 0.6 1"/>
+        <body name="rotor0" pos="0 0 0.005">
+          <joint name="rotor0_joint" type="hinge" axis="0 0 1"/>
+          <geom name="rotor0_hub" type="cylinder" size="0.004 0.0015" mass="0.0005"
+                contype="0" conaffinity="0" rgba="0.1 0.1 0.1 1"/>
+          <geom name="rotor0_blade_a" type="box" size="0.015 0.0035 0.0005"
+                pos="0.0175 0 0" mass="0.001" contype="0" conaffinity="0"
+                rgba="0.1 0.1 0.1 1"/>
+          <geom name="rotor0_blade_b" type="box" size="0.015 0.0035 0.0005"
+                pos="-0.0175 0 0" mass="0.001" contype="0" conaffinity="0"
+                rgba="0.1 0.1 0.1 1"/>
+        </body>
+      </body>
+
+      <body name="motor1" pos="-0.03889 -0.03889 0.005">
+        <geom name="motor1_body" type="cylinder" size="0.007 0.004" mass="0.0055"
+              rgba="0.55 0.55 0.6 1"/>
+        <body name="rotor1" pos="0 0 0.005">
+          <joint name="rotor1_joint" type="hinge" axis="0 0 1"/>
+          <geom name="rotor1_hub" type="cylinder" size="0.004 0.0015" mass="0.0005"
+                contype="0" conaffinity="0" rgba="0.1 0.1 0.1 1"/>
+          <geom name="rotor1_blade_a" type="box" size="0.015 0.0035 0.0005"
+                pos="0.0175 0 0" mass="0.001" contype="0" conaffinity="0"
+                rgba="0.1 0.1 0.1 1"/>
+          <geom name="rotor1_blade_b" type="box" size="0.015 0.0035 0.0005"
+                pos="-0.0175 0 0" mass="0.001" contype="0" conaffinity="0"
+                rgba="0.1 0.1 0.1 1"/>
+        </body>
+      </body>
+
+      <body name="motor2" pos="-0.03889 0.03889 0.005">
+        <geom name="motor2_body" type="cylinder" size="0.007 0.004" mass="0.0055"
+              rgba="0.55 0.55 0.6 1"/>
+        <body name="rotor2" pos="0 0 0.005">
+          <joint name="rotor2_joint" type="hinge" axis="0 0 1"/>
+          <geom name="rotor2_hub" type="cylinder" size="0.004 0.0015" mass="0.0005"
+                contype="0" conaffinity="0" rgba="0.1 0.1 0.1 1"/>
+          <geom name="rotor2_blade_a" type="box" size="0.015 0.0035 0.0005"
+                pos="0.0175 0 0" mass="0.001" contype="0" conaffinity="0"
+                rgba="0.1 0.1 0.1 1"/>
+          <geom name="rotor2_blade_b" type="box" size="0.015 0.0035 0.0005"
+                pos="-0.0175 0 0" mass="0.001" contype="0" conaffinity="0"
+                rgba="0.1 0.1 0.1 1"/>
+        </body>
+      </body>
+
+      <body name="motor3" pos="0.03889 0.03889 0.005">
+        <geom name="motor3_body" type="cylinder" size="0.007 0.004" mass="0.0055"
+              rgba="0.55 0.55 0.6 1"/>
+        <body name="rotor3" pos="0 0 0.005">
+          <joint name="rotor3_joint" type="hinge" axis="0 0 1"/>
+          <geom name="rotor3_hub" type="cylinder" size="0.004 0.0015" mass="0.0005"
+                contype="0" conaffinity="0" rgba="0.1 0.1 0.1 1"/>
+          <geom name="rotor3_blade_a" type="box" size="0.015 0.0035 0.0005"
+                pos="0.0175 0 0" mass="0.001" contype="0" conaffinity="0"
+                rgba="0.1 0.1 0.1 1"/>
+          <geom name="rotor3_blade_b" type="box" size="0.015 0.0035 0.0005"
+                pos="-0.0175 0 0" mass="0.001" contype="0" conaffinity="0"
+                rgba="0.1 0.1 0.1 1"/>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <motor name="tau0" joint="rotor0_joint"/>
+    <motor name="tau1" joint="rotor1_joint"/>
+    <motor name="tau2" joint="rotor2_joint"/>
+    <motor name="tau3" joint="rotor3_joint"/>
+  </actuator>
+
+  <sensor>
+    <!-- 使用 site 而不是 body：body 的 framequat/framepos 返回的是惯量主轴系/质心，
+         会与机体系相差一个 iquat；site 与机体系严格对齐。 -->
+    <framequat name="quat" objtype="site" objname="ref"/>
+    <gyro name="gyro" site="imu"/>
+    <accelerometer name="accel" site="imu"/>
+    <framepos name="pos" objtype="site" objname="ref"/>
+    <framelinvel name="vel" objtype="site" objname="ref"/>
+  </sensor>
+</mujoco>

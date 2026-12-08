@@ -1,0 +1,30 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 仿真产物
+sim/out/
+*.png
+*.csv
+*.json
+!bom/bom.csv
+
+# KiCad / 制板产物
+hw/build/
+*.kicad_prl
+*.kicad_pcb-bak
+*.bak
+*-backups/
+*.gbr
+*.drl
+*.gbrjob
+*.step
+*.stp
+*.zip
+
+# 编辑器
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
