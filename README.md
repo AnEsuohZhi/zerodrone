@@ -12,6 +12,9 @@ FOC 转速/力矩内环 (5 kHz 等效，含母线电压/电流/力矩限幅、�
 MuJoCo 刚体 + 气动模型 (T = k_f·ω², Q = k_m·ω²)
 ```
 
+方案 B 变体：位置 PID (50 Hz) → 姿态 PD (1 kHz) → 混控 → **DShot 无感 ESC**
+（2 ms 传输延迟 + 3 ms 转速跟踪 + 250 Hz 陀螺低通）。两套方案共享同一架模型和同一套执行器限幅。
+
 阶段 1 的目标是**在画板之前**把轴距、推重比、倾角预算、控制频率和饱和行为定下来。
 当前模型参数是 2.5 寸 / 1103 电机 / 2S 450mAh 的典型估算值，**不是最终 BOM 参数**。
 
@@ -31,6 +34,9 @@ MuJoCo 刚体 + 气动模型 (T = k_f·ω², Q = k_m·ω²)
 
 MPC 平均求解 0.5–1.1 ms（Python/NumPy，20 步时域），本机最坏约 4.8 ms；离 20 ms 控制周期仍有 4× 余量。
 这些数字用于**相对比较**，不代表 MCU 上的最终耗时。
+
+> 注：本表的“PD 基线”与 A 共用 FOC 内环，只用于单独比较 MPC/PID 控制律；
+> 下面 A/B 表中的 B 是**无感 ESC 内环**，两者不是同一个东西。
 
 ### 参数扫描结论（`sim/out/sweep.csv`, `sweep.png`）
 
@@ -62,6 +68,39 @@ MPC 平均求解 0.5–1.1 ms（Python/NumPy，20 步时域），本机最坏约
 
 ---
 
+## A/B 对标（2026-12-09）：B 兜底，A 冲上限
+
+同一架 110mm、同一 `k_f/k_m`、质量、单电机力矩/电流/推力上限，只换控制架构与内环。
+运行 `py -3 sim/benchmark_ab.py` 生成 `sim/out/benchmark_ab.{csv,png}`。
+
+| 指标 | A: FOC + MPC | B: ESC + PID | 差异 |
+|------|--------------|--------------|------|
+| 悬停 3D RMSE | 26 mm | 39 mm | A 低 32% |
+| 0.4 m 阶跃 RMSE | 26 mm | 38 mm | A 低 32% |
+| 阶跃调节时间 | 0.73 s | 0.70 s | B 快 4% |
+| 阶跃超调 | 7 mm | 15 mm | A 低 52% |
+| 阵风 RMSE | 67 mm | 92 mm | A 低 27% |
+| 阵风峰值偏移 | 0.278 m | 0.338 m | A 低 18% |
+| 阵风恢复 | 1.39 s | 1.74 s | A 快 20% |
+| 阵风最大倾角 | 34.7° | 29.3° | A 用满 35° 包线 |
+| 悬停功耗 | 37.34 W | 37.33 W | 模型内相同 |
+| 控制求解 | 0.57–0.93 ms | 0.07–0.08 ms | B 低一个数量级 |
+
+结论：
+
+- A 在阵风峰值和恢复时间上分别好 **18% / 20%**，通过 `AGENTS.md` 的 ≥15% 门槛；
+  代价是 H7 + 4×DRV8316R + 4×编码器、相电流采样、更难的机臂走线，以及约 8–12× 的计算量。
+- B 在阶跃响应上并不慢（0.70 s），只是超调约为 A 的 2 倍；它只用了 29° 倾角就恢复，说明“更保守但够用”。
+- **悬停功耗在模型内没有差异**：两边稳态转速相同。FOC 的低速力矩线性度、静音和换向纹波没有建模，
+  不能据此宣称 A 更省电或更安静。
+- B 是“调好的理想无感电调”抽象（无换向失败、无低速失步、无电调死区），也未实现双向 DShot RPM 滤波/动态陷波；
+  位置环含参考加速度前馈，角加速度前馈未建模。因此这个对比对 B 偏乐观；A 的编码器量化/FOC 滞后已建模。
+  结论只用于控制架构排序。
+
+落地顺序仍是：**先打样 B（AIO ESC + 纯无源机臂）验证机架/振动/散热，再打 A 的 FOC 板**。
+
+---
+
 ## 快速开始
 
 ```powershell
@@ -69,6 +108,7 @@ MPC 平均求解 0.5–1.1 ms（Python/NumPy，20 步时域），本机最坏约
 py -3 -m pytest sim -q
 py -3 sim/mpc_foc_sim.py --scenario all
 py -3 sim/sweep_params.py
+py -3 sim/benchmark_ab.py
 py -3 sim/sweep_params.py --replot
 ```
 
@@ -77,15 +117,17 @@ py -3 sim/sweep_params.py --replot
 - `hover.png` / `step.png` / `track.png` / `disturb.png` / `disturb_pid.png`：位置、姿态、角速度、推力、倾角裕度、求解时间。
 - `metrics.csv`：五个场景的指标。
 - `sweep.csv` / `sweep.png`：轴距、转速上限、倾角上限扫描。
+- `benchmark_ab.csv` / `benchmark_ab.png`：A/B 的阶跃、阵风、功耗与求解时间对比。
 
 ## 目录
 
 ```
 AGENTS.md                 项目规则、硬件/固件约束
 sim/drone_110mm.xml       MJCF：几何、质量、惯量、执行器限幅、传感器
-sim/mpc_foc_sim.py        MPC、参考、姿态、混控、FOC、编码器、闭环与出图
+sim/mpc_foc_sim.py        MPC/PID、姿态、混控、FOC、ESC、编码器、闭环与出图
+sim/benchmark_ab.py       A/B 同机并行对标（step / gust / hover）
 sim/sweep_params.py       设计参数扫描
-sim/test_sim.py           10 个控制/模型测试
+sim/test_sim.py           12 个控制/模型测试
 ```
 
 ## 环境
@@ -95,6 +137,7 @@ sim/test_sim.py           10 个控制/模型测试
 
 ## 下一阶段（阶段 2）
 
-1. 把 `MPC`、`Mixer`、`AttitudeController`、`MotorLoop` 抽成 `fw/foc_loop.c/h` 与 `fw/mpc_ctrl.c/h`，保持 SI 量纲与当前接口。
+1. 把 `MPC`、`PIDPosition`、`Mixer`、`AttitudeController`、`MotorLoop`、`ESCMotor` 的公共数学抽成
+   `fw/foc_loop.c/h`、`fw/mpc_ctrl.c/h`、`fw/pid_ctrl.c/h`，保持 SI 量纲与当前接口；A/B 共用混控和姿态层。
 2. 用仿真日志做离线回放测试，逐位对比 C 与 Python 的输出；重点验证 QP 的 20 步、90 变量在目标 MCU 上的最坏耗时。
-3. 在 `AGENTS.md` 的 20 kHz/1 kHz/50 Hz 预算下给出中断分配与栈/内存预算，再进入硬件设计。
+3. 阶段 3 先打 **B 板**（AIO ESC + 无源机臂）做机架/振动/散热验证；A 板用 `hw_a_foc_mpc/` 单独迭代。

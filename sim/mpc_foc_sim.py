@@ -155,6 +155,15 @@ class Config:
     rpm_cap: float = 0.0            # 0 = 不限
     encoder_bits: int = 12
     speed_lpf: float = 4e-4
+    # 方案 B：无感电调（DShot）+ 串级 PID
+    esc_delay_s: float = 0.002
+    esc_lag_s: float = 0.003
+    gyro_lpf_hz: float = 0.0        # 0 = 不额外滤波（方案 A）
+    pid_kp: float = 5.0
+    pid_kd: float = 4.0
+    # 功耗估算
+    i0: float = 0.15                # A，每电机空载电流
+    drive_eff: float = 0.97         # 驱动级效率（A/B 取同一值，避免不公平）
     # 姿态/混控
     att_kp: float = 0.020
     att_kd: float = 0.0020
@@ -347,6 +356,52 @@ class MotorLoop:
         return self.tau
 
 
+class ESCMotor:
+    """方案 B 的无感电调抽象：DShot 油门 → 一阶转速跟踪 + 物理力矩限幅。
+
+    真实 AM32/Bluejay 用反电动势过零换向，没有编码器和相电流环。
+    系统级对标里不模拟换向纹波，只保留三个会显著影响响应的因素：
+      1. 2 ms DShot 传输延迟；
+      2. 电调内部转速环的有限带宽（默认 5 ms 时间常数）；
+      3. 母线电压/电流决定的实际可用力矩（与 FOC 相同的物理上限）。
+    这样 B 是“正常调好的成熟电调”，而不是被 PI 参数拖累的稻草人。
+    """
+
+    def __init__(self, cfg: Config, rotor_inertia: float,
+                 delay_s: float = 0.002, lag_s: float = 0.005):
+        self.cfg = cfg
+        self.J = float(rotor_inertia)
+        self.tau_s = max(float(lag_s), 1e-4)
+        self.delay_steps = max(1, int(round(delay_s / cfg.physics_dt)))
+        self.buf = deque([0.0] * self.delay_steps, maxlen=self.delay_steps)
+        self.w_max = cfg.v_bus / max(cfg.k_e, 1e-9)
+        if cfg.rpm_cap > 0:
+            self.w_max = min(self.w_max, cfg.rpm_cap * 2.0 * math.pi / 60.0)
+        self.tau = 0.0
+
+    def reset(self):
+        self.buf = deque([0.0] * self.delay_steps, maxlen=self.delay_steps)
+        self.tau = 0.0
+
+    def update(self, throttle: float, omega: float, dt: float, spin: float = 1.0) -> float:
+        cfg = self.cfg
+        self.buf.append(float(np.clip(throttle, 0.0, 1.0)))
+        thr = float(self.buf[0])
+        w_des = self.w_max * thr * spin
+        alpha = 1.0 - math.exp(-dt / self.tau_s)
+        w_next = omega + (w_des - omega) * alpha
+        tau_ff = self.J * (w_next - omega) / dt + cfg.k_m * omega * abs(omega)
+
+        back_emf = cfg.k_e * abs(omega)
+        tau_avail = cfg.tau_max
+        if back_emf < cfg.v_bus:
+            tau_avail = min(tau_avail, cfg.k_t * (cfg.v_bus - back_emf) / cfg.r_motor)
+        else:
+            tau_avail = 0.0
+        self.tau = float(np.clip(tau_ff, -tau_avail, tau_avail))
+        return self.tau
+
+
 # ----------------------------------------------------------------------------
 # 参考轨迹
 # ----------------------------------------------------------------------------
@@ -498,11 +553,10 @@ class MPC:
 class PIDPosition:
     """同约束下的 PD 位置控制器，作为 MPC 抗扰对比基线。"""
 
-    def __init__(self, cfg: Config, mass: float, thrust_max_total: float,
-                 kp: float = 5.0, kd: float = 4.0):
+    def __init__(self, cfg: Config, mass: float, thrust_max_total: float):
         self.cfg = cfg
         self.mass = mass
-        self.kp, self.kd = kp, kd
+        self.kp, self.kd = cfg.pid_kp, cfg.pid_kd
         self.a_h = G * math.tan(math.radians(cfg.tilt_max_deg)) * cfg.tilt_cmd_margin
         self.a_z_min = max(-cfg.a_down_max, -G * 0.98)
         self.a_z_max = min(cfg.a_up_max, thrust_max_total / mass - G)
@@ -558,8 +612,14 @@ SCENARIO_META = {
 
 
 class Sim:
-    def __init__(self, cfg: Optional[Config] = None, arm_mm: Optional[float] = None):
+    def __init__(self, cfg: Optional[Config] = None, arm_mm: Optional[float] = None,
+                 inner: str = "foc", controller: Optional[str] = None):
+        if inner not in ("foc", "esc"):
+            raise ValueError(f"unknown inner loop: {inner}")
         self.cfg = cfg or Config()
+        self.inner = inner
+        self.controller_override = controller
+        self.dt = self.cfg.physics_dt
         self.model, self.data = load_model()
         self.model.opt.timestep = self.cfg.physics_dt
         if arm_mm is not None:
@@ -591,7 +651,14 @@ class Sim:
             float(M[rotor_dof(self.model, i), rotor_dof(self.model, i)]) for i in range(4)
         ]
         self.motors = [MotorLoop(self.cfg, self.rotor_inertia[i]) for i in range(4)]
-        self.encoders = [Encoder(self.cfg) for _ in range(4)]
+        self.esc = ([ESCMotor(self.cfg, self.rotor_inertia[i],
+                              delay_s=self.cfg.esc_delay_s,
+                              lag_s=self.cfg.esc_lag_s) for i in range(4)]
+                    if inner == "esc" else [])
+        self.encoders = ([Encoder(self.cfg) for _ in range(4)]
+                         if inner == "foc" else [])
+        self.esc_cmd = np.zeros(4)
+        self.gyro_f = np.zeros(3)
 
         self.mpc = MPC(self.cfg, self.mass, 4.0 * self.thrust_max)
         self.pid = PIDPosition(self.cfg, self.mass, 4.0 * self.thrust_max)
@@ -626,12 +693,17 @@ class Sim:
         q /= max(np.linalg.norm(q), 1e-9)
         gyro = self.data.sensordata[self.sensor["gyro"][0]:self.sensor["gyro"][0] + 3].copy()
         gyro += self.rng.normal(0.0, self.cfg.gyro_noise, 3)
+        if self.inner == "esc" and self.cfg.gyro_lpf_hz > 0.0:
+            alpha = 1.0 - math.exp(-2.0 * math.pi * self.cfg.gyro_lpf_hz * self.dt)
+            self.gyro_f += alpha * (gyro - self.gyro_f)
+            gyro = self.gyro_f.copy()
         state = (p, v, quat_to_mat(q), gyro)
         self.state_hist.append(state)
         return self.state_hist[0] if len(self.state_hist) == self.state_hist.maxlen else state
 
     def reset(self, scenario: str):
         cfg = self.cfg
+        self.dt = cfg.physics_dt
         mujoco.mj_resetData(self.model, self.data)
         self.model.opt.timestep = cfg.physics_dt
 
@@ -659,6 +731,10 @@ class Sim:
             enc.reset()
         for motor in self.motors:
             motor.reset()
+        for esc in self.esc:
+            esc.reset()
+        self.esc_cmd[:] = 0.0
+        self.gyro_f[:] = 0.0
         self.att.reset()
         self.mpc.reset()
         self.thrust_cmd[:] = 0.0
@@ -679,7 +755,8 @@ class Sim:
         self.dt = cfg.physics_dt
         self.t = 0.0
         self.scenario = scenario
-        self.controller = SCENARIO_META.get(scenario, (cfg.duration, "mpc"))[1]
+        self.controller = (self.controller_override
+                           or SCENARIO_META.get(scenario, (cfg.duration, "mpc"))[1])
         self.wind = (4.0, 0.30, np.array([0.8, 0.0, 0.0])) if scenario.startswith("disturb") else None
         self.duration = SCENARIO_META.get(scenario, (cfg.duration, "mpc"))[0]
         if cfg.duration and scenario not in SCENARIO_META:
@@ -727,6 +804,21 @@ class Sim:
         self.thrust_cmd = thrusts
         self.sat = sat
         self.wrench = wrench
+        if self.inner == "esc":
+            # DShot 油门是占空比：稳态转速 ~ throttle*w_max，推力 ~ throttle^2
+            t_full = self.cfg.k_f * self.w_cap * self.w_cap
+            self.esc_cmd = np.sqrt(np.clip(thrusts, 0.0, t_full) / t_full)
+
+    def _electrical_power(self) -> float:
+        cfg = self.cfg
+        power = 0.0
+        for i in range(4):
+            w = float(self.data.qvel[rotor_dof(self.model, i)])
+            tau = float(self.data.ctrl[i])
+            current = abs(tau) / max(cfg.k_t, 1e-9) + cfg.i0
+            power += (max(0.0, tau * w) + current * current * cfg.r_motor
+                      + cfg.v_bus * cfg.i0)
+        return power / max(cfg.drive_eff, 1e-9)
 
     def run(self, scenario: str = "hover", duration: Optional[float] = None):
         cfg = self.cfg
@@ -736,7 +828,7 @@ class Sim:
         log = {k: [] for k in (
             "t", "p", "v", "quat", "euler", "omega", "ref_p", "ref_v", "a_cmd",
             "thrust_cmd", "thrust_actual", "tau", "rotor_w", "tilt_deg", "sat",
-            "mpc_ms", "mpc_iters", "wind")}
+            "mpc_ms", "mpc_iters", "wind", "throttle", "power_w")}
         quat = np.zeros(4)
         for k in range(n):
             t = k * self.dt
@@ -748,11 +840,19 @@ class Sim:
             if k % self.att_every == 0:
                 self._attitude_control(state)
 
-            for i in range(4):
-                w_meas = self.encoders[i].update(self.data.qpos[self.joint_qadr[i]], self.dt)
-                self.data.ctrl[i] = self.motors[i].update(
-                    self.thrust_cmd[i], w_meas, self.dt, spin_sign(i))
+            if self.inner == "esc":
+                for i in range(4):
+                    w_true = float(self.data.qvel[rotor_dof(self.model, i)])
+                    self.data.ctrl[i] = self.esc[i].update(
+                        self.esc_cmd[i], w_true, self.dt, spin_sign(i))
+            else:
+                for i in range(4):
+                    w_meas = self.encoders[i].update(
+                        self.data.qpos[self.joint_qadr[i]], self.dt)
+                    self.data.ctrl[i] = self.motors[i].update(
+                        self.thrust_cmd[i], w_meas, self.dt, spin_sign(i))
 
+            power_w = self._electrical_power()
             apply_aero(self.model, self.data, cfg.k_f, cfg.k_m)
             wind_now = np.zeros(3)
             if self.wind is not None:
@@ -785,6 +885,8 @@ class Sim:
                 log["mpc_ms"].append(self.mpc_ms)
                 log["mpc_iters"].append(self.mpc_iters)
                 log["wind"].append(wind_now.copy())
+                log["throttle"].append(self.esc_cmd.copy())
+                log["power_w"].append(power_w)
 
         out = {key: np.asarray(val) for key, val in log.items()}
         out["thrust_max"] = self.thrust_max
@@ -795,6 +897,7 @@ class Sim:
         out["duration"] = duration
         out["scenario"] = self.scenario
         out["controller"] = self.controller
+        out["inner"] = self.inner
         return out
 
 
@@ -822,6 +925,8 @@ def compute_metrics(log) -> dict:
             np.linalg.norm(log["a_cmd"][:, :2], axis=1) >= 0.98 * log["a_h_cmd"])),
         "mpc_ms_mean": float(np.mean(log["mpc_ms"])),
         "mpc_ms_max": float(np.max(log["mpc_ms"])),
+        "power_steady_w": float(np.mean(log["power_w"][t >= 0.8 * float(t[-1])])),
+        "energy_wh": float(np.trapezoid(log["power_w"], t) / 3600.0),
         "max_rpm": float(np.max(np.abs(log["rotor_w"])) * 60.0 / (2.0 * math.pi)),
         "thrust_peak_n": float(np.max(np.sum(log["thrust_actual"], axis=1))),
         "mass_kg": float(log["mass"]),
@@ -925,10 +1030,11 @@ def plot_log(log, path):
 
 
 def write_metrics(rows, path):
-    keys = ["scenario", "controller", "duration", "rmse_3d_m", "rmse_xy_m", "rmse_z_m",
-            "final_err_m", "max_tilt_deg", "max_tilt_ratio", "max_accel", "sat_frac",
-            "tilt_sat_frac", "mpc_ms_mean", "mpc_ms_max", "max_rpm", "thrust_peak_n",
-            "tw_ratio", "max_dev_m", "recovery_s", "settle_s", "overshoot_x_m", "wall_s"]
+    keys = ["scenario", "controller", "inner", "duration", "rmse_3d_m", "rmse_xy_m",
+            "rmse_z_m", "final_err_m", "max_tilt_deg", "max_tilt_ratio", "max_accel",
+            "sat_frac", "tilt_sat_frac", "mpc_ms_mean", "mpc_ms_max", "max_rpm",
+            "thrust_peak_n", "tw_ratio", "power_steady_w", "energy_wh",
+            "max_dev_m", "recovery_s", "settle_s", "overshoot_x_m", "wall_s"]
     with open(path, "w", newline="", encoding="utf-8-sig") as f:
         writer = csv.DictWriter(f, fieldnames=keys, extrasaction="ignore")
         writer.writeheader()
@@ -959,6 +1065,7 @@ def main():
         metrics = compute_metrics(log)
         metrics["scenario"] = name
         metrics["controller"] = log["controller"]
+        metrics["inner"] = log["inner"]
         metrics["duration"] = log["duration"]
         metrics["wall_s"] = wall
         rows.append(metrics)
@@ -968,6 +1075,7 @@ def main():
               f"maxTilt={metrics['max_tilt_deg']:.1f}/{log['tilt_limit_deg']:.0f} deg  "
               f"mixSat={100 * metrics['sat_frac']:.1f}%  "
               f"tiltSat={100 * metrics['tilt_sat_frac']:.1f}%  "
+              f"P={metrics['power_steady_w']:.1f} W  "
               f"mpc={metrics['mpc_ms_mean']:.1f} ms  "
               f"wall={wall:.1f} s")
 

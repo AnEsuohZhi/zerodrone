@@ -67,3 +67,35 @@
   - 或在脚本入口处 `os.environ.setdefault("MUJOCO_GL", "disable")`（必须在 `import mujoco` 之前）。
 - `kicad-cli`、`arm-none-eabi-gcc` 尚未安装；阶段 3–5 与固件编译前需先补齐，否则只能生成源码/脚本，无法完成 DRC 与编译验证。
 - 仿真产物写入 `sim/out/`（不提交）；`hw/build/` 仅保留可复现的脚本与最终交付物。
+
+---
+
+## 6. A/B 双方案并行规范（2026-12-09）
+
+目标：**方案 B 先飞兜底，方案 A 持续迭代突破上限**。共享机体/气动/限幅，只分叉控制架构与硬件。
+
+### 6.1 共享底座（只维护一份）
+- `sim/drone_110mm.xml` 与 `sim/mpc_foc_sim.py::Config` 中的质量、惯量、`k_f/k_m`、单电机力矩/电流/转速上限、混控饱和逻辑。
+- 110mm 轴距、2.5 寸桨、2S–3S、25.5×25.5 mm 中心孔位、IMU U 型槽、ELRS/图传/SWD 接口。
+- 场景定义（hover / step / track / gust）与指标定义（RMSE、峰值偏移、恢复时间、最大倾角、功耗、求解时间）。
+
+### 6.2 变体 A：FOC + MPC（`inner="foc"`, `controller="mpc"`）
+- 4× 集成三相驱动（如 DRV8316R）+ 4× 电感编码器 + 相电流采样；FOC 20 kHz、姿态 1 kHz、MPC 50–100 Hz。
+- 硬件目标目录：`hw_a_foc_mpc/`；BOM 含编码器、DRV8316R、H7 主控。
+- 允许使用更高算力/更高成本，但不得修改共享机体参数来“赢”对比。
+
+### 6.3 变体 B：无感电调 + 串级 PID（`inner="esc"`, `controller="pid"`）
+- 4 路 DShot 电调（AIO ESC 或 4× AM32/Bluejay），无编码器、无相电流；仅保留母线电流采样。
+- 首选极简落地：中心叠装现成微型四合一电调，机臂 PCB 只做无源三相转接；全一体板版本作为后续。
+- 硬件目标目录：`hw_b_esc_pid/`；软件可直接 Betaflight，或复用本仓库的 PID 基线。
+
+### 6.4 对标口径（强制）
+- 同一架 `drone_110mm.xml`、同一 `k_f/k_m`、同一单电机 `tau_max/i_max`、同一混控饱和逻辑。
+- A 建模：编码器量化 + FOC 等效力矩滞后；B 建模：2 ms DShot 延迟 + 3 ms 转速跟踪 + 250 Hz 陀螺低通。
+- 功耗使用同一驱动效率与电机模型，**不虚构 FOC 的效率优势**；声学/低速换向纹波未建模，结论只用于控制架构对比。
+- B 必须先通过 hover/step/gust 不发散；A 只有在阵风峰值偏移或恢复时间上比 B 好 ≥15%，且不超 35° 倾角/推力限幅时，才进入 A 的硬件打样。
+- 当前基线（`sim/out/benchmark_ab.csv`）：A gust 0.278 m / 1.39 s vs B 0.338 m / 1.74 s；A RMSE 0.067 vs B 0.092；step 调节 0.73 s vs 0.70 s；悬停功耗均 37.3 W（模型内相同）；A 求解 0.57 ms vs B 0.07 ms。**A 通过 15% 门槛，但 B 仍应先打样。**
+
+### 6.5 阶段 3 起的目录拆分
+- 保持 `sim/` 单目录直到阶段 2 结束；阶段 3 再拆 `shared/airframe_110mm.yaml`、`hw_a_foc_mpc/`、`hw_b_esc_pid/`。
+- 拆分时只移动文件，不改参数；任何机体参数变更必须同时影响 A/B 两条链路。

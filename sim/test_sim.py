@@ -137,6 +137,32 @@ def test_circle_trajectory_derivatives_match_finite_difference():
     assert np.allclose(a, a_fd, atol=1e-5)
 
 
+def test_esc_respects_dshot_delay_and_tracks_throttle():
+    cfg = sim.Config()
+    esc = sim.ESCMotor(cfg, rotor_inertia=1e-6, delay_s=0.002, lag_s=0.003)
+    dt = cfg.physics_dt
+    w = 0.0
+    tau = 0.0
+    for _ in range(5):                      # 2 ms 延迟内不应出力
+        tau = esc.update(0.5, w, dt, spin=1.0)
+    assert abs(tau) < 1e-9
+    for _ in range(3000):                   # 0.6 s 后应跟踪 50% 油门对应转速
+        tau = esc.update(0.5, w, dt, spin=1.0)
+        w += (tau - cfg.k_m * w * abs(w)) / 1e-6 * dt
+    w_ref = 0.5 * cfg.v_bus / cfg.k_e
+    assert abs(w - w_ref) < 0.03 * w_ref
+
+
+def test_esc_sim_hover_climbs_with_pid_baseline():
+    cfg = sim.Config()
+    quad = sim.Sim(cfg, inner="esc", controller="pid")
+    log = quad.run("hover", 1.5)
+    assert np.all(np.isfinite(log["p"]))
+    assert np.all(np.isfinite(log["thrust_cmd"]))
+    assert np.all(log["power_w"] >= 0.0)
+    assert log["p"][-1, 2] > 0.6
+
+
 def test_foc_speed_loop_tracks_commanded_thrust():
     cfg = sim.Config()
     J = 1e-6
