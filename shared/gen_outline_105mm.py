@@ -1,5 +1,5 @@
 """
-110mm 4 层 PCB 机架板框/孔位/避让区生成器（A/B 共享几何）。
+105mm 4 层 PCB 机架板框/孔位/避让区生成器（A/B 共享几何）。
 
 当前输出：
   * shared/out/outline_<A|B>.json   — 可被 KiCad 脚本/评审工具消费的几何基准
@@ -10,11 +10,11 @@
     避免在未安装 pcbnew 的机器上伪造一个不可制造的 .kicad_pcb。
   * 安装 KiCad 后，用 pcbnew 读取 JSON 的 primitives，做 union + R6 圆角，
     再写 Edge.Cuts；`--check` 会先验证所有关键尺寸。
-  * A 变体在 4 个电机中心加 Ø8 mm 全层禁铺/挖空；B 变体没有该避让区。
+  * A 变体在 4 个电机中心加 Ø5 mm、仅 B.Cu 的 MT6701 局部避让；B 变体没有该避让区。
 
 运行：
-    py -3 shared/gen_outline_110mm.py --variant A --check
-    py -3 shared/gen_outline_110mm.py --variant B
+    py -3 shared/gen_outline_105mm.py --variant A --check
+    py -3 shared/gen_outline_105mm.py --variant B
 """
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
-AIRFRAME = ROOT / "shared" / "airframe_110mm.yaml"
+AIRFRAME = ROOT / "shared" / "airframe_105mm.yaml"
 OUT_DIR = ROOT / "shared" / "out"
 
 
@@ -63,6 +63,11 @@ def geometry(airframe: dict, variant: str) -> dict:
         enc = {"diameter_mm": d, "layers": a["variants"]["A"]["encoder_keepout_layers"],
                "centers": centers}
 
+    iw, ih = (float(v) for v in a["imu"]["island_mm"])
+    slot_off = iw / 2.0 + 1.5
+    u_slot_path = [[-slot_off, slot_off], [-slot_off, -slot_off],
+                   [slot_off, -slot_off], [slot_off, slot_off]]
+
     return {
         "name": f"{a['name']}-{variant}",
         "variant": variant,
@@ -77,7 +82,8 @@ def geometry(airframe: dict, variant: str) -> dict:
             "material": board["material"],
         },
         "center_plate": {"size_mm": [float(a["center_plate_mm"]),
-                                     float(a["center_plate_mm"])]},
+                                     float(a["center_plate_mm"])],
+                         "chamfer_mm": float(a["center_plate_chamfer_mm"])},
         "motor_centers": centers,
         "arms": [
             {"center": [cx, cy], "width_mm": float(a["arm_width_mm"]),
@@ -87,9 +93,10 @@ def geometry(airframe: dict, variant: str) -> dict:
         ],
         "holes": holes,
         "imu": {
-            "island_mm": [float(v) for v in a["imu"]["island_mm"]],
+            "island_mm": [iw, ih],
             "slot_width_mm": float(a["imu"]["slot_width_mm"]),
-            "u_slot_path": [[-7.0, 7.0], [-7.0, -7.0], [7.0, -7.0], [7.0, 7.0]],
+            "neck_mm": float(a["imu"]["neck_mm"]),
+            "u_slot_path": u_slot_path,
             "open_side": "+y",
         },
         "encoder_keepouts": enc,
@@ -105,7 +112,7 @@ def check_geometry(geo: dict, airframe: dict) -> None:
     wb = float(a["wheelbase_mm"])
     d = math.dist(geo["motor_centers"][0], geo["motor_centers"][2])
     assert abs(d - wb) < 0.05, f"diagonal wheelbase {d} != {wb}"
-    assert abs(d - 110.0) < 0.5
+    assert abs(d - 105.0) < 0.5
     assert geo["stackup"]["layers"] == 4
     assert abs(geo["stackup"]["thickness_mm"] - 2.0) < 1e-9
     centers = {(round(h["x"], 3), round(h["y"], 3)) for h in geo["holes"]}
@@ -118,12 +125,12 @@ def check_geometry(geo: dict, airframe: dict) -> None:
             assert (round(half_diag + sx * motor_half, 3),
                     round(-half_diag + sy * motor_half, 3)) in centers, "motor hole missing"
     if geo["variant"] == "A":
-        assert geo["encoder_keepouts"]["diameter_mm"] == 8.0
-        assert geo["encoder_keepouts"]["layers"] == 4
+        assert geo["encoder_keepouts"]["diameter_mm"] == 5.0
+        assert geo["encoder_keepouts"]["layers"] == 1
     else:
         assert geo["encoder_keepouts"] is None
     assert geo["imu"]["slot_width_mm"] > 0
-    keepout = ("8 mm all layers" if geo["encoder_keepouts"] else "none")
+    keepout = ("5 mm B.Cu" if geo["encoder_keepouts"] else "none")
     print(f"check OK: {geo['name']}  wheelbase={d:.2f} mm  "
           f"stackup={geo['stackup']['layers']}L/{geo['stackup']['thickness_mm']} mm  "
           f"holes={len(geo['holes'])}  keepout={keepout}")
@@ -150,14 +157,20 @@ def to_svg(geo: dict) -> str:
         '<g stroke="#5ad18a" stroke-width="0.8" fill="#1f7a4d" fill-opacity="0.55">',
     ]
     cp = geo["center_plate"]["size_mm"]
-    parts.append(f'<rect x="{X(-cp[0]/2):.2f}" y="{Y(cp[1]/2):.2f}" '
-                 f'width="{cp[0]*scale:.2f}" height="{cp[1]*scale:.2f}" rx="2"/>')
+    ch = geo["center_plate"]["chamfer_mm"]
+    hp = cp[0] / 2.0
+    octagon = [
+        (-hp + ch, -hp), (hp - ch, -hp), (hp, -hp + ch), (hp, hp - ch),
+        (hp - ch, hp), (-hp + ch, hp), (-hp, hp - ch), (-hp, -hp + ch),
+    ]
+    pts = " ".join(f"{X(x):.2f},{Y(y):.2f}" for x, y in octagon)
+    parts.append(f'<polygon points="{pts}"/>')
     for arm in geo["arms"]:
         cx, cy = arm["center"]
         r = math.hypot(cx, cy)
         ux, uy = cx / r, cy / r
         vx, vy = -uy, ux
-        r0, r1 = 15.0, r
+        r0, r1 = hp, r
         hw = arm["width_mm"] / 2.0
         pts = [
             (ux * r0 + vx * hw, uy * r0 + vy * hw),

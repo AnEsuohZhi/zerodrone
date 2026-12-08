@@ -1,5 +1,5 @@
 """
-共享底座：110mm 四旋翼的 MJCF 被控对象、气动、传感器、混控、姿态环、
+共享底座：105mm 四旋翼的 MJCF 被控对象、气动、传感器、混控、姿态环、
 参考轨迹、功耗模型和闭环调度。
 
 A/B 两条控制路线只通过 `Sim(cfg, controller)` 注入：
@@ -32,12 +32,13 @@ import yaml
 G = 9.81
 SIM_DIR = Path(__file__).resolve().parent
 ROOT_DIR = SIM_DIR.parent
-XML_PATH = SIM_DIR / "drone_110mm.xml"
-AIRFRAME_PATH = ROOT_DIR / "shared" / "airframe_110mm.yaml"
+XML_PATH = SIM_DIR / "drone_105mm.xml"
+AIRFRAME_PATH = ROOT_DIR / "shared" / "airframe_105mm.yaml"
 OUT_DIR = SIM_DIR / "out"
 
-k_f_default = 1.5e-7      # N/(rad/s)^2
-k_m_default = 2.0e-9      # N*m/(rad/s)^2
+k_f_default = 1.0e-7      # N/(rad/s)^2  (2 inch / 51 mm)
+k_m_default = 1.0e-9      # N*m/(rad/s)^2
+
 SPIN = (-1.0, 1.0, -1.0, 1.0)   # m0 右前 CW, m1 右后 CCW, m2 左后 CW, m3 左前 CCW
 
 
@@ -140,22 +141,22 @@ class Config:
     # 气动
     k_f: float = k_f_default
     k_m: float = k_m_default
-    # 电机 / FOC（2S 450mAh 基准；3S 把 v_bus 改 12.6）
+    # 电机 / FOC（2S、1102/1103 8000-10000KV、6A/轴）
     v_bus: float = 8.4
-    r_motor: float = 0.22
-    k_e: float = 0.0026
-    k_t: float = 0.0025
-    i_max: float = 12.0
-    tau_max: float = 0.030
+    r_motor: float = 0.25
+    k_e: float = 0.0012
+    k_t: float = 0.0012
+    i_max: float = 6.0
+    tau_max: float = 0.0072
     tau_lag: float = 1.5e-4
-    speed_kp: float = 1.5e-4
-    speed_ki: float = 0.02
+    speed_kp: float = 5.0e-5
+    speed_ki: float = 0.002
     rpm_cap: float = 0.0
     encoder_bits: int = 12
     speed_lpf: float = 4e-4
     # 方案 B：无感电调（DShot）+ 串级 PID
     esc_delay_s: float = 0.002
-    esc_lag_s: float = 0.003
+    esc_lag_s: float = 0.008
     gyro_lpf_hz: float = 0.0
     pid_kp: float = 5.0
     pid_kd: float = 4.0
@@ -164,8 +165,9 @@ class Config:
     att_kd: float = 0.0020
     att_ki: float = 0.010
     att_integ_max: float = 0.6
-    tau_body_max: float = 0.10
+    tau_body_max: float = 0.040
     mixer_headroom: float = 0.95
+    disturb_force_n: float = 0.42   # 与旧 0.8 N/140 g 同量级的侧风加速度
     # MPC
     mpc_dt: float = 0.02
     horizon: int = 20
@@ -203,7 +205,7 @@ def load_airframe(path: Optional[str] = None) -> dict:
 
 
 def check_airframe(model, data, path: Optional[str] = None) -> dict:
-    """校验 MJCF 与 shared/airframe_110mm.yaml 的关键设计值没有漂移。"""
+    """校验 MJCF 与 shared/airframe_105mm.yaml 的关键设计值没有漂移。"""
     air = load_airframe(path)
     mujoco.mj_forward(model, data)
     a_mm = abs(float(model.body_pos[body_id(model, "motor0")][0])) * 1000.0
@@ -444,6 +446,8 @@ class Sim:
         ]
 
         w_cap = cfg.v_bus / max(cfg.k_e, 1e-9)
+        # 2 寸 2S 的瓶颈是 6A/DRV8316R 力矩，不是母线电压
+        w_cap = min(w_cap, math.sqrt(cfg.tau_max / max(cfg.k_m, 1e-12)))
         if cfg.rpm_cap > 0:
             w_cap = min(w_cap, cfg.rpm_cap * 2.0 * math.pi / 60.0)
         self.w_cap = w_cap
@@ -580,7 +584,7 @@ class Sim:
         self.log_every = max(1, int(round(cfg.log_dt / cfg.physics_dt)))
         self.scenario = scenario
         self.duration = SCENARIO_META.get(scenario, cfg.duration)
-        self.wind = ((4.0, 0.30, np.array([0.8, 0.0, 0.0]))
+        self.wind = ((4.0, 0.30, np.array([cfg.disturb_force_n, 0.0, 0.0]))
                      if scenario == "disturb" else None)
 
         self.state_hist.clear()

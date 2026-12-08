@@ -1,98 +1,96 @@
-# AGENTS.md — 110mm 微型四旋翼双方案并行工程（方案 A：FOC+MPC / 方案 B：ESC+PID）
+# AGENTS.md — 105mm 微型四旋翼双方案并行工程（A：FOC+MPC / B：ESC+PID）
 
 ## 1. 项目概述与双轨架构
-本仓库用于并行开发与对比两套 **110mm 对角线轴距** 的微型穿越机方案（共享 2.5 英寸 / 65mm 螺旋桨、2S–3S 锂聚合物电池、一体化 4 层 PCB 机架及 MuJoCo 物理机身模型）：
+本仓库并行开发与对比两套 **105mm 对角线轴距** 的微型穿越机方案（共享 **2.0 英寸 / 51mm** 螺旋桨、**2S** 锂聚合物电池、一体化 4 层 PCB 机架及 MuJoCo 物理机身模型）：
 
-- **方案 A（自研高精路线：`FOC + MPC`）**：单颗高算力主控直接驱动 4 路 FOC（含电感编码器与相电流采样），外环运行带物理约束的 MPC，用于验证低速静音悬停、精确力矩控制与防饱和约束优化。
-- **方案 B（主流基线路线：`无感 ESC + 串级 PID`）**：采用广泛使用的 DShot 无感电调 + 串级 PID/前馈架构，作为高可靠飞行基线，用于快速验证 110mm PCB 机架机械强度、减震特性，并在仿真中作为方案 A 的性能对照组。
+- **方案 A（自研高精路线：`FOC + MPC`）**：`STM32H743VIT6` 直接驱动 4 路 FOC（4×`DRV8316R` + 4×`MT6701` 磁编码器 + 相电流采样），外环运行带物理约束的 MPC，用于低速精确力矩、防饱和与抗阵风。
+- **方案 B（主流基线路线：`无感 ESC + 串级 PID`）**：同一 `H743VIT6` + DShot600 + 15–20A 四合一 AIO ESC，无编码器/相电流，作为先飞兜底与 A 的对照组。
 
 默认交流与注释语言：**简体中文**（代码标识符、物理量单位与通用术语可使用英文/国际单位制）。
 
 ---
 
 ## 2. 仓库目录规范
-请严格按以下目录组织代码、硬件脚本与产物：
-
-- `AGENTS.md` — 本工程规范与双方案约束说明。
-- `shared/` — 双方案共享定义：
-  - `airframe_110mm.yaml` — 共享物理参数（110mm 轴距、2.5 寸桨、质量/转动惯量、电池规格）。
-  - `gen_outline_110mm.py` — 共享 110mm 4 层 PCB 机架板框、安装孔与 IMU 减震槽生成脚本。
-- `sim/` — MuJoCo 仿真与双方案对比：
-  - `drone_110mm.xml` — 共享四旋翼 MJCF 物理模型。
-  - `ctrl_foc_mpc.py` — 方案 A 控制器（带约束 MPC 外环 + FOC 电流/位置内环）。
-  - `ctrl_esc_pid.py` — 方案 B 控制器（无感 ESC 延迟/推力模型 + 串级 PID 与前馈）。
-  - `benchmark_ab.py` — 并行对比脚本（输出悬停功耗、阶跃响应、抗阵风恢复与电机饱和曲线）。
-- `fw_a_foc_mpc/` — 方案 A 嵌入式固件（STM32H7 底层 20kHz FOC + 1kHz 姿态 + 50–100Hz MPC）。
-- `fw_b_esc_pid/` — 方案 B 嵌入式固件（DShot 驱动 + 串级 PID/前馈，或 Betaflight 硬件配置文件）。
-- `hw_a_foc_mpc/` — 方案 A 原理图、PCB 布局脚本、KiCad 工程与 `build/` 制板产物。
-- `hw_b_esc_pid/` — 方案 B 原理图、PCB 布局脚本、KiCad 工程与 `build/` 制板产物。
-- `bom/` — 自动生成的双方案对照 BOM 表（`bom_a.csv`、`bom_b.csv` 与汇总对比 `bom_compare.md`）。
-
----
-
-## 3. 共享硬件与安全红线（A/B 两套方案均须遵守）
-1. **4 层 PCB 机架结构基准**：
-   - 板厚 **2.0 mm**、铜厚 **外层 2 oz / 内层 1 oz**、True-X 构型、对角线轴距 **110 mm**、机臂宽 **10–12 mm**、机臂根部圆弧过渡 **R ≥ 6 mm**。
-   - 中心预留 **25.5 × 25.5 mm** M2 安装孔；四个机臂末端预留 **9 × 9 mm** M2 电机安装孔。
-2. **电气安全底线**：
-   - **严禁在机臂上走 `VBAT+` 电池正极铜皮**，机臂仅走电机三相线（`U/V/W`）及必要传感器信号，防止断臂直接引爆电池。
-   - 电源入口必须配置 TVS 瞬态抑制二极管与低 ESR 固态滤波电容。
-3. **IMU 减震与电源隔离**：
-   - 陀螺仪（默认 `ICM-42688-P`）置于铣槽隔离的 U 型防震孤岛上，跨槽走线采用细长蛇形线，并由独立低噪声 LDO（`3.3V_IMU`）单独供电。
-4. **标准外部接口**：
-   - 统一预留板载 `XT30` 电池接口、`ELRS` 接收机接口（UART + 5V/GND）、图传接口（SH1.0 + LC 滤波供电 + 可选 OSD UART）及 `SWD / Type-C` 调试口。
+- `AGENTS.md` — 本规范与双方案约束。
+- `shared/`
+  - `airframe_105mm.yaml` — 共享物理参数（105mm、51mm 桨、72g、2S、限幅）。
+  - `gen_outline_105mm.py` — 共享 4 层 PCB 板框/孔位/IMU 槽/编码器局部避让。
+  - `out/outline_A|B.{json,svg}` — 几何评审件。
+- `sim/`
+  - `drone_105mm.xml` — 共享 MJCF。
+  - `vehicle.py` — A/B 共享被控对象/气动/传感器/混控/姿态/功耗/调度。
+  - `ctrl_foc_mpc.py` — A：带约束 MPC + FOC + MT6701。
+  - `ctrl_esc_pid.py` — B：PID + DShot ESC + 陀螺低通。
+  - `benchmark_ab.py` — 同机 A/B 对标。
+  - `sweep_params.py` / `test_sim.py` — 额外设计扫描与 14 个测试。
+- `fw_a_foc_mpc/` — A 固件接口/任务预算（20 kHz FOC / 1 kHz 姿态 / 50–100 Hz MPC）。
+- `fw_b_esc_pid/` — B 固件接口（DShot / 串级 PID / Betaflight 兜底）。
+- `hw_a_foc_mpc/` / `hw_b_esc_pid/` — 各自原理图/PCB 约束与 `build/`。
+- `bom/` — `parts_db.yaml`、`bom_a.csv`、`bom_b.csv`、`bom_compare.md`。
 
 ---
 
-## 4. 双方案独立技术约束
-
-### 4.1 方案 A：`FOC + MPC`（`hw_a_foc_mpc/` & `fw_a_foc_mpc/`）
-- **主控与驱动**：主控采用 **STM32H743 / H723**；每轴采用集成三相驱动芯片（如 `DRV8316R`，3-PWM 模式 + 内置电流采样）及 1 颗微型电感编码器（贴装于机臂末端底层，正对电机轴端金属靶标）。
-- **编码器避让区**：每个机臂末端中心直径 **8 mm** 范围内，PCB 全部 4 层必须设置铺铜/走线避让区（`Keepout`），严禁地平面遮挡电磁感应。
-- **控制频率分层**：
-  - `20 kHz` 最高优先级中断：4 路 FOC 电流/位置环、编码器 SPI 读取、SVPWM 更新与硬件过流保护（严禁重型矩阵求解或阻塞操作）。
-  - `1 kHz` 中频环：IMU 姿态解算与混控。
-  - `50–100 Hz` 低频外环：带约束 MPC（显式包含单电机电流/力矩上限、最大倾角限制与控制增量平滑约束，控制时域与维度需保持精简以防超时）。
-
-### 4.2 方案 B：`无感 ESC + 串级 PID`（`hw_b_esc_pid/` & `fw_b_esc_pid/`）
-- **主控与驱动**：主控采用 **STM32F405 / F722**（或与方案 A 统一用 H7）；电机驱动采用 **DShot600** 对接 4 路无感电调（支持中心叠装现成 15A–20A 微型四合一电调，或在中心边缘集成 4 路 `STM32G071 + MOSFET` 刷开源 `AM32` 固件）。
-- **传感器精简**：去掉 4 颗电感编码器与三相相电流采样，机臂仅走高可靠性 `U/V/W` 粗铜皮，仅在电源总回流处保留 1 颗母线电流采样电阻用于功耗监控与过流保护。
-- **控制架构**：`1–4 kHz` 串级 PID + 遥控前馈（Feedforward）+ 双向 DShot 转速滤波 / 陀螺仪动态陷波滤波。
-
----
-
-## 5. 仿真接口与 OpenCode 工作流规范
-1. **统一物理量纲**：`sim/` 与 `fw_*/` 跨模块接口统一采用国际单位制（`rad`、`rad/s`、`A`、`N*m`、`N`、`V`、`s`），高层控制不得直接耦合底层寄存器或原始 ADC 计数值。
-2. **小步快跑、逐项验证**：每次只生成或修改一个文件/子模块；完成后必须运行对应验证命令（Python 仿真、C 编译/单测或 `kicad-cli pcb drc`）并汇报实际结果。
-3. **禁止虚构未核实封装与料号**：选型时明确标注假设，确保原理图、PCB 封装与 `bom/` 物料表位号一一对应。
-4. **破坏性改动前先确认**：覆盖已生成的 Gerber / BOM 文件或修改共享接口结构体前，需先向用户确认。
+## 3. 共享硬件与安全红线（A/B 均须遵守）
+1. **4 层 PCB 机架**：
+   - 板厚 **2.0 mm**、外层 **2 oz** / 内层 **1 oz**、True-X、对角线 **105 mm**（电机中心到原点 52.5 mm）。
+   - 中心主板 **34×34 mm**，四角 45° 倒角；机臂宽 **10 mm**、根部 **R6**。
+   - 中心 **25.5×25.5 mm** M2；电机端 **9×9 mm** M2。
+   - 2 寸桨 **51 mm**；相邻桨尖净空 **23.2 mm**。
+2. **电气安全**：
+   - **机臂严禁走 VBAT+**；机臂只走 U/V/W（A 另加 MT6701 信号），断臂不引爆电池。
+   - 入口 TVS `SMBJ15CA` + 低 ESR 固态电容；单轴峰值 **6 A**。
+3. **IMU**：
+   - `ICM-42688-P` 置于 **8×8 mm** U 型槽孤岛，槽宽 **1.2 mm**，颈部 **2.5 mm**；
+     蛇形跨槽，独立 `3.3V_IMU` LDO（`LP5907`）。
+4. **接口**：XT30（`Amass XT30PW-M`）、ELRS UART、VTX SH1.0 + LC、SWD/Type-C。
 
 ---
 
-## 6. 本机环境与当前实现状态（自动记录，2026-12-09）
+## 4. 双方案独立约束
+
+### 4.1 方案 A：FOC + MPC
+- 主控 **STM32H743VIT6**；4× **DRV8316RRGFR**（3-PWM + 内置 CSA）；4× **MT6701QT-STD**（QFN-16，SPI）。
+- **编码器避让**：MT6701 贴机臂末端 B.Cu，中心 **Ø4×1.5 mm** 径向磁铁；只做 **Ø5 mm 局部** 铺铜/走线避让，
+  **不再要求旧版 Ø8 四层大挖空**。
+- 频率：20 kHz FOC/编码器/SVPWM/过流；1 kHz 姿态/混控；50–100 Hz 带约束 MPC。
+- 6 A/轴、`tau_max=0.0072 N*m`；MPC 需含电流/力矩、倾角、增量平滑约束。
+
+### 4.2 方案 B：无感 ESC + PID
+- 主控 **STM32H743VIT6**（与 A 共用）；DShot600 对接 15–20A 25.5×25.5 AIO ESC。
+- 无编码器、无相电流；机臂只走 U/V/W；母线 **2 mΩ 2512 shunt + INA180A1**。
+- `1–4 kHz` 串级 PID + 前馈 + 陀螺低通/动态陷波；可直接 Betaflight。
+
+---
+
+## 5. 仿真接口与工作流
+1. 统一 SI 量纲（`rad`、`rad/s`、`A`、`N*m`、`N`、`V`、`s`）；高层不读寄存器/ADC 原始值。
+2. 小步快跑；每次修改后运行 Python 测试/仿真、C 编译或 `kicad-cli pcb drc` 并汇报。
+3. 禁止虚构未核实封装/料号；以 `bom/parts_db.yaml` 为准，原理图/PCB/BOM 位号一一对应。
+4. 覆盖 Gerber/BOM 或改共享接口前先确认。
+
+---
+
+## 6. 本机环境与当前状态（2026-12-09）
 
 ### 6.1 环境
-- 解释器：`py -3`（Python 3.11.9）。`python` 是 Windows Store 占位符，不要使用。
-- 已装：MuJoCo 3.3.3、numpy 2.4.6、scipy 1.17.1、matplotlib、PyYAML 6.0.3。
-- **Windows 的 `MUJOCO_GL=egl` 非法**：`sim/vehicle.py` 在 `import mujoco` 前自动覆盖为 `disable`；不需要手动设置。
-- `kicad-cli`、`arm-none-eabi-gcc` **尚未安装**；阶段 2 的 C 编译和阶段 3–5 的 DRC 前必须补齐。
+- `py -3`（Python 3.11.9）；MuJoCo 3.3.3、numpy 2.4.6、scipy 1.17.1、matplotlib、PyYAML 6.0.3。
+- Windows 的 `MUJOCO_GL=egl` 非法；`sim/vehicle.py` 自动改 `disable`。
+- `kicad-cli`、`arm-none-eabi-gcc` **未安装**；C 编译/DRC 尚不可执行。
 
 ### 6.2 当前实现
-- `sim/vehicle.py`：A/B 共享的被控对象、气动、传感器、混控、姿态环、参考、功耗和闭环调度。**这是共享底座，不复制到两边。**
-- `sim/ctrl_foc_mpc.py`：A 的 MPC + FOC 转速/力矩内环 + 编码器。
-- `sim/ctrl_esc_pid.py`：B 的位置 PID + 无感 ESC 延迟/转速模型 + 陀螺低通。
-- `sim/benchmark_ab.py`：同一架模型上的 A/B 对标，输出 `sim/out/benchmark_ab.{csv,png}`。
-- `sim/sweep_params.py` 与 `sim/test_sim.py`：额外的设计扫描与 14 个测试；不属于 A/B 主链路，但必须保持绿色。
-- `shared/airframe_110mm.yaml` 与 `shared/gen_outline_110mm.py`：共享机体基准与板框/孔位/避让区几何生成器（当前输出 SVG/JSON；KiCad 闭合轮廓待安装 pcbnew 后生成）。
+- `sim/vehicle.py`：共享底座（MJCF、气动、传感器、混控、姿态、参考、功耗、调度）。
+- `sim/ctrl_foc_mpc.py` / `ctrl_esc_pid.py`：A/B 控制器。
+- `sim/benchmark_ab.py`：A/B 对标，输出 `sim/out/benchmark_ab.{csv,png}`。
+- `sim/test_sim.py`：14 个测试；`sweep_params.py`：可选设计扫描。
+- `shared/gen_outline_105mm.py`：输出 105mm A/B SVG+JSON；KiCad 闭合 Edge.Cuts 待 pcbnew。
 
-### 6.3 A/B 基线（`sim/out/benchmark_ab.csv`）
-同一 `k_f/k_m`、质量、单电机力矩/电流上限；B 含 2 ms DShot + 3 ms 转速跟踪 + 250 Hz 陀螺低通，A 含编码器量化 + FOC 滞后；功耗用同一驱动效率。
+### 6.3 A/B 基线（同一架 105mm、72g、51mm 桨、2S）
+同一 `k_f=1e-7`、`k_m=1e-9`、`tau_max=0.0072`、`i_max=6A`；B 含 2 ms DShot + 8 ms 转速跟踪 + 250 Hz 陀螺低通；功耗同一模型。
 
-- A：悬停 RMSE 26 mm，阶跃 26 mm/0.73 s，阵风 67 mm/0.278 m/1.39 s，求解 0.5–1.0 ms。
-- B：悬停 39 mm，阶跃 38 mm/0.70 s，阵风 92 mm/0.338 m/1.74 s，求解 0.07–0.08 ms。
-- 悬停功耗均 37.3 W（模型内相同）；A 在阵风峰值/恢复上分别好 18%/20%，通过 ≥15% 门槛。
-- **结论：B 先打样兜底，A 继续迭代；A 的硬件打样必须等 B 机架/振动数据回来后再启动。**
+- A：悬停 RMSE **11.5 mm**，阶跃 **12.9 mm / 0.79 s / 2.2 mm 超调**，阵风 **65.8 mm / 0.294 m / 1.28 s**，求解 **0.5–0.9 ms**。
+- B：悬停 **17.2 mm**，阶跃 **18.7 mm / 0.75 s / 3.1 mm**，阵风 **89.1 mm / 0.358 m / 1.52 s**，求解 **0.07–0.08 ms**。
+- 悬停功耗均 **17.6 W**；A 阵风峰值 **−18%**、恢复 **−16%**，通过 ≥15% 门槛。
+- **结论：B 先打样；A 等 B 机架/振动数据后再打板。**
 
 ### 6.4 产物
-- 仿真产物写入 `sim/out/`（已 gitignore），不提交。
-- `shared/out/` 的 SVG/JSON 是几何评审件，提交；KiCad/Gerber 只在 `hw_*/build/` 生成。
+- `sim/out/` 已 gitignore；`shared/out/` 的 SVG/JSON 提交；`hw_*/build/` 只放 KiCad/Gerber 产物。

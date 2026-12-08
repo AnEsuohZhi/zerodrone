@@ -1,5 +1,5 @@
 """
-A/B 并行对标：同一架 110mm 模型、同一套气动/质量/推力/电流上限。
+A/B 并行对标：同一架 105mm 模型、同一套气动/质量/推力/电流上限。
 
 A = FOC + 带约束 MPC（编码器 + 20 kHz 等效力矩环）
 B = 无感电调 + 串级 PID（DShot 2 ms 延迟 + 3 ms 转速跟踪 + 250 Hz 陀螺低通）
@@ -84,7 +84,7 @@ def plot_compare(results, path):
     import matplotlib.pyplot as plt
 
     fig, axs = plt.subplots(2, 3, figsize=(15.5, 9.0))
-    fig.suptitle("A/B benchmark on the same 110 mm airframe", fontsize=13)
+    fig.suptitle("A/B benchmark on the same 105 mm airframe", fontsize=13)
 
     ax = axs[0, 0]
     for scheme in SCHEMES:

@@ -1,6 +1,6 @@
 # fw_a_foc_mpc — 方案 A 固件（FOC + MPC）
 
-目标 MCU：**STM32H743 / H723**。当前目录只有接口与任务预算，**尚未写 C 代码**；
+目标 MCU：**STM32H743VIT6**（LQFP-100）。当前目录只有接口与任务预算，**尚未写 C 代码**；
 参考实现是 `sim/ctrl_foc_mpc.py` 与 `sim/vehicle.py`。需要 `arm-none-eabi-gcc`
 后才能编译/验证，禁止在没有编译结果的情况下声称“已实现”。
 
@@ -19,7 +19,7 @@
 fw_a_foc_mpc/
   main.c            时钟/外设/中断优先级
   foc.c/.h          电流环、SVPWM、母线电压/电流限幅
-  encoder.c/.h      4× 电感编码器 SPI + 角度零位/滤波
+  encoder.c/.h      4× MT6701 磁编码器 SPI + 角度零位/滤波
   attitude.c/.h     共享姿态环（对应 vehicle.AttitudeController）
   mixer.c/.h        总推力优先的饱和混控（对应 vehicle.Mixer）
   mpc.c/.h          QP 预计算、FISTA、热启动、倾角/推力约束
@@ -37,9 +37,9 @@ fw_a_foc_mpc/
 
 ## 安全
 
-- 单电机 `i_max=12 A`、`tau_max=0.030 N*m`；母线过压/欠压、堵转、看门狗。
+- 单电机 `i_max=6 A`、`tau_max=0.0072 N*m`（DRV8316R 6A/轴降额）；母线过压/欠压、堵转、看门狗。
 - 遥控失控：0.5 s 内降到安全推力并锁定；MPC 输出斜率限幅。
-- 上电顺序：先母线采样自检 → 编码器零位 → 电流零漂 → 允许解锁。
+- 上电顺序：先母线采样自检 → MT6701 零位/磁铁检查 → 电流零漂 → 允许解锁。
 
 ## 状态
 

@@ -1,0 +1,68 @@
+# 105mm / 2 寸 / 2S 双方案共享机体基准（2026-12-09 锁定）
+# 设计意图；MuJoCo 的 sim/drone_105mm.xml 是动力学实现。
+# 核心料号/封装见 bom/parts_db.yaml。
+airframe:
+  name: zerodrone-105
+  wheelbase_mm: 105.0          # 对角电机中心距
+  motor_radius_mm: 52.5        # 电机中心到原点
+  prop_diameter_mm: 51.0       # 2.0 inch
+  arm_width_mm: 10.0
+  arm_root_radius_mm: 6.0
+  center_plate_mm: 34.0
+  center_plate_chamfer_mm: 3.0 # 四角 45 度倒角
+  board:
+    layers: 4
+    thickness_mm: 2.0
+    copper_outer_oz: 2.0
+    copper_inner_oz: 1.0
+    material: FR-4
+  mounting:
+    center_hole_pitch_mm: 25.5
+    center_hole_diameter_mm: 2.2
+    motor_hole_pitch_mm: 9.0
+    motor_hole_diameter_mm: 2.2
+  imu:
+    part: ICM-42688-P
+    island_mm: [8.0, 8.0]
+    slot_width_mm: 1.2
+    neck_mm: 2.5
+    supply: 3.3V_IMU
+  mass:
+    all_up_g: 72.0
+    airframe_g: 30.0           # PCB + H743/驱动/图传/线束
+    battery_g: 24.0
+    motors_g: 14.0
+    props_g: 4.0
+  variants:
+    A:
+      encoder_keepout_diameter_mm: 5.0   # MT6701 局部避让，仅 B.Cu
+      encoder_keepout_layers: 1
+      encoder_mpn: MT6701QT-STD
+    B:
+      encoder_keepout_diameter_mm: 0.0
+      encoder_keepout_layers: 0
+
+battery:
+  chemistry: LiPo
+  cells: 2
+  capacity_mah: 350-450
+  voltage_nominal_v: 7.4
+  voltage_max_v: 8.4
+  connector: XT30
+  mass_g: 22-26
+
+limits:
+  tilt_max_deg: 35.0
+  thrust_per_motor_n: 0.58
+  torque_per_motor_nm: 0.0072
+  current_per_motor_a: 6.0
+  motor_rpm_max: 30000
+  imu_gyro_noise_rad_s: 0.004
+
+interfaces:
+  receiver: ELRS_UART_5V_GND
+  video: SH1.0_LC_filtered_5V
+  debug: SWD_and_TypeC
+  battery: XT30
+
+parts_db: bom/parts_db.yaml

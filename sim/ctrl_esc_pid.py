@@ -52,6 +52,8 @@ class ESCMotor:
         self.delay_steps = max(1, int(round(delay_s / cfg.physics_dt)))
         self.buf = [0.0] * self.delay_steps
         self.w_max = cfg.v_bus / max(cfg.k_e, 1e-9)
+        self.w_max = min(self.w_max,
+                         math.sqrt(cfg.tau_max / max(cfg.k_m, 1e-12)))
         if cfg.rpm_cap > 0:
             self.w_max = min(self.w_max, cfg.rpm_cap * 2.0 * math.pi / 60.0)
         self.tau = 0.0

@@ -20,7 +20,7 @@ import ctrl_foc_mpc as ca
 import vehicle as veh
 
 OUT = veh.OUT_DIR
-PROP_DIAMETER_MM = 65.0
+PROP_DIAMETER_MM = 51.0
 
 
 def tip_gap_mm(arm_mm: float) -> float:
@@ -42,7 +42,7 @@ def evaluate(cfg, arm_mm=None, duration=8.0, scenario="disturb"):
     metrics["roll_accel_max"] = 2.0 * arm * quad.thrust_max / max(ixx, 1e-12)
     metrics["wall_s"] = time.perf_counter() - t0
     metrics["tip_gap_mm"] = (tip_gap_mm(arm_mm) if arm_mm is not None
-                             else tip_gap_mm(110.0))
+                             else tip_gap_mm(105.0))
     metrics["value"] = arm_mm if arm_mm is not None else None
     return metrics
 
@@ -77,7 +77,7 @@ def main():
     results = {}
     if args.only in ("all", "arm"):
         rows = []
-        for mm in (100, 105, 110, 115, 120):
+        for mm in (95, 100, 105, 110, 115):
             m = evaluate(base, arm_mm=mm, duration=duration)
             m["value"] = mm
             rows.append(m)
@@ -88,7 +88,7 @@ def main():
 
     if args.only in ("all", "rpm"):
         rows = []
-        for rpm in (20000, 24000, 27000, 30000):
+        for rpm in (18000, 20000, 22000, 24000, 26000):
             m = evaluate(replace(base, rpm_cap=rpm), duration=duration)
             m["value"] = rpm
             rows.append(m)
@@ -134,7 +134,7 @@ def plot_sweeps(results, path):
     import matplotlib.pyplot as plt
 
     fig, axs = plt.subplots(3, 2, figsize=(12.5, 10.0))
-    fig.suptitle("design sweep: 110 mm class quad", fontsize=13)
+    fig.suptitle("design sweep: 105 mm class quad", fontsize=13)
     for i, (name, rows) in enumerate(results.items()):
         x = [r["value"] for r in rows]
         dev = [r["max_dev_m"] for r in rows]

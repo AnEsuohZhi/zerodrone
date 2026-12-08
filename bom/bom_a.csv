@@ -1,15 +1,13 @@
-ref,function,part_family,package,qty,status,notes
-U1,MCU,STM32H743/H723,TBD,1,candidate,"H7 单芯 4 路 FOC + MPC；具体后缀/封装待核对"
-U2-U5,3-phase driver,DRV8316R,TBD,4,candidate,"3-PWM + 内置电流采样；散热/封装待核对"
-U6,IMU,ICM-42688-P,LGA-14,1,candidate,"封装待核对；U 型槽 + 3.3V_IMU"
-ENC1-ENC4,inductive encoder,TBD,TBD,4,TBD,"Ø8 mm 四层 keepout；供应商/接口待定"
-U7,5V buck,TPS54302,SOT-23-6,1,candidate,"封装待核对"
-U8-U9,3.3V LDO,LP5907,SOT-23-5,2,candidate,"1 路数字/接收机，1 路 IMU 独立"
-J1,battery,XT30,THT,1,candidate,
-J2,ELRS receiver,JST-SH 1.0 4P,SMD,1,candidate,
-J3,VTX,SH1.0 4P,SMD,1,candidate,
-J4,SWD,2.54 mm 4P,THT,1,candidate,
-J5,USB Type-C,16P,SMD,1,candidate,
-D1,TVS,TVS diode,TBD,1,candidate,"钳位电压按 3S 选；待核对"
-C1-C2,bulk capacitor,low-ESR solid cap,TBD,2,candidate,"XT30 入口；容值/耐压待定"
-R1,bus current shunt,shunt resistor,2512,1,candidate,"母线总回流；阻值待定"
+ref,function,mpn,package,footprint,qty,status,notes
+U1,MCU,STM32H743VIT6,LQFP-100,Package_QFP:LQFP-100_14x14mm_P0.5mm,1,locked,480MHz M7；4路FOC+MPC
+U2-U5,3-phase driver,DRV8316RRGFR,VQFN-40,Package_DFN_QFN:Texas_S-PVQFN-N40_EP3.6x5.6mm_ThermalVias,4,locked,3-PWM+内置CSA；6A/轴
+U6,IMU,ICM-42688-P,LGA-14,Package_LGA:LGA-14_3x2.5mm_P0.5mm,1,locked,U型槽+3.3V_IMU
+ENC1-ENC4,magnetic encoder,MT6701QT-STD,QFN-16,Package_DFN_QFN:QFN-16-1EP_3x3mm_P0.5mm_EP1.7x1.7mm,4,locked,SPI；B.Cu局部5mm避让；配D4x1.5磁铁
+U7,5V buck,TPS54302DDCR,SOT-23-6,Package_TO_SOT_SMD:SOT-23-6,1,locked,4.5-28V转5V/3A
+U8-U9,3.3V LDO,LP5907MFX-3.3/NOPB,SOT-23-5,Package_TO_SOT_SMD:SOT-23-5,2,locked,3.3V_DIG + 3.3V_IMU
+D1,TVS,SMBJ15CA,SMB,Diode_SMD:D_SMB,1,locked,电池入口
+C1,bulk capacitor,25V 470uF Low-ESR Solid Cap,Radial D8x10,Capacitor_THT:CP_Radial_D8.0mm_P3.50mm,1,locked,紧贴XT30
+J1,battery,Amass XT30PW-M,THT Horizontal 2-Pin P5.0mm,shared_libs:Amass_XT30PW-M_1x02_P5.00mm_Horizontal,1,locked,需放入shared/libs
+J2-J4,peripherals,JST SM04B-SRSS-TB,SH1.0 4P SMD,Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal,3,locked,ELRS/VTX/SWD
+J5,USB-C,HRO TYPE-C-31-M-12,USB-C 16P SMD,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,1,locked,CC1/CC2 5.1k下拉
+R/C,passives 0402,TBD,0402,Resistor_SMD:R_0402_1005Metric / Capacitor_SMD:C_0402_1005Metric,TBD,TBD,按原理图BOM展开

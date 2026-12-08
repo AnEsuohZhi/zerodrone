@@ -1,0 +1,114 @@
+# bom/parts_db.yaml — 105mm 双方案并行核心元器件与封装字典（2026-12-09 锁定）
+# 只记录用户拍板的精确 MPN/封装；不得在画图时替换成未核实的封装。
+project:
+  wheelbase_mm: 105.0
+  prop_diameter_mm: 51.0
+  battery: "2S LiPo (6.6V - 8.4V)"
+  pcb_layers: 4
+  pcb_thickness_mm: 2.0
+  status: locked
+
+shared_components:
+  mcu:
+    mpn: "STM32H743VIT6"
+    package: "LQFP-100"
+    kicad_footprint: "Package_QFP:LQFP-100_14x14mm_P0.5mm"
+    qty: 1
+    note: "480MHz Cortex-M7, 方案A跑FOC+MPC, 方案B原生兼容Betaflight"
+
+  imu:
+    mpn: "ICM-42688-P"
+    package: "LGA-14 (2.5x3.0mm)"
+    kicad_footprint: "Package_LGA:LGA-14_3x2.5mm_P0.5mm"
+    qty: 1
+    note: "置于U型减震孤岛, SPI1通信, 由独立3.3V_IMU供电"
+
+  buck_5v:
+    mpn: "TPS54302DDCR"
+    package: "SOT-23-6"
+    kicad_footprint: "Package_TO_SOT_SMD:SOT-23-6"
+    qty: 1
+    note: "4.5V-28V输入转5V/3A, 供系统与ELRS/图传"
+
+  ldo_3v3:
+    mpn: "LP5907MFX-3.3/NOPB"
+    package: "SOT-23-5"
+    kicad_footprint: "Package_TO_SOT_SMD:SOT-23-5"
+    qty: 2
+    note: "250mA超低噪声LDO, 1颗供MCU(3.3V_DIG), 1颗专供IMU(3.3V_IMU)"
+
+  tvs_vbat:
+    mpn: "SMBJ15CA"
+    package: "SMB (DO-214AA)"
+    kicad_footprint: "Diode_SMD:D_SMB"
+    qty: 1
+    note: "电池入口双向TVS, 抑制2S/3S插电与刹车浪涌"
+
+  bulk_cap:
+    mpn: "25V 470uF Low-ESR Solid Cap"
+    package: "Radial D8x10mm"
+    kicad_footprint: "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm"
+    qty: 1
+    note: "紧贴XT30焊盘并联, 吸收电机反电动势纹波"
+
+  conn_battery:
+    mpn: "Amass XT30PW-M"
+    package: "THT Horizontal 2-Pin (P5.0mm)"
+    kicad_footprint: "shared_libs:Amass_XT30PW-M_1x02_P5.00mm_Horizontal"
+    qty: 1
+    note: "需将现成XT30PW-M封装放入shared/libs/"
+
+  conn_usb:
+    mpn: "HRO TYPE-C-31-M-12"
+    package: "USB-C 16-Pin SMD"
+    kicad_footprint: "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12"
+    qty: 1
+    note: "USB 2.0 调试与刷机口, 需接5.1k下拉电阻(CC1/CC2)"
+
+  conn_peripherals:
+    mpn: "JST SM04B-SRSS-TB (SH 1.0mm 4P)"
+    package: "SMD 4-Pin P1.0mm"
+    kicad_footprint: "Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal"
+    qty: 3
+    note: "分别用于 ELRS接收机(UART)、VTX图传、SWD调试口"
+
+  passives_default:
+    resistors_caps: "0402"
+    kicad_footprint_r: "Resistor_SMD:R_0402_1005Metric"
+    kicad_footprint_c: "Capacitor_SMD:C_0402_1005Metric"
+    note: "常规阻容统一用0402以节省中心34x34mm主板空间"
+
+scheme_a_foc_mpc:
+  motor_driver:
+    mpn: "DRV8316RRGFR"
+    package: "VQFN-40 (5x7mm, EP)"
+    kicad_footprint: "Package_DFN_QFN:Texas_S-PVQFN-N40_EP3.6x5.6mm_ThermalVias"
+    qty: 4
+    note: "SPI配置版, 4.5V-35V, 8A峰值, 内置三相MOS与三路电流采样放大器(CSA)"
+
+  magnetic_encoder:
+    mpn: "MT6701QT-STD"
+    package: "QFN-16 (3x3mm)"
+    kicad_footprint: "Package_DFN_QFN:QFN-16-1EP_3x3mm_P0.5mm_EP1.7x1.7mm"
+    qty: 4
+    note: "14位磁编码器, SPI接口, 贴于机臂末端B.Cu中心, 需配4x1.5mm径向磁铁"
+
+scheme_b_esc_pid:
+  esc_interface:
+    type: "25.5x25.5mm 叠装现成微型四合一电调 (15A-20A Bluejay/AM32)"
+    conn_footprint: "Connector_PinHeader_1.27mm:PinHeader_1x06_P1.27mm_Vertical"
+    qty: 1
+    note: "4路DShot600 + GND + 电流计信号, 机臂仅做U/V/W三相无源铜皮转接"
+
+  current_shunt:
+    mpn: "2mOhm 2512 2W Shunt Resistor"
+    package: "2512"
+    kicad_footprint: "Resistor_SMD:R_2512_6332Metric"
+    qty: 1
+    note: "母线总电流采样, 配合1颗INA180A1(SOT-23-5)送入MCU ADC"
+
+mechanical_powertrain:
+  motors: "1102 或 1103 8000KV-10000KV (2S, 9x9mm M2孔, 单重约3.2-4.0g)"
+  propellers: "Gemfan 2015-2 或 2020-4 (2.0英寸 / 51mm)"
+  battery: "2S 350mAh-450mAh 75C LiPo (XT30插头, 约22-26g)"
+  magnets_scheme_a: "N52 径向充磁圆柱磁铁 D4.0 x 1.5mm (4颗, 粘于电机轴底)"
