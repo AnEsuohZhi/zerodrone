@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-105mm True-X 微型四旋翼 4 层 PCB 机架板框生成器（纯 Python，直出 KiCad 8/9 .kicad_pcb）。
+105mm True-X 微型四旋翼 PCB 机架板框生成器（纯 Python，直出 KiCad 8/9/10 .kicad_pcb）。
+A/B 为 4 层；B0 为 2 层无源载板（OpenFC + OpenESC）。
 
 规格：
 - 轴距 105.0 mm（电机中心半径 52.5 mm）
@@ -13,13 +14,16 @@
 输出：
   hw_a_foc_mpc/board_105mm.kicad_pcb
   hw_b_esc_pid/board_105mm.kicad_pcb
+  hw_b0/frame_105mm/board_105mm_b0.kicad_pcb
 
 运行：
     py -3 shared/gen_outline_105mm.py --scheme a --check
     py -3 shared/gen_outline_105mm.py --scheme b --check
+    py -3 shared/gen_outline_105mm.py --scheme b0 --check
 
-`--check` 只做静态检查：括号配平、20 个 NPTH、A 4 个 keepout、Edge.Cuts 端点闭合。
-KiCad 的 DRC/STEP 必须在安装 `kicad-cli` 后另行执行，禁止用本检查代替 DRC。
+`--check` 只做静态检查：括号配平、NPTH 数、keepout、Edge.Cuts 端点闭合；
+B0 另查 8 组相线焊盘/12 条走线。
+KiCad 的 DRC/STEP 必须另行执行，禁止用本检查代替 DRC。
 """
 from __future__ import annotations
 
@@ -50,6 +54,18 @@ IMU_ISLAND_H = 8.0
 IMU_SLOT_W = 1.2
 IMU_NECK_W = 2.5
 MT6701_SIZE = 3.0
+
+# B0：2 层无源载板，只保留 20×20 孔；无 25.5、无 IMU 槽
+B0_CENTER_MOUNT_HALF = 10.0
+B0_CENTER_DRILL = 3.2
+B0_TAIL_HOLES = [(-5.0, -14.5), (5.0, -14.5)]
+B0_TAIL_DRILL = 3.2
+B0_PHASE_OFFSETS = (-3.2, 0.0, 3.2)
+B0_CENTER_PAD_R = 25.0
+B0_MOTOR_PAD_R = 44.0
+B0_TRACE_W = 1.5
+B0_CENTER_PAD_SIZE = 1.6
+B0_MOTOR_PAD_SIZE = 1.8
 
 
 def uid() -> str:
@@ -89,15 +105,72 @@ def gr_text(text: str, pos, layer="B.SilkS", size=1.0) -> str:
             f'  )')
 
 
-def npth_hole(pos, drill=M2_DRILL, ref="H") -> str:
+def npth_hole(pos, drill=M2_DRILL, ref="H", fp_name: str | None = None) -> str:
     x, y = to_board(*pos)
-    return (f'  (footprint "MountingHole:MountingHole_{drill:.1f}mm_M2" (layer "F.Cu") (uuid "{uid()}")\n'
+    fp_name = fp_name or f"MountingHole:MountingHole_{drill:.1f}mm_M2"
+    return (f'  (footprint "{fp_name}" (layer "F.Cu") (uuid "{uid()}")\n'
             f'    (at {x} {y})\n'
             f'    (property "Reference" "{ref}" (at 0 -2.5 0) (layer "F.Fab") (hide yes) (uuid "{uid()}")\n'
             f'      (effects (font (size 1 1) (thickness 0.15))))\n'
             f'    (pad "" np_thru_hole circle (at 0 0) (size {drill} {drill}) (drill {drill}) '
             f'(layers "*.Cu" "*.Mask") (uuid "{uid()}"))\n'
             f'  )')
+
+
+def segment(p1, p2, width=B0_TRACE_W, layer="F.Cu", net=0) -> str:
+    x1, y1 = to_board(*p1)
+    x2, y2 = to_board(*p2)
+    return (f'  (segment (start {x1} {y1}) (end {x2} {y2}) '
+            f'(width {width}) (layer "{layer}") (net {net}) (uuid "{uid()}"))')
+
+
+def phase_pads(ref: str, group_pos, pad_positions, pad_size: float,
+               nets: list[tuple[int, str]], name: str) -> str:
+    gx, gy = to_board(*group_pos)
+    pads = []
+    for i, ((net, net_name), p) in enumerate(zip(nets, pad_positions), 1):
+        px, py = to_board(*p)
+        lx, ly = round(px - gx, 4), round(py - gy, 4)
+        pads.append(
+            f'    (pad "{i}" smd rect (at {lx} {ly}) (size {pad_size} {pad_size}) '
+            f'(layers "F.Cu" "F.Paste" "F.Mask") (net {net} "{net_name}") (uuid "{uid()}"))'
+        )
+    return (f'  (footprint "{name}" (layer "F.Cu") (uuid "{uid()}")\n'
+            f'    (at {gx} {gy} 0)\n'
+            f'    (property "Reference" "{ref}" (at 0 -4 0) (layer "F.SilkS") (hide yes) (uuid "{uid()}")\n'
+            f'      (effects (font (size 1 1) (thickness 0.15))))\n'
+            f'    (property "Value" "PhasePads" (at 0 4 0) (layer "F.Fab") (hide yes) (uuid "{uid()}")\n'
+            f'      (effects (font (size 1 1) (thickness 0.15))))\n'
+            f'    (attr smd)\n' + "\n".join(pads) + "\n  )")
+
+
+def build_b0_nets() -> list[str]:
+    nets = []
+    for m in range(4):
+        for p, phase in enumerate(("A", "B", "C")):
+            n = m * 3 + p + 1
+            nets.append(f'  (net {n} "/M{m + 1}{phase}")')
+    return nets
+
+
+def build_b0_copper() -> list[str]:
+    elements = []
+    for m in range(4):
+        deg = 45.0 + 90.0 * m
+        nets = [(m * 3 + p + 1, f"/M{m + 1}{phase}")
+                for p, phase in enumerate(("A", "B", "C"))]
+        center_pos = rot(B0_CENTER_PAD_R, 0.0, deg)
+        motor_pos = rot(B0_MOTOR_PAD_R, 0.0, deg)
+        center_pads = [rot(B0_CENTER_PAD_R, off, deg) for off in B0_PHASE_OFFSETS]
+        motor_pads = [rot(B0_MOTOR_PAD_R, off, deg) for off in B0_PHASE_OFFSETS]
+        elements.append(phase_pads(f"JPC{m + 1}", center_pos, center_pads,
+                                   B0_CENTER_PAD_SIZE, nets, "B0:PhasePads_Center"))
+        elements.append(phase_pads(f"JPM{m + 1}", motor_pos, motor_pads,
+                                   B0_MOTOR_PAD_SIZE, nets, "B0:PhasePads_Motor"))
+        for (net, _), p0, p1 in zip(nets, center_pads, motor_pads):
+            elements.append(segment(p0, p1, width=B0_TRACE_W, layer="F.Cu", net=net))
+    elements.append(gr_text("B0 105mm 2L", (0.0, -8.0), layer="F.SilkS", size=1.0))
+    return elements
 
 
 def keepout_circle(center, radius, layers=("B.Cu",), no_vias=True, no_tracks=False, no_pour=False) -> str:
@@ -184,6 +257,21 @@ def build_imu_slot() -> list[str]:
 
 def build_holes_and_sensors(scheme: str) -> list[str]:
     elements = []
+    if scheme == "b0":
+        for idx, (sx, sy) in enumerate([(-1, -1), (1, -1), (1, 1), (-1, 1)], 1):
+            elements.append(npth_hole(
+                (sx * B0_CENTER_MOUNT_HALF, sy * B0_CENTER_MOUNT_HALF),
+                B0_CENTER_DRILL, f"HC{idx}", "MountingHole:MountingHole_3.2mm_M3"))
+        for m_idx, deg in enumerate([45, 135, 225, 315], 1):
+            mx, my = rot(MOTOR_RADIUS, 0.0, deg)
+            for h_idx, h_deg in enumerate((0, 90, 180, 270), 1):
+                hx, hy = rot(MOTOR_MOUNT_R, 0.0, deg + h_deg)
+                elements.append(npth_hole((mx + hx, my + hy), M2_DRILL, f"HM{m_idx}_{h_idx}"))
+        for idx, (x, y) in enumerate(B0_TAIL_HOLES, 1):
+            elements.append(npth_hole((x, y), B0_TAIL_DRILL, f"HT{idx}",
+                                      "MountingHole:MountingHole_3.2mm_M3"))
+        return elements
+
     for idx, (sx, sy) in enumerate([(-1, -1), (1, -1), (1, 1), (-1, 1)], 1):
         elements.append(npth_hole((sx * CENTER_MOUNT_HALF, sy * CENTER_MOUNT_HALF),
                                   M2_DRILL, f"HC{idx}"))
@@ -210,17 +298,23 @@ def build_holes_and_sensors(scheme: str) -> list[str]:
 
 
 def generate_kicad_pcb(output_path: Path, scheme: str) -> None:
-    header = """(kicad_pcb
-  (version 20240108)
-  (generator "gen_outline_105mm.py")
-  (generator_version "1.1")
-  (general
-    (thickness 2.0)
-    (legacy_teardrops no)
-  )
-  (paper "A4")
-  (layers
-    (0 "F.Cu" signal)
+    is_b0 = scheme == "b0"
+    if is_b0:
+        layers = """    (0 "F.Cu" signal)
+    (31 "B.Cu" signal)
+    (36 "B.SilkS" user "B.Silkscreen")
+    (37 "F.SilkS" user "F.Silkscreen")
+    (38 "B.Mask" user)
+    (39 "F.Mask" user)
+    (44 "Edge.Cuts" user)
+    (48 "B.Fab" user)
+    (49 "F.Fab" user)"""
+        stackup = """      (layer "F.Cu" (type "copper") (thickness 0.07))
+      (layer "dielectric 1" (type "core") (thickness 1.86) (material "FR4"))
+      (layer "B.Cu" (type "copper") (thickness 0.07))
+      (copper_finish "ENIG")"""
+    else:
+        layers = """    (0 "F.Cu" signal)
     (1 "In1.Cu" signal)
     (2 "In2.Cu" signal)
     (31 "B.Cu" signal)
@@ -230,38 +324,61 @@ def generate_kicad_pcb(output_path: Path, scheme: str) -> None:
     (39 "F.Mask" user)
     (44 "Edge.Cuts" user)
     (48 "B.Fab" user)
-    (49 "F.Fab" user)
-  )
-  (setup
-    (stackup
-      (layer "F.Cu" (type "copper") (thickness 0.07))
+    (49 "F.Fab" user)"""
+        stackup = """      (layer "F.Cu" (type "copper") (thickness 0.07))
       (layer "dielectric 1" (type "prepreg") (thickness 0.2) (material "FR4"))
       (layer "In1.Cu" (type "copper") (thickness 0.035))
       (layer "dielectric 2" (type "core") (thickness 1.39) (material "FR4"))
       (layer "In2.Cu" (type "copper") (thickness 0.035))
       (layer "dielectric 3" (type "prepreg") (thickness 0.2) (material "FR4"))
       (layer "B.Cu" (type "copper") (thickness 0.07))
-      (copper_finish "ENIG")
+      (copper_finish "ENIG")"""
+    header = f"""(kicad_pcb
+  (version 20240108)
+  (generator "gen_outline_105mm.py")
+  (generator_version "1.2")
+  (general
+    (thickness 2.0)
+    (legacy_teardrops no)
+  )
+  (paper "A4")
+  (layers
+{layers}
+  )
+  (setup
+    (stackup
+{stackup}
     )
   )
   (net 0 "")
 """
+    if is_b0:
+        header += "\n".join(build_b0_nets()) + "\n"
     body = []
     body.extend(build_outer_outline())
-    body.extend(build_imu_slot())
+    if not is_b0:
+        body.extend(build_imu_slot())
     body.extend(build_holes_and_sensors(scheme))
+    if is_b0:
+        body.extend(build_b0_copper())
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(header + "\n".join(body) + "\n)\n", encoding="utf-8")
-    print(f"[OK] 已生成 105mm 4 层板框 (方案 {scheme.upper()}): {output_path}")
+    print(f"[OK] 已生成 105mm {'2' if is_b0 else '4'} 层板框 (方案 {scheme.upper()}): {output_path}")
 
 
 def check_board(path: Path, scheme: str) -> None:
     text = path.read_text(encoding="utf-8")
+    is_b0 = scheme == "b0"
     assert text.count("(") == text.count(")"), "unbalanced parentheses"
     assert "(thickness 2.0)" in text
-    assert text.count("np_thru_hole") == 20, "expected 20 NPTH"
+    expected_npth = 22 if is_b0 else 20
+    assert text.count("np_thru_hole") == expected_npth, f"expected {expected_npth} NPTH"
     expected_keepout = 4 if scheme == "a" else 0
     assert text.count("(keepout") == expected_keepout, "keepout count mismatch"
+    if is_b0:
+        assert text.count("B0:PhasePads") == 8, "expected 8 phase-pad footprints"
+        assert text.count("(segment ") == 12, "expected 12 phase traces"
+        assert '(net 1 "/M1A")' in text and '(net 12 "/M4C")' in text, "phase nets missing"
 
     pts = []
     for m in re.finditer(
@@ -277,16 +394,20 @@ def check_board(path: Path, scheme: str) -> None:
     counts = collections.Counter(pts)
     bad = {k: v for k, v in counts.items() if v != 2}
     assert pts and not bad, f"Edge.Cuts not closed: {bad}"
+    stack = "2L" if is_b0 else "4L"
     print(f"check OK: {path.name}  wheelbase={WHEELBASE:.1f} mm  "
-          f"stackup=4L/2.0 mm  NPTH=20  keepout={expected_keepout}  "
+          f"stackup={stack}/2.0 mm  NPTH={expected_npth}  keepout={expected_keepout}  "
           f"edge_endpoints={len(pts)} (each x2)")
+    if is_b0:
+        print("check OK: B0 20x20 only, no 25.5, no IMU slot, "
+              "8 phase-pad footprints, 12 phase traces")
 
 
 def main():
-    parser = argparse.ArgumentParser(description="生成 105mm True-X 4 层 PCB 机架板框")
-    parser.add_argument("--scheme", choices=["a", "b"], default=None,
-                        help="a=FOC+MPC/MT6701, b=ESC+PID")
-    parser.add_argument("--variant", choices=["A", "B"], default=None,
+    parser = argparse.ArgumentParser(description="生成 105mm True-X PCB 机架板框（A/B 4 层；B0 2 层）")
+    parser.add_argument("--scheme", choices=["a", "b", "b0"], default=None,
+                        help="a=FOC+MPC/MT6701, b=ESC+PID, b0=OpenFC+OpenESC 2L 首飞原型")
+    parser.add_argument("--variant", choices=["A", "B", "B0"], default=None,
                         help="旧参数别名；与 --scheme 等价")
     parser.add_argument("--out", type=Path, default=None)
     parser.add_argument("--check", action="store_true",
@@ -295,8 +416,11 @@ def main():
 
     scheme = args.variant.lower() if args.variant else (args.scheme or "a")
     if args.out is None:
-        sub = "hw_a_foc_mpc" if scheme == "a" else "hw_b_esc_pid"
-        out_file = ROOT / sub / "board_105mm.kicad_pcb"
+        if scheme == "b0":
+            out_file = ROOT / "hw_b0" / "frame_105mm" / "board_105mm_b0.kicad_pcb"
+        else:
+            sub = "hw_a_foc_mpc" if scheme == "a" else "hw_b_esc_pid"
+            out_file = ROOT / sub / "board_105mm.kicad_pcb"
     else:
         out_file = args.out
 

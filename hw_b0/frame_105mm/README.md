@@ -11,18 +11,28 @@
 | 中心孔 | **仅 20×20mm，4× Ø3.2mm** |
 | 25.5 孔 | **不做**（与 20×20 孔壁厚仅 1.19mm，且 M2 胶圈干涉） |
 | IMU | **不做 U 型槽/孤岛** |
-| NPTH | 20 个（16 电机孔 + 4 中心孔） |
-| 机臂铜皮 | U/V/W，2oz，10mm 宽，6A/轴 |
-| 中心焊盘 | 4×3 电机相线焊盘，接 OpenESC；避开底部器件/铜柱 |
+| NPTH | **22 个**（16 电机孔 + 4 中心 20×20 孔 + 2 尾部扎带孔） |
+| 机臂铜皮 | U/V/W，2oz，10mm 宽，6A/轴；3 条 1.5mm 走线/臂 |
+| 相线焊盘 | 每臂 2 组 3 焊盘：中心侧 r=25mm、电机侧 r=44mm；±3.2mm；中心 1.6mm 方盘、电机 1.8mm 方盘 |
 | 电源 | 机架不放 XT30/TVS/电容；尾线直接焊 OpenESC，机架尾部扎带孔固定 |
 | 接口 | 机架不放 ELRS/VTX；接 OpenFC |
 
-## 待办（B0-1）
+## 状态（B0-1）
 
-1. `shared/gen_outline_105mm.py` 增加 `b0` 变体（2 层、20×20、无 25.5、无 IMU 槽、20 NPTH）。
-2. 生成 `board_105mm_b0.kicad_pcb`，画机臂/中心焊盘。
-3. KiCad 10 DRC、STEP、Fusion 360 干涉检查。
-4. 称重并回填 B0 质量预算（预计全重 75–85g）。
+- [x] `shared/gen_outline_105mm.py` 增加 `b0` 变体（2 层、20×20、无 25.5、无 IMU 槽、22 NPTH）。
+- [x] 生成 `board_105mm_b0.kicad_pcb`：4 臂 ×3 相走线 + 8 组 3 相焊盘 + 尾部 2 扎带孔。
+- [x] KiCad 10 DRC：**0 errors / 30 warnings / 0 unconnected**（warning 为 MountingHole 库副本差异 + B0 自定义 footprint 库缺失，焊盘已嵌入）。
+- [x] STEP 导出：`build/board_105mm_b0.step`（gitignore）。
+- [x] Gerber/钻孔：`build/gerbers/`（14 个文件，gitignore）。
+- [ ] Fusion 360 干涉检查（需 OpenESC/OpenFC 3D 模型；本地未复制）。
+- [ ] 打样后称重，回填 75–85g 预算。
+
+> 焊盘布局：中心侧 r=25mm（OpenESC 36×36 板角约 r=22.7mm 之外），
+> 电机侧 r=44mm（电机 M2 孔 r=48/57mm 之前），走线/焊盘均在 10mm 机臂内。
+
+> **B0 机架没有原理图**：它是无源载板，相线焊盘/走线由 `gen_outline_105mm.py` 直出。
+> 不要在 KiCad 里对它跑 “Update PCB from Schematic”，否则会把焊盘/走线删掉；
+> 要改布局就改生成器后重跑 `--scheme b0`。
 
 ## 参考
 

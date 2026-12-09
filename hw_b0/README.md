@@ -30,9 +30,9 @@ B0 **不做**：
 | 叠构 | **2 层，2.0mm，外层 2oz** |
 | 中心孔 | **仅 20×20mm，4× Ø3.2mm**；**不做 25.5×25.5 孔** |
 | IMU | **不做 U 型槽/孤岛**（IMU 在 OpenFC 上） |
-| NPTH | 20 个（16 电机孔 + 4 中心 20×20 孔） |
-| 机臂铜皮 | U/V/W，2oz，10mm 宽，6A/轴 |
-| 中心焊盘 | 4×3 电机相线焊盘，接 OpenESC 输出；避开 OpenESC 底部器件与 5mm 铜柱 |
+| NPTH | 22 个（16 电机孔 + 4 中心 20×20 孔 + 2 尾部扎带孔） |
+| 机臂铜皮 | U/V/W，2oz，10mm 宽，6A/轴；3 条 1.5mm 走线/臂 |
+| 相线焊盘 | 每臂 2 组 3 焊盘：中心侧 r=25mm、电机侧 r=44mm；±3.2mm 间距；中心 1.6mm 方盘、电机 1.8mm 方盘；避开 20×20 铜柱与电机 M2 孔 |
 | 电源 | **机架不放 XT30/TVS/电容**；XT30 尾线 + TVS + 470µF 直接焊 OpenESC 电源焊盘 |
 | 固定 | 机架尾部留 2 个扎带孔，固定 XT30 尾线防拉扯 |
 | 接口 | **机架不放 ELRS/VTX**；ELRS 接 OpenFC UART1，VTX 接 OpenFC UART0 |
@@ -98,8 +98,15 @@ B0 不再声称 65g；65g 是 A/B1 的设计目标。B0 打样后以实测称重
 - [x] `kicad-cli sch erc` / `pcb drc` 结果记录（见 `hw_b0/ERC-DRC.md`）
 - [x] Gerber/BOM 导出到 `hw_b0/*/build/`（gitignore）
 
-## 8. 下一步（B0-1）
+## 8. B0-1 状态
 
-1. `gen_outline_105mm.py` 加 `b0`：2 层、20×20 Ø3.2、无 25.5、无 IMU 槽、20 NPTH。
-2. 生成 `hw_b0/frame_105mm/board_105mm_b0.kicad_pcb`，画机臂 U/V/W/中心焊盘。
-3. KiCad 10 DRC + STEP + Fusion 360 干涉检查。
+- [x] `gen_outline_105mm.py` 加 `b0`：2 层、20×20 Ø3.2、无 25.5、无 IMU 槽、22 NPTH。
+- [x] 生成 `hw_b0/frame_105mm/board_105mm_b0.kicad_pcb`：4 臂 ×3 相走线 + 8 组 3 相焊盘 + 尾部 2 扎带孔。
+- [x] KiCad 10 DRC：**0 errors / 30 warnings / 0 unconnected**（warning 全是 MountingHole 库副本差异 + B0 自定义 footprint 库缺失；焊盘已嵌入板内）。
+- [x] STEP：`hw_b0/frame_105mm/build/board_105mm_b0.step`（build 目录 gitignore）。
+- [x] Gerber/钻孔：`hw_b0/frame_105mm/build/gerbers/`（14 个文件，gitignore）。
+- [ ] Fusion 360 干涉检查（需要 OpenESC/OpenFC 的 3D 模型；当前本地 3D shapes 未复制）。
+- [ ] 打样后称重，回填 75–85g 预算。
+
+> 相线焊盘布局：中心侧 r=25mm，刚好在 OpenESC 36×36 板角（约 r=22.7mm）之外；
+> 电机侧 r=44mm，在电机 M2 孔（r=48/57mm）之前；焊盘/走线都在 10mm 机臂内。

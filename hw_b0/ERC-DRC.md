@@ -77,9 +77,24 @@ $kc = "$env:LOCALAPPDATA\Programs\KiCad\10.0\bin\kicad-cli.exe"
   这两类修改要单独提交、重新 ERC/DRC，不能和 B0-1 机架混在一起。
 - OpenFC 的 4 条 DRC 违规里，L4/USB1 孔距和 U18 间距是真实几何问题；打样前建议让上游确认是否已有 wafer/装配补偿，或按上游 release 的 DRC 基线接受。
 
-## 5. 产物
+## 5. B0 105mm 机架（B0-1）
 
-- ERC/DRC 原始报告：`hw_b0/openfc/build/*.rpt`、`hw_b0/openesc/build/*.rpt`（gitignore）
+- 文件：`hw_b0/frame_105mm/board_105mm_b0.kicad_pcb`
+- 规格：2 层 2.0mm/2oz；仅 20×20 Ø3.2；无 25.5；无 IMU 槽；22 NPTH（16 电机 + 4 中心 + 2 尾扎带）。
+- KiCad 10 DRC：**0 errors / 30 warnings / 0 unconnected**。
+- 30 warnings：16 个 `MountingHole_2.2mm_M2` 库副本差异、6 个 `MountingHole_3.2mm_M3` 库副本差异、
+  8 个 `B0` 自定义 footprint 库缺失；焊盘/走线已嵌入板内，不影响制造。
+- STEP：`hw_b0/frame_105mm/build/board_105mm_b0.step`（`--board-only --include-tracks --include-pads`）。
+- SVG/PNG 预览：`hw_b0/frame_105mm/build/b0_preview.svg` / `.png`。
+- 相线：每臂 3 条 1.5mm 走线；中心侧 r=25mm、电机侧 r=44mm；中心 1.6mm 方盘、电机 1.8mm 方盘；
+  与 20×20 铜柱、电机 M2 孔均留出间隙。
+- 待办：Fusion 360 干涉（需 3D 模型）、打样称重。
+
+## 6. 产物
+
+- ERC/DRC 原始报告：`hw_b0/openfc/build/*.rpt`、`hw_b0/openesc/build/*.rpt`、`hw_b0/frame_105mm/build/*.rpt`（gitignore）
 - Gerber/钻孔：`hw_b0/openfc/build/gerbers/`（30 个文件）、`hw_b0/openesc/build/gerbers/`（28 个文件）
 - BOM：`hw_b0/openfc/build/bom.csv`、`hw_b0/openesc/build/bom.csv`
+- B0 机架 STEP/SVG/PNG：`hw_b0/frame_105mm/build/`（gitignore）
+- B0 机架 Gerber/钻孔：`hw_b0/frame_105mm/build/gerbers/`（14 个文件）
 - 这些 build 产物只用于打样/SMT 备份，不提交；需要时重新导出。

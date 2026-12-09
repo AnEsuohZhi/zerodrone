@@ -46,8 +46,10 @@
 - [x] `bom/bom_b0.csv`（优先买组装板）
 - [x] ERC/DRC 原样跑通并记录（`hw_b0/ERC-DRC.md`；非 0 error）
 - [x] Gerber/钻孔/BOM 导出到 `hw_b0/*/build/`（gitignore）
-- [ ] **B0-1**：105mm 2 层 2.0mm/2oz 机架；仅 20×20 Ø3.2 孔；无 25.5、无 IMU 槽、无机架 ELRS/VTX
-- [ ] 打样/组装 + 台架（电机/电流/热/振动/推力）
+- [x] **B0-1**：105mm 2 层 2.0mm/2oz 机架；仅 20×20 Ø3.2 孔；无 25.5、无 IMU 槽、无机架 ELRS/VTX
+- [x] B0 机架 `hw_b0/frame_105mm/board_105mm_b0.kicad_pcb`：22 NPTH、8 组 3 相焊盘、12 条相线；
+      DRC 0E/30W/0 unconnected；STEP 已导出（build/gitignore）
+- [ ] 打样/组装 + 台架（电机/电流/热/振动/推力）；Fusion 360 干涉/称重
 - [ ] 首飞 + 数据回灌 sim
 - 门槛：B0 稳定悬停；机架无共振；OpenESC 2S 不过温；实测全重 75–85g（95g 红线）。
 
