@@ -3,6 +3,9 @@
 > 状态：B0-0（参考工程入库/许可/文档/ERC-DRC）进行中；B0-1（105mm 机架）待启动。
 > 本目录是 **B0 专用**，不影响 A / B1 的自绘 H743 方案。
 
+> 完整硬件报告（含全部图）：[`docs/b0/B0-REPORT.md`](../docs/b0/B0-REPORT.md)、
+> [`B0-REPORT.html`](../docs/b0/B0-REPORT.html)、[`B0-REPORT.pdf`](../docs/b0/B0-REPORT.pdf)。
+
 ## 1. 边界
 
 B0 只做：

@@ -16,6 +16,7 @@ sim/out/
 !bom/bom_b0.csv
 !shared/out/*.json
 !hw_b0/**/fabrication-toolkit-options.json
+!docs/b0/images/*.png
 
 # KiCad / 制板产物
 hw/build/

@@ -38,7 +38,9 @@ bom/
 hw_b0/                    B0 首飞原型（OpenFC + OpenESC，KiCad 10）
   openfc/  openesc/       参考工程 + 本地许可/固件说明
   README.md  SOURCE.md  ERC-DRC.md
-  frame_105mm/            B0 机架（B0-1 待建）
+  frame_105mm/            B0 机架（已生成）+ 3D-CHECK.md
+docs/b0/
+  B0-REPORT.md/.html/.pdf B 项目完整硬件报告（含全部图）
 sim/
   drone_105mm.xml         共享 MJCF（65g）
   vehicle.py              共享被控对象/气动/传感器/混控/姿态/功耗/调度
