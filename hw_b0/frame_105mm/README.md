@@ -1,4 +1,4 @@
-# B0 105mm 机架（B0-1 待建）
+# B0 105mm 机架（B0-1 已生成）
 
 ## 规格（已按评审修正）
 
@@ -14,17 +14,21 @@
 | NPTH | **22 个**（16 电机孔 + 4 中心 20×20 孔 + 2 尾部扎带孔） |
 | 机臂铜皮 | U/V/W，2oz，10mm 宽，6A/轴；3 条 1.5mm 走线/臂 |
 | 相线焊盘 | 每臂 2 组 3 焊盘：中心侧 r=25mm、电机侧 r=44mm；±3.2mm；中心 1.6mm 方盘、电机 1.8mm 方盘 |
-| 电源 | 机架不放 XT30/TVS/电容；尾线直接焊 OpenESC，机架尾部扎带孔固定 |
+| 电源 | 机架不放 XT30/TVS/电容；尾线直接焊 OpenESC，机架尾部 6mm tab + 2×Ø3.2 扎带孔 at (±4,−20) 固定 |
 | 接口 | 机架不放 ELRS/VTX；接 OpenFC |
 
 ## 状态（B0-1）
 
 - [x] `shared/gen_outline_105mm.py` 增加 `b0` 变体（2 层、20×20、无 25.5、无 IMU 槽、22 NPTH）。
-- [x] 生成 `board_105mm_b0.kicad_pcb`：4 臂 ×3 相走线 + 8 组 3 相焊盘 + 尾部 2 扎带孔。
+- [x] 生成 `board_105mm_b0.kicad_pcb`：4 臂 ×3 相走线 + 8 组 3 相焊盘 + 6mm 尾部 tab + 2 扎带孔。
 - [x] KiCad 10 DRC：**0 errors / 30 warnings / 0 unconnected**（warning 为 MountingHole 库副本差异 + B0 自定义 footprint 库缺失，焊盘已嵌入）。
 - [x] STEP 导出：`build/board_105mm_b0.step`（gitignore）。
 - [x] Gerber/钻孔：`build/gerbers/`（14 个文件，gitignore）。
-- [ ] Fusion 360 干涉检查（需 OpenESC/OpenFC 3D 模型；本地未复制）。
+- [x] 3D 堆叠检查（CadQuery + OpenFC/OpenESC STEP）：
+  - 初版尾部孔在 OpenESC 投影内；已改 **6mm tab + 孔 at (±4,−20)**，复检 **0 个 ESC 实体与扎带孔重叠**。
+  - ESC→FC 5mm 间距 **−0.105mm 干涉**；6.6mm 间距 **+1.495mm** → 用 **6.6mm M2 硅胶 grommet**。
+  - 5mm 外径铜柱会压 ESC 底部器件；用 **OD ≤4.5mm 的 M2 硅胶圈**，或 frame→ESC 也抬到 6.6mm。
+  - 完整报告：[`3D-CHECK.md`](3D-CHECK.md)。
 - [ ] 打样后称重，回填 75–85g 预算。
 
 > 焊盘布局：中心侧 r=25mm（OpenESC 36×36 板角约 r=22.7mm 之外），

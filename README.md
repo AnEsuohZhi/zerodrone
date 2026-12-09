@@ -16,7 +16,7 @@
 | 4 层板框/孔位/IMU 槽/MT6701 局部避让 | A/B `.kicad_pcb` 直出 + 静态闭合检查；KiCad 10.0.8 已装，A/B DRC/STEP 待跑 |
 | A/B 固件 C 代码 | 未开始；`fw_*/README.md` 是接口/任务预算 |
 | A/B 原理图/PCB | 板框 `.kicad_pcb` 已生成；原理图/DRC 未开始 |
-| **B0 首飞原型** | `hw_b0/`：OpenFC-Lite-Mini + OpenESC-20x20（2S/20×20，KiCad 10）；B0-0 完成；B0-1 机架 `board_105mm_b0.kicad_pcb` 已生成（22 NPTH，DRC 0E/30W，STEP 已导出），待打样/Fusion/称重 |
+| **B0 首飞原型** | `hw_b0/`：OpenFC-Lite-Mini + OpenESC-20x20（2S/20×20，KiCad 10）；B0-0 完成；B0-1 机架 `board_105mm_b0.kicad_pcb`（22 NPTH，DRC 0E/30W，STEP/Gerber）；3D 检查完成：尾部 tab + 6.6mm grommet；待打样/称重 |
 | BOM | 核心料号/封装已锁定；B0 采购见 `bom/bom_b0.csv`；A/B 0402/外围待原理图展开，**暂不可下单** |
 | 下一步 | B0-1：105mm 2 层机架（仅 20×20 孔、无 IMU 槽）；B0 首飞后 A 再打板 |
 

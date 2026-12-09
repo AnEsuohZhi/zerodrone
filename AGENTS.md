@@ -104,9 +104,12 @@
 - **B0 ≠ B1**：B0 用 `refs/opendrone` 的 OpenFC-Lite-Mini（RP2354A/BMI270）+ OpenESC-20x20
   （4×AT32F421/AM32，2–6S），走 Betaflight/AM32，用于首飞/机架/振动/热数据；B1 仍是自绘 H743。
 - 机架：105mm、**2 层 2.0mm/2oz**、**仅 20×20 Ø3.2 孔**、无 25.5 双孔、无 IMU U 槽、
-  无机架 ELRS/VTX；机臂 U/V/W 2oz + 每臂 2×3 相线焊盘；XT30+TVS+470µF 直接焊 OpenESC。
+  无机架 ELRS/VTX；机臂 U/V/W 2oz + 每臂 2×3 相线焊盘；6mm 尾部 tab + 2×Ø3.2 扎带孔；
+  XT30+TVS+470µF 直接焊 OpenESC。
 - 质量预期 **75–85g**（视是否带图传；95g 红线）；65g 是 A/B1 的设计目标，不是 B0。
 - B0-0（导入/许可/文档/ERC-DRC/Gerber-BOM）已完成；B0-1 机架已生成
-  `hw_b0/frame_105mm/board_105mm_b0.kicad_pcb`（22 NPTH，DRC 0E/30W，STEP 已导出），
-  待 Fusion 360 干涉/打样称重。
+  `hw_b0/frame_105mm/board_105mm_b0.kicad_pcb`（22 NPTH，DRC 0E/30W，STEP 已导出）。
+- 3D 堆叠检查（CadQuery + STEP）：尾部孔改 tab 后 0 重叠；ESC→FC 用 **6.6mm M2 硅胶 grommet**
+  （5mm 会 −0.105mm 干涉；6.6mm 留 +1.495mm）；5mm 外径铜柱会压 ESC 底部器件，用 OD≤4.5mm 胶圈。
+- 待打样称重；Fusion 360 可用导出的 STEP 复核。
 - 参考工程 ERC/DRC 为**原样导入**结果，见 `hw_b0/ERC-DRC.md`；不等于 0 error；B0 机架 DRC 0 error。

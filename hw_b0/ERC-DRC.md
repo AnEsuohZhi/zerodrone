@@ -80,7 +80,8 @@ $kc = "$env:LOCALAPPDATA\Programs\KiCad\10.0\bin\kicad-cli.exe"
 ## 5. B0 105mm 机架（B0-1）
 
 - 文件：`hw_b0/frame_105mm/board_105mm_b0.kicad_pcb`
-- 规格：2 层 2.0mm/2oz；仅 20×20 Ø3.2；无 25.5；无 IMU 槽；22 NPTH（16 电机 + 4 中心 + 2 尾扎带）。
+- 规格：2 层 2.0mm/2oz；仅 20×20 Ø3.2；无 25.5；无 IMU 槽；
+  22 NPTH（16 电机 + 4 中心 + 2 尾部 tab 扎带孔）。
 - KiCad 10 DRC：**0 errors / 30 warnings / 0 unconnected**。
 - 30 warnings：16 个 `MountingHole_2.2mm_M2` 库副本差异、6 个 `MountingHole_3.2mm_M3` 库副本差异、
   8 个 `B0` 自定义 footprint 库缺失；焊盘/走线已嵌入板内，不影响制造。
@@ -88,7 +89,12 @@ $kc = "$env:LOCALAPPDATA\Programs\KiCad\10.0\bin\kicad-cli.exe"
 - SVG/PNG 预览：`hw_b0/frame_105mm/build/b0_preview.svg` / `.png`。
 - 相线：每臂 3 条 1.5mm 走线；中心侧 r=25mm、电机侧 r=44mm；中心 1.6mm 方盘、电机 1.8mm 方盘；
   与 20×20 铜柱、电机 M2 孔均留出间隙。
-- 待办：Fusion 360 干涉（需 3D 模型）、打样称重。
+- 尾部：6mm tab，2× Ø3.2 扎带孔 at (±4,−20)，在 OpenESC 投影外。
+- 3D 堆叠检查（CadQuery + OpenFC/OpenESC STEP）：
+  - 初版尾部孔在 OpenESC 投影内 → 改 tab 后 **0 个 ESC 实体与扎带孔重叠**；
+  - ESC→FC 5mm 间距 **−0.105mm 干涉**；6.6mm 间距 **+1.495mm** → 用 **6.6mm M2 硅胶 grommet**；
+  - 5mm 外径铜柱会压 ESC 底部器件（0.2–0.35mm³ 小重叠）→ 用 **OD ≤4.5mm 胶圈**，或 frame→ESC 抬到 6.6mm。
+- 待办：打样称重；Fusion 360 可用 STEP 复核。
 
 ## 6. 产物
 

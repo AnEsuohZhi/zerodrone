@@ -34,7 +34,7 @@ B0 **不做**：
 | 机臂铜皮 | U/V/W，2oz，10mm 宽，6A/轴；3 条 1.5mm 走线/臂 |
 | 相线焊盘 | 每臂 2 组 3 焊盘：中心侧 r=25mm、电机侧 r=44mm；±3.2mm 间距；中心 1.6mm 方盘、电机 1.8mm 方盘；避开 20×20 铜柱与电机 M2 孔 |
 | 电源 | **机架不放 XT30/TVS/电容**；XT30 尾线 + TVS + 470µF 直接焊 OpenESC 电源焊盘 |
-| 固定 | 机架尾部留 2 个扎带孔，固定 XT30 尾线防拉扯 |
+| 固定 | 机架尾部 **6mm tab**，2× Ø3.2mm 扎带孔 at (±4, −20)；孔在 OpenESC 36×36 外，不顶底部器件 |
 | 接口 | **机架不放 ELRS/VTX**；ELRS 接 OpenFC UART1，VTX 接 OpenFC UART0 |
 
 > 取消 25.5 孔的原因：20×20 孔（±10,±10）与 25.5 孔（±12.75,±12.75）孔心距仅 3.89mm，
@@ -101,12 +101,24 @@ B0 不再声称 65g；65g 是 A/B1 的设计目标。B0 打样后以实测称重
 ## 8. B0-1 状态
 
 - [x] `gen_outline_105mm.py` 加 `b0`：2 层、20×20 Ø3.2、无 25.5、无 IMU 槽、22 NPTH。
-- [x] 生成 `hw_b0/frame_105mm/board_105mm_b0.kicad_pcb`：4 臂 ×3 相走线 + 8 组 3 相焊盘 + 尾部 2 扎带孔。
+- [x] 生成 `hw_b0/frame_105mm/board_105mm_b0.kicad_pcb`：4 臂 ×3 相走线 + 8 组 3 相焊盘 + 6mm 尾部 tab + 2 扎带孔。
 - [x] KiCad 10 DRC：**0 errors / 30 warnings / 0 unconnected**（warning 全是 MountingHole 库副本差异 + B0 自定义 footprint 库缺失；焊盘已嵌入板内）。
 - [x] STEP：`hw_b0/frame_105mm/build/board_105mm_b0.step`（build 目录 gitignore）。
 - [x] Gerber/钻孔：`hw_b0/frame_105mm/build/gerbers/`（14 个文件，gitignore）。
-- [ ] Fusion 360 干涉检查（需要 OpenESC/OpenFC 的 3D 模型；当前本地 3D shapes 未复制）。
+- [x] 3D 堆叠检查（CadQuery + OpenFC/OpenESC STEP）：见下；Fusion 360 可用 STEP 复核。
 - [ ] 打样后称重，回填 75–85g 预算。
 
 > 相线焊盘布局：中心侧 r=25mm，刚好在 OpenESC 36×36 板角（约 r=22.7mm）之外；
 > 电机侧 r=44mm，在电机 M2 孔（r=48/57mm）之前；焊盘/走线都在 10mm 机臂内。
+
+### 3D 堆叠检查（CadQuery + STEP）
+
+- 初版尾部孔在 (±5,−14.5)，位于 OpenESC 36×36 投影内，扎带会被 ESC 挡住；已改成
+  **6mm 尾部 tab + 孔 at (±4,−20)**，重新做 bbox 检查：**0 个 ESC 实体与扎带孔重叠**。
+- **ESC→FC 间距**：OpenESC 顶部器件 +3.25mm、OpenFC 底部器件 −3.385mm，5mm 间距会
+  干涉 **−0.105mm**；6.6mm 间距留 **+1.495mm**。→ **用 6.6mm M2 硅胶 grommet，不要 5mm 铜柱**。
+- **frame→ESC 间距**：5mm 时 ESC 底部器件（−3.08mm）与机架顶留 **+1.92mm**；6.6mm 更松。
+- 5mm 外径铜柱/大胶圈会压到 ESC 底部小器件（bbox 检查有 0.2–0.35mm³ 小重叠）；
+  → 用参考套件的 **M2 硅胶圈（OD ≤4.5mm）**，或把 frame→ESC 也抬到 6.6mm。
+- 结论：B0 用 **6.6mm M2 硅胶 grommet ×8**（frame→ESC 4 + ESC→FC 4），M2 螺钉固定。
+- 完整报告：[`frame_105mm/3D-CHECK.md`](frame_105mm/3D-CHECK.md)。

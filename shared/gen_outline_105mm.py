@@ -58,8 +58,10 @@ MT6701_SIZE = 3.0
 # B0：2 层无源载板，只保留 20×20 孔；无 25.5、无 IMU 槽
 B0_CENTER_MOUNT_HALF = 10.0
 B0_CENTER_DRILL = 3.2
-B0_TAIL_HOLES = [(-5.0, -14.5), (5.0, -14.5)]
+B0_TAIL_HOLES = [(-4.0, -20.0), (4.0, -20.0)]
 B0_TAIL_DRILL = 3.2
+B0_TAB_DEPTH = 6.0
+B0_TAB_CORNER_R = 2.0
 B0_PHASE_OFFSETS = (-3.2, 0.0, 3.2)
 B0_CENTER_PAD_R = 25.0
 B0_MOTOR_PAD_R = 44.0
@@ -192,7 +194,7 @@ def keepout_circle(center, radius, layers=("B.Cu",), no_vias=True, no_tracks=Fal
             f'  )')
 
 
-def build_outer_outline() -> list[str]:
+def build_outer_outline(tail_tab: bool = False) -> list[str]:
     elements = []
     sqrt2 = math.sqrt(2.0)
     u_corner = CENTER_HALF * sqrt2 - ARM_HALF_W
@@ -223,7 +225,8 @@ def build_outer_outline() -> list[str]:
     p_pad_tip = uv_to_xy(MOTOR_RADIUS + MOTOR_PAD_R, 0.0)
 
     for deg in (0, 90, 180, 270):
-        elements.append(gr_line(rot(*p_edge_start, deg), rot(*p_edge_end, deg)))
+        if not (tail_tab and deg == 270):
+            elements.append(gr_line(rot(*p_edge_start, deg), rot(*p_edge_end, deg)))
         elements.append(gr_arc(rot(*p_edge_end, deg), rot(*p_fillet_mid, deg),
                                rot(*p_arm_start, deg)))
         elements.append(gr_line(rot(*p_arm_start, deg), rot(*p_arm_end, deg)))
@@ -232,7 +235,24 @@ def build_outer_outline() -> list[str]:
         elements.append(gr_line(rot(*p_arm_end_top, deg), rot(*p_arm_start_top, deg)))
         elements.append(gr_arc(rot(*p_arm_start_top, deg), rot(*p_fillet_mid_top, deg),
                                rot(*p_edge_end_top, deg)))
-        elements.append(gr_line(rot(*p_edge_end_top, deg), rot(*p_edge_start_top, deg)))
+        if not (tail_tab and deg == 180):
+            elements.append(gr_line(rot(*p_edge_end_top, deg), rot(*p_edge_start_top, deg)))
+
+    if tail_tab:
+        # 尾部扎带 tab：从后缘 (-y_trim,-17) 到 (y_trim,-17)，向下 6mm，R2 圆角
+        yt = y_trim
+        y0 = -CENTER_HALF
+        y1 = -CENTER_HALF - B0_TAB_DEPTH
+        r = B0_TAB_CORNER_R
+        elements.append(gr_line((-yt, y0), (-yt, y1 + r)))
+        elements.append(gr_arc((-yt, y1 + r),
+                               (-yt + r - r / math.sqrt(2), y1 + r - r / math.sqrt(2)),
+                               (-yt + r, y1)))
+        elements.append(gr_line((-yt + r, y1), (yt - r, y1)))
+        elements.append(gr_arc((yt - r, y1),
+                               (yt - r + r / math.sqrt(2), y1 + r - r / math.sqrt(2)),
+                               (yt, y1 + r)))
+        elements.append(gr_line((yt, y1 + r), (yt, y0)))
     return elements
 
 
@@ -355,7 +375,7 @@ def generate_kicad_pcb(output_path: Path, scheme: str) -> None:
     if is_b0:
         header += "\n".join(build_b0_nets()) + "\n"
     body = []
-    body.extend(build_outer_outline())
+    body.extend(build_outer_outline(tail_tab=is_b0))
     if not is_b0:
         body.extend(build_imu_slot())
     body.extend(build_holes_and_sensors(scheme))
