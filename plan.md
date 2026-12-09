@@ -38,14 +38,26 @@
 - [ ] H7 目标板最坏耗时/栈/内存预算
 - 门槛：`arm-none-eabi-gcc` 可编译 + 离线回放误差 <5% + 20kHz 中断 ≤35µs。
 
-## 阶段 3B — B 硬件先打样（下一步，阻塞：KiCad）
+## 阶段 3B — B 硬件先打样（B0 进行中）
 
+### B0 首飞原型（OpenFC + OpenESC，优先）
+- [x] `hw_b0/` 导入 OpenFC-Lite-Mini + OpenESC-20x20（KiCad 10，CERN-OHL-S-2.0）
+- [x] 许可/来源/固件说明（`hw_b0/SOURCE.md`、`openfc/FIRMWARE.md`、`openesc/FIRMWARE.md`）
+- [x] `bom/bom_b0.csv`（优先买组装板）
+- [x] ERC/DRC 原样跑通并记录（`hw_b0/ERC-DRC.md`；非 0 error）
+- [x] Gerber/钻孔/BOM 导出到 `hw_b0/*/build/`（gitignore）
+- [ ] **B0-1**：105mm 2 层 2.0mm/2oz 机架；仅 20×20 Ø3.2 孔；无 25.5、无 IMU 槽、无机架 ELRS/VTX
+- [ ] 打样/组装 + 台架（电机/电流/热/振动/推力）
+- [ ] 首飞 + 数据回灌 sim
+- 门槛：B0 稳定悬停；机架无共振；OpenESC 2S 不过温；实测全重 75–85g（95g 红线）。
+
+### B1 自绘 H743（B0 数据回来后）
 - [x] `hw_b_esc_pid/board_105mm.kicad_pcb` 直出 + 静态闭合检查（非 DRC）
 - [ ] KiCad 打开确认封装/keepout 语法，补 R6 圆角/原理图
 - [ ] 原理图：H743VIT6、TPS54302、LP5907×2、IMU 孤岛、DShot 排针、AIO ESC 叠装
 - [ ] `kicad-cli pcb drc` 0 short；Gerber/钻孔/STEP
 - [ ] 打样 + 机架强度/IMU 振动/ESC 温度
-- 门槛：B 能稳定悬停/阶跃/抗风，机架无共振，ESC 不过温。
+- 门槛：B1 能稳定悬停/阶跃/抗风，机架无共振，ESC 不过温。
 
 ## 阶段 3A — A 硬件（B 数据回来后）
 
@@ -57,6 +69,7 @@
 
 ## 阻塞项
 
-- `kicad-cli` 未安装 → 不能生成/验证 PCB。
-- `arm-none-eabi-gcc` 未安装 → 不能编译/验证 C。
-- BOM 的 `locked` 只代表选型锁定，封装仍需 KiCad 核对；禁止直接下单。
+- `kicad-cli` 10.0.8 已安装 → B0 参考工程已跑 ERC/DRC；A/B 自绘板仍未画原理图。
+- `arm-none-eabi-gcc` 14.3.1 在 STM32CubeIDE 内，尚未进 PATH → C 可编译，但需指定工具链或 CubeIDE 构建。
+- BOM 的 `locked` 只代表选型锁定，A/B 封装仍需 KiCad 核对；B0 采购见 `bom/bom_b0.csv`，优先买组装板。
+- B0 ERC/DRC 为原样导入结果（OpenFC 8E/161W ERC、3E/18W DRC；OpenESC 28E/313W ERC、0E/399W DRC），未清零；见 `hw_b0/ERC-DRC.md`。

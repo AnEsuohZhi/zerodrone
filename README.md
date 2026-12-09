@@ -13,11 +13,12 @@
 |---|---|
 | 105mm / 51mm / 65g 共享 YAML + MJCF | 完成 |
 | A/B 控制器拆分 + 同机对标 | 完成，14 个测试通过 |
-| 4 层板框/孔位/IMU 槽/MT6701 局部避让 | A/B `.kicad_pcb` 直出 + 静态闭合检查；DRC/STEP 待 KiCad |
+| 4 层板框/孔位/IMU 槽/MT6701 局部避让 | A/B `.kicad_pcb` 直出 + 静态闭合检查；KiCad 10.0.8 已装，A/B DRC/STEP 待跑 |
 | A/B 固件 C 代码 | 未开始；`fw_*/README.md` 是接口/任务预算 |
-| A/B 原理图/PCB | 板框 `.kicad_pcb` 已生成；原理图/DRC 未开始；`kicad-cli` 未安装 |
-| BOM | 核心料号/封装已锁定；0402/外围待原理图展开，**暂不可下单** |
-| 下一步 | 先打样 B，验证机架/振动/散热；A 等 B 数据后再打板 |
+| A/B 原理图/PCB | 板框 `.kicad_pcb` 已生成；原理图/DRC 未开始 |
+| **B0 首飞原型** | `hw_b0/`：OpenFC-Lite-Mini + OpenESC-20x20（2S/20×20，KiCad 10）；B0-0 导入/ERC-DRC/Gerber-BOM 完成，B0-1 机架待启动 |
+| BOM | 核心料号/封装已锁定；B0 采购见 `bom/bom_b0.csv`；A/B 0402/外围待原理图展开，**暂不可下单** |
+| 下一步 | B0-1：105mm 2 层机架（仅 20×20 孔、无 IMU 槽）；B0 首飞后 A 再打板 |
 
 ## 目录
 
@@ -32,7 +33,12 @@ shared/
 bom/
   parts_db.yaml           锁定的 MPN + KiCad 封装字典
   bom_a.csv / bom_b.csv   位号/封装/数量
+  bom_b0.csv              B0（买组装板）采购 BOM
   bom_compare.md          A/B 对照
+hw_b0/                    B0 首飞原型（OpenFC + OpenESC，KiCad 10）
+  openfc/  openesc/       参考工程 + 本地许可/固件说明
+  README.md  SOURCE.md  ERC-DRC.md
+  frame_105mm/            B0 机架（B0-1 待建）
 sim/
   drone_105mm.xml         共享 MJCF（65g）
   vehicle.py              共享被控对象/气动/传感器/混控/姿态/功耗/调度

@@ -1,0 +1,286 @@
+(footprint "JST_SM08B-SRSS-TB"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "JST SH series 8-pin 1.0 mm pitch SMD connector")
+	(property "Reference" "REF**"
+		(at -0.926095 -6.542685 0)
+		(layer "F.SilkS")
+		(uuid "8d27ef5d-a544-400b-acd0-0b7be30532b3")
+		(effects
+			(font
+				(size 1.001173 1.001173)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "JST_SM08B-SRSS-TB"
+		(at 6.19851 0.96555 0)
+		(layer "F.Fab")
+		(uuid "f29a3745-6cdd-41e0-8bd5-9cfd7be13acb")
+		(effects
+			(font
+				(size 1.000567 1.000567)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "a5aed2b1-8322-41cb-8441-ef63da2f7da6")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "7b4acbdf-f5e1-4f7e-8c53-43f4f1389c38")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -3.9 -0.2)
+		(end 3.9 -0.2)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "6d1abba5-37dc-46f6-bcd0-452a40d1c746")
+	)
+	(fp_circle
+		(center -4.3 -5.1)
+		(end -4.017159 -5.1)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "56271c0f-a46b-48e1-a8ee-8b811de0133f")
+	)
+	(fp_line
+		(start -5.6 -2.25)
+		(end -5.25 -2.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "dc69efde-2990-4092-8321-4982afaeb49e")
+	)
+	(fp_line
+		(start -5.6 0.25)
+		(end -5.6 -2.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "cbce75be-72cf-4fb2-99f3-d660b29f6ae2")
+	)
+	(fp_line
+		(start -5.25 -4.75)
+		(end -4 -4.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "e743bf0f-6a60-4d17-8b01-9f5e7842d0b6")
+	)
+	(fp_line
+		(start -5.25 -2.25)
+		(end -5.25 -4.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "787940b3-5d2c-452b-bfba-9124b4494af3")
+	)
+	(fp_line
+		(start -4 -5.75)
+		(end 4 -5.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "b95a1d84-2c48-4888-9976-22acf3d967a5")
+	)
+	(fp_line
+		(start -4 -4.75)
+		(end -4 -5.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "1a852e83-c595-43c3-995e-f802cdb3d204")
+	)
+	(fp_line
+		(start 4 -5.75)
+		(end 4 -4.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "af18a4bf-1f82-4c1f-845d-fe1554e7e285")
+	)
+	(fp_line
+		(start 4 -4.75)
+		(end 5.25 -4.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "8cd3d583-4b60-4f7d-aea3-8bd2ebab7c80")
+	)
+	(fp_line
+		(start 5.25 -4.75)
+		(end 5.25 -2)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "4fda9690-f374-41c6-b1a3-69489359c9ae")
+	)
+	(fp_line
+		(start 5.25 -2)
+		(end 5.6 -2)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "a53e7c78-b7b7-489d-b1fb-04e83bf9689a")
+	)
+	(fp_line
+		(start 5.6 -2)
+		(end 5.6 0.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "f0e33c32-2365-4672-8b63-11582ba4ecae")
+	)
+	(fp_line
+		(start 5.6 0.25)
+		(end -5.6 0.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "743527f0-19f0-4379-8be4-48b21b91fce3")
+	)
+	(fp_line
+		(start 5 -4.45)
+		(end -5 -4.45)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "f1413eed-1dc8-4b3f-950e-001e6c28e0a7")
+	)
+	(pad "1" smd rect
+		(at -3.5 -4.775)
+		(size 0.6 1.55)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.102)
+		(uuid "bf490afc-4482-4f07-a2ce-549017a840a6")
+	)
+	(pad "2" smd rect
+		(at -2.5 -4.775)
+		(size 0.6 1.55)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.102)
+		(uuid "55a51237-6f8f-4e75-927b-b8703705dd05")
+	)
+	(pad "3" smd rect
+		(at -1.5 -4.775)
+		(size 0.6 1.55)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.102)
+		(uuid "34cca154-fb6a-4016-8186-119ee5e82aa9")
+	)
+	(pad "4" smd rect
+		(at -0.5 -4.775)
+		(size 0.6 1.55)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.102)
+		(uuid "7b2386fd-2fdf-4a5c-86b5-27419f510844")
+	)
+	(pad "5" smd rect
+		(at 0.5 -4.775)
+		(size 0.6 1.55)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.102)
+		(uuid "43948a60-7131-462a-92ff-220443209349")
+	)
+	(pad "6" smd rect
+		(at 1.5 -4.775)
+		(size 0.6 1.55)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.102)
+		(uuid "bd1d57a1-3147-4e75-8dfd-45d7fb5b6ac1")
+	)
+	(pad "7" smd rect
+		(at 2.5 -4.775)
+		(size 0.6 1.55)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.102)
+		(uuid "3c709577-344e-443d-8161-62b2dae95487")
+	)
+	(pad "8" smd rect
+		(at 3.5 -4.775)
+		(size 0.6 1.55)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.102)
+		(uuid "7a83164c-a5a7-44d2-b175-44598baa5d3c")
+	)
+	(pad "P1" smd rect
+		(at -4.8 -0.9)
+		(size 1.2 1.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.102)
+		(uuid "3f10bf01-2b64-4fc7-8b00-40af0dc6f355")
+	)
+	(pad "P2" smd rect
+		(at 4.8 -0.9)
+		(size 1.2 1.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.102)
+		(uuid "e3728a2a-f9b8-4cf8-aca7-8f5a96ffca15")
+	)
+	(embedded_fonts no)
+	(model "${KICAD10_3DMODEL_DIR}/Connector_JST.3dshapes/JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal.step"
+		(offset
+			(xyz 0 2.5 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

@@ -1,0 +1,216 @@
+(footprint "IND-SMD_L1.6-W0.8_FTC160865SR47MBCA"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "IND-SMD_L1.6-W0.8_FTC160865SR47MBCA footprint")
+	(tags "IND-SMD_L1.6-W0.8_FTC160865SR47MBCA footprint C48391583")
+	(property "Reference" "REF**"
+		(at -0.006731 -2.669723 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "65b91b4a-6a24-4d7f-a44c-4826b1f8cf58")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "XRIM160808SR47MBCD"
+		(at -0.006731 2.651486 0)
+		(layer "F.Fab")
+		(uuid "57ad1ccd-3c1f-45c1-b20c-1f7cbb18abd1")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "https://atta.szlcsc.com/upload/public/pdf/source/20230602/8FFEDA9C0247A92A0D4B67554BFE4091.pdf"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "30a9c17a-c2ea-4b20-84cf-d11525a478ec")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "2319f3b2-8601-4770-a868-37bad84f1920")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "LCSC" "C48391583"
+		(at 0 0 180)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "43a557fd-5896-4be0-89b9-fed276699a40")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -1.424105 -0.517297)
+		(end -1.271679 -0.669723)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "c76d5f39-3053-4a0c-b278-88f4354a467b")
+	)
+	(fp_line
+		(start -1.424105 0.499136)
+		(end -1.424105 -0.517297)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "dbe0f224-c61d-4158-8e8c-c4a94a14ac2d")
+	)
+	(fp_line
+		(start -1.271679 -0.669723)
+		(end -0.509677 -0.669723)
+		(stroke
+			(width 0.151994)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "9497b4cd-5a7a-431d-b15d-8a373ed2321c")
+	)
+	(fp_line
+		(start -1.271679 0.651486)
+		(end -1.424105 0.499136)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "a1b49863-4c08-485a-b516-ad815a870a97")
+	)
+	(fp_line
+		(start -1.271679 0.651486)
+		(end -0.509677 0.651486)
+		(stroke
+			(width 0.151994)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "c45fb6b1-c22f-46e3-95f5-9627206f6179")
+	)
+	(fp_line
+		(start 1.258344 -0.669723)
+		(end 0.496342 -0.669723)
+		(stroke
+			(width 0.151994)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "1a4df6c8-20f5-4a01-85f0-60621600e6af")
+	)
+	(fp_line
+		(start 1.258344 -0.669723)
+		(end 1.410643 -0.517297)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "223a1c05-26fa-41b3-917b-2d6c34b2d551")
+	)
+	(fp_line
+		(start 1.258344 0.651486)
+		(end 0.496342 0.651486)
+		(stroke
+			(width 0.151994)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "79df76d0-412a-40fe-a5b1-f286ffdea4a7")
+	)
+	(fp_line
+		(start 1.410643 -0.517297)
+		(end 1.410643 0.499136)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "1b964986-5c43-463c-b993-e8951436de04")
+	)
+	(fp_line
+		(start 1.410643 0.499136)
+		(end 1.258344 0.651486)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "30aa933d-337f-4178-b88f-7fcf265a08c1")
+	)
+	(fp_circle
+		(center 0.800102 -0.400051)
+		(end 0.830074 -0.400051)
+		(stroke
+			(width 0.059995)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "b92d332b-939f-4620-8830-5a8de1aa47b6")
+	)
+	(fp_text user "REF**"
+		(at -0.006731 4.651486 0)
+		(layer "F.Fab")
+		(uuid "8921e592-3d53-4009-bbee-043ca6bf5d66")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" smd rect
+		(at 0.700025 0)
+		(size 0.8 0.864008)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "385f82b6-2f87-4497-be6d-6fe05d672c3f")
+	)
+	(pad "2" smd rect
+		(at -0.700025 0)
+		(size 0.8 0.864008)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "c55379ad-2aac-43cb-aa41-d4f821797a1e")
+	)
+	(embedded_fonts no)
+	(model "${KICAD10_3DMODEL_DIR}/Inductor_SMD.3dshapes/L_Changjiang_FTC160808S.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

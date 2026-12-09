@@ -3,6 +3,9 @@ __pycache__/
 .venv/
 venv/
 
+# 外部参考仓库（仅本地，不提交）
+refs/
+
 # 仿真产物
 sim/out/
 *.png
@@ -10,10 +13,13 @@ sim/out/
 *.json
 !bom/bom_a.csv
 !bom/bom_b.csv
+!bom/bom_b0.csv
 !shared/out/*.json
+!hw_b0/**/fabrication-toolkit-options.json
 
 # KiCad / 制板产物
 hw/build/
+hw_b0/**/build/
 *.kicad_prl
 *.kicad_pcb-bak
 *.bak

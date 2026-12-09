@@ -76,7 +76,7 @@
 ### 6.1 环境
 - `py -3`（Python 3.11.9）；MuJoCo 3.3.3、numpy 2.4.6、scipy 1.17.1、matplotlib、PyYAML 6.0.3。
 - Windows 的 `MUJOCO_GL=egl` 非法；`sim/vehicle.py` 自动改 `disable`。
-- `kicad-cli`、`arm-none-eabi-gcc` **未安装**；C 编译/DRC 尚不可执行。
+- `kicad-cli` **10.0.8 已安装**（per-user）；`arm-none-eabi-gcc` **14.3.1 在 STM32CubeIDE 内**，尚未进 PATH；C 编译/DRC 可执行。
 
 ### 6.2 当前实现
 - `sim/vehicle.py`：共享底座（MJCF、气动、传感器、混控、姿态、参考、功耗、调度）。
@@ -97,3 +97,14 @@
 ### 6.4 产物
 - `sim/out/` 已 gitignore；`shared/out/` 的 SVG/JSON 提交；`hw_a_foc_mpc/board_105mm.kicad_pcb` 与
   `hw_b_esc_pid/board_105mm.kicad_pcb` 提交；`hw_*/build/` 只放 KiCad/Gerber/STEP 产物。
+- `hw_b0/`：B0 参考工程（OpenFC/OpenESC）+ 文档；`hw_b0/*/build/` 已 gitignore；
+  `bom/bom_b0.csv` 是 B0 采购 BOM。
+
+### 6.5 B0 首飞原型（OpenFC + OpenESC，进行中）
+- **B0 ≠ B1**：B0 用 `refs/opendrone` 的 OpenFC-Lite-Mini（RP2354A/BMI270）+ OpenESC-20x20
+  （4×AT32F421/AM32，2–6S），走 Betaflight/AM32，用于首飞/机架/振动/热数据；B1 仍是自绘 H743。
+- 机架：105mm、**2 层 2.0mm/2oz**、**仅 20×20 Ø3.2 孔**、无 25.5 双孔、无 IMU U 槽、
+  无机架 ELRS/VTX；机臂 U/V/W 2oz + 中心 4×3 焊盘；XT30+TVS+470µF 直接焊 OpenESC。
+- 质量预期 **75–85g**（视是否带图传；95g 红线）；65g 是 A/B1 的设计目标，不是 B0。
+- B0-0（导入/许可/文档/ERC-DRC/Gerber-BOM）已完成；B0-1（机架）待启动。
+- ERC/DRC 为**原样导入**结果，见 `hw_b0/ERC-DRC.md`；不等于 0 error。
