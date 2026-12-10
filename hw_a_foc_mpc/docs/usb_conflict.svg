@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 232.0 152.0" width="928" height="608">
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="3" stroke="#e53935" stroke-width="0.7"/></pattern><marker id="ar" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#1565c0"/></marker></defs>
+<rect width="232.0" height="152.0" fill="#fbfbfb"/>
+<text x="6.00" y="10.00" font-size="3.4" text-anchor="start" fill="#111" font-weight="bold" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">A  板面 35 x 35（俯视，+y 朝上）</text>
+<polygon points="8.35,102.25 79.65,102.25 84.25,97.65 84.25,26.35 79.65,21.75 8.35,21.75 3.75,26.35 3.75,97.65" fill="#ffffff" stroke="#111" stroke-width="0.5" opacity="1.0"/>
+<circle cx="14.68" cy="91.33" r="5.17" fill="#ffe3e3" stroke="#e53935" stroke-width="0.35" opacity="0.95" stroke-dasharray="2,1.2"/>
+<circle cx="14.68" cy="91.33" r="2.53" fill="#dcdcdc" stroke="#777" stroke-width="0.25" opacity="1.0"/>
+<circle cx="14.68" cy="32.67" r="5.17" fill="#ffe3e3" stroke="#e53935" stroke-width="0.35" opacity="0.95" stroke-dasharray="2,1.2"/>
+<circle cx="14.68" cy="32.67" r="2.53" fill="#dcdcdc" stroke="#777" stroke-width="0.25" opacity="1.0"/>
+<circle cx="73.33" cy="91.33" r="5.17" fill="#ffe3e3" stroke="#e53935" stroke-width="0.35" opacity="0.95" stroke-dasharray="2,1.2"/>
+<circle cx="73.33" cy="91.33" r="2.53" fill="#dcdcdc" stroke="#777" stroke-width="0.25" opacity="1.0"/>
+<circle cx="73.33" cy="32.67" r="5.17" fill="#ffe3e3" stroke="#e53935" stroke-width="0.35" opacity="0.95" stroke-dasharray="2,1.2"/>
+<circle cx="73.33" cy="32.67" r="2.53" fill="#dcdcdc" stroke="#777" stroke-width="0.25" opacity="1.0"/>
+<rect x="23.92" y="41.92" width="40.16" height="40.16" fill="#c8e6c9" stroke="#2e7d32" stroke-width="0.25" opacity="1.0"/>
+<rect x="37.91" y="24.79" width="12.19" height="16.79" fill="#bbdefb" stroke="#1565c0" stroke-width="0.25" opacity="1.0"/>
+<rect x="37.91" y="82.42" width="12.19" height="16.79" fill="#bbdefb" stroke="#1565c0" stroke-width="0.25" opacity="1.0"/>
+<rect x="64.42" y="55.91" width="16.79" height="12.19" fill="#bbdefb" stroke="#1565c0" stroke-width="0.25" opacity="1.0"/>
+<rect x="6.79" y="55.91" width="16.79" height="12.19" fill="#bbdefb" stroke="#1565c0" stroke-width="0.25" opacity="1.0"/>
+<rect x="22.15" y="24.05" width="15.18" height="5.98" fill="#bbdefb" stroke="#1565c0" stroke-width="0.25" opacity="1.0"/>
+<rect x="6.05" y="73.04" width="2.30" height="14.72" fill="#bbdefb" stroke="#1565c0" stroke-width="0.25" opacity="1.0"/>
+<rect x="52.97" y="97.19" width="14.26" height="4.14" fill="#bbdefb" stroke="#1565c0" stroke-width="0.25" opacity="1.0"/>
+<rect x="5.13" y="97.19" width="15.18" height="4.14" fill="#bbdefb" stroke="#1565c0" stroke-width="0.25" opacity="1.0"/>
+<rect x="54.92" y="23.36" width="10.35" height="3.68" fill="#e1bee7" stroke="#6a1b9a" stroke-width="0.25" opacity="1.0"/>
+<rect x="22.73" y="96.96" width="10.35" height="3.68" fill="#e1bee7" stroke="#6a1b9a" stroke-width="0.25" opacity="1.0"/>
+<rect x="78.96" y="72.92" width="3.68" height="10.35" fill="#e1bee7" stroke="#6a1b9a" stroke-width="0.25" opacity="1.0"/>
+<rect x="5.36" y="40.73" width="3.68" height="32.20" fill="#e1bee7" stroke="#6a1b9a" stroke-width="0.25" opacity="1.0"/>
+<text x="44.00" y="62.00" font-size="1.9" text-anchor="middle" fill="#1b5e20" font-weight="normal" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">MCU 焊盘 ±8.73</text>
+<text x="44.00" y="33.25" font-size="1.9" text-anchor="middle" fill="#0d47a1" font-weight="normal" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">DRV</text>
+<text x="44.00" y="90.75" font-size="1.9" text-anchor="middle" fill="#0d47a1" font-weight="normal" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">DRV</text>
+<text x="72.75" y="62.00" font-size="1.9" text-anchor="middle" fill="#0d47a1" font-weight="normal" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">DRV</text>
+<text x="15.25" y="62.00" font-size="1.9" text-anchor="middle" fill="#0d47a1" font-weight="normal" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">DRV</text>
+<text x="14.68" y="91.33" font-size="1.5" text-anchor="middle" fill="#c62828" font-weight="normal" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">Ø4.5</text>
+<text x="73.33" y="32.67" font-size="1.5" text-anchor="middle" fill="#c62828" font-weight="normal" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">Ø4.5</text>
+<text x="29.74" y="27.04" font-size="1.5" text-anchor="middle" fill="#4a148c" font-weight="normal" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">XT30</text>
+<text x="7.20" y="80.40" font-size="1.5" text-anchor="middle" fill="#4a148c" font-weight="normal" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">SWD</text>
+<rect x="64.01" y="37.85" width="18.17" height="18.17" fill="none" stroke="#f9a825" stroke-width="0.5" opacity="1.0" stroke-dasharray="3,2"/>
+<polygon points="31.76,43.42 56.24,43.42 56.24,21.75 31.76,21.75" fill="url(#hatch)" stroke="#c62828" stroke-width="0.5" opacity="0.75" stroke-dasharray="3,1.5"/>
+<text x="44.00" y="33.98" font-size="4.6" text-anchor="middle" fill="#b71c1c" font-weight="bold" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">①</text>
+<polygon points="72.22,107.52 89.52,90.22 74.20,74.90 56.90,92.20" fill="url(#hatch)" stroke="#c62828" stroke-width="0.5" opacity="0.75" stroke-dasharray="3,1.5"/>
+<text x="73.21" y="92.61" font-size="4.6" text-anchor="middle" fill="#b71c1c" font-weight="bold" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">③</text>
+<polygon points="51.08,59.03 75.56,59.03 75.56,37.37 51.08,37.37" fill="url(#hatch)" stroke="#c62828" stroke-width="0.5" opacity="0.75" stroke-dasharray="3,1.5"/>
+<text x="63.32" y="49.60" font-size="4.6" text-anchor="middle" fill="#b71c1c" font-weight="bold" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">②</text>
+<path d="M3.8 111.2 L84.2 111.2" stroke="#1565c0" stroke-width="0.3" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="44.00" y="109.85" font-size="2.0" text-anchor="middle" fill="#1565c0" font-weight="normal" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">35.0</text>
+<path d="M14.7 120.2 L73.3 120.2" stroke="#1565c0" stroke-width="0.3" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="44.00" y="118.85" font-size="2.0" text-anchor="middle" fill="#1565c0" font-weight="normal" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">25.5（孔距）</text>
+<rect x="8.00" y="121.25" width="7.00" height="2.40" fill="url(#hatch)" stroke="#c62828" stroke-width="0.3" opacity="1.0"/>
+<text x="16.50" y="123.35" font-size="1.85" text-anchor="start" fill="#333" font-weight="normal" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">16P Type-C 座子本体 10.64 x 9.42</text>
+<rect x="8.00" y="126.25" width="7.00" height="2.40" fill="none" stroke="#f9a825" stroke-width="0.4" opacity="1.0" stroke-dasharray="3,2"/>
+<text x="16.50" y="128.35" font-size="1.85" text-anchor="start" fill="#333" font-weight="normal" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">最大连续空白 7.9 x 7.9</text>
+<circle cx="11.50" cy="133.25" r="2.10" fill="#ffe3e3" stroke="#e53935" stroke-width="0.35" opacity="1.0" stroke-dasharray="2,1.2"/>
+<text x="16.50" y="133.95" font-size="1.85" text-anchor="start" fill="#333" font-weight="normal" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">Ø4.5 安装孔全层禁布（4 处）</text>
+<text x="96.00" y="12.00" font-size="3.4" text-anchor="start" fill="#111" font-weight="bold" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">B  尺寸账（mm）</text>
+<text x="96.00" y="18.00" font-size="2.1" text-anchor="start" fill="#333" font-weight="normal" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">Type-C 座子本体</text>
+<text x="196.00" y="18.00" font-size="2.1" text-anchor="end" fill="#111" font-weight="normal" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">10.64 x 9.42</text>
+<path d="M96.0 19.6 L196.0 19.6" stroke="#e0e0e0" stroke-width="0.2"/>
+<text x="96.00" y="24.00" font-size="2.1" text-anchor="start" fill="#333" font-weight="normal" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">Type-C 焊盘</text>
+<text x="196.00" y="24.00" font-size="2.1" text-anchor="end" fill="#111" font-weight="normal" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">9.64 x 6.12</text>
+<path d="M96.0 25.6 L196.0 25.6" stroke="#e0e0e0" stroke-width="0.2"/>
+<text x="96.00" y="30.00" font-size="2.1" text-anchor="start" fill="#333" font-weight="normal" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">板内最大连续空白</text>
+<text x="196.00" y="30.00" font-size="2.1" text-anchor="end" fill="#111" font-weight="normal" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">7.9 x 7.9</text>
+<path d="M96.0 31.6 L196.0 31.6" stroke="#e0e0e0" stroke-width="0.2"/>
+<text x="96.00" y="36.00" font-size="2.1" text-anchor="start" fill="#333" font-weight="normal" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">还差</text>
+<text x="196.00" y="36.00" font-size="2.1" text-anchor="end" fill="#c62828" font-weight="bold" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">2.7（宽） / 1.5（深）</text>
+<path d="M96.0 37.6 L196.0 37.6" stroke="#e0e0e0" stroke-width="0.2"/>
+<text x="96.00" y="42.00" font-size="2.1" text-anchor="start" fill="#333" font-weight="normal" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">边中段可用深度</text>
+<text x="196.00" y="42.00" font-size="2.1" text-anchor="end" fill="#111" font-weight="normal" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">1.32（DRV 焊盘到板边）</text>
+<path d="M96.0 43.6 L196.0 43.6" stroke="#e0e0e0" stroke-width="0.2"/>
+<text x="96.00" y="48.00" font-size="2.1" text-anchor="start" fill="#333" font-weight="normal" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">四角可用</text>
+<text x="196.00" y="48.00" font-size="2.1" text-anchor="end" fill="#111" font-weight="normal" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">≈ 4.7 x 4.7 三角</text>
+<path d="M96.0 49.6 L196.0 49.6" stroke="#e0e0e0" stroke-width="0.2"/>
+<text x="96.00" y="54.00" font-size="2.1" text-anchor="start" fill="#333" font-weight="normal" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">全板合法中心点</text>
+<text x="196.00" y="54.00" font-size="2.1" text-anchor="end" fill="#c62828" font-weight="bold" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">0 个</text>
+<path d="M96.0 55.6 L196.0 55.6" stroke="#e0e0e0" stroke-width="0.2"/>
+<text x="96.00" y="66.00" font-size="2.4" text-anchor="start" fill="#111" font-weight="bold" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">三个候选位置为什么都不行</text>
+<text x="96.00" y="72.00" font-size="2.4" text-anchor="start" fill="#b71c1c" font-weight="bold" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">①</text>
+<text x="101.00" y="72.00" font-size="2.05" text-anchor="start" fill="#333" font-weight="normal" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">上/下边中段：座子要 9.42 深，DRV 焊盘离板边只有 1.32。</text>
+<text x="96.00" y="78.00" font-size="2.4" text-anchor="start" fill="#b71c1c" font-weight="bold" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">②</text>
+<text x="101.00" y="78.00" font-size="2.05" text-anchor="start" fill="#333" font-weight="normal" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">背面象限：最大空白 7.9 x 7.9，比焊盘 9.64 窄 1.7；</text>
+<text x="101.00" y="84.00" font-size="2.05" text-anchor="start" fill="#333" font-weight="normal" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">      而且插口朝板内，插不进线。</text>
+<text x="96.00" y="90.00" font-size="2.4" text-anchor="start" fill="#b71c1c" font-weight="bold" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">③</text>
+<text x="101.00" y="90.00" font-size="2.05" text-anchor="start" fill="#333" font-weight="normal" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">角落 45°：对角线要 14.3，R2 圆角 + Ø4.5 孔后只剩 6.6。</text>
+<text x="96.00" y="100.00" font-size="2.1" text-anchor="start" fill="#c62828" font-weight="bold" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">最优尝试仍重叠 5.5 mm（负间隙 = 打架）</text>
+<text x="96.00" y="110.00" font-size="2.4" text-anchor="start" fill="#111" font-weight="bold" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">C  可行：4 pad 焊接排（VBUS / D- / D+ / GND）</text>
+<rect x="98.00" y="116.00" width="52.00" height="13.00" fill="#ffffff" stroke="#111" stroke-width="0.4" opacity="1.0"/>
+<circle cx="106.00" cy="122.00" r="2.20" fill="#ffe082" stroke="#f57f17" stroke-width="0.35" opacity="1.0"/>
+<circle cx="106.00" cy="122.00" r="0.90" fill="#ffffff" stroke="#f57f17" stroke-width="0.25" opacity="1.0"/>
+<text x="106.00" y="128.20" font-size="1.9" text-anchor="middle" fill="#6d4c41" font-weight="normal" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">GND</text>
+<circle cx="118.00" cy="122.00" r="2.20" fill="#ffe082" stroke="#f57f17" stroke-width="0.35" opacity="1.0"/>
+<circle cx="118.00" cy="122.00" r="0.90" fill="#ffffff" stroke="#f57f17" stroke-width="0.25" opacity="1.0"/>
+<text x="118.00" y="128.20" font-size="1.9" text-anchor="middle" fill="#6d4c41" font-weight="normal" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">D+</text>
+<circle cx="130.00" cy="122.00" r="2.20" fill="#ffe082" stroke="#f57f17" stroke-width="0.35" opacity="1.0"/>
+<circle cx="130.00" cy="122.00" r="0.90" fill="#ffffff" stroke="#f57f17" stroke-width="0.25" opacity="1.0"/>
+<text x="130.00" y="128.20" font-size="1.9" text-anchor="middle" fill="#6d4c41" font-weight="normal" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">D-</text>
+<circle cx="142.00" cy="122.00" r="2.20" fill="#ffe082" stroke="#f57f17" stroke-width="0.35" opacity="1.0"/>
+<circle cx="142.00" cy="122.00" r="0.90" fill="#ffffff" stroke="#f57f17" stroke-width="0.25" opacity="1.0"/>
+<text x="142.00" y="128.20" font-size="1.9" text-anchor="middle" fill="#6d4c41" font-weight="normal" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">VBUS</text>
+</svg>
