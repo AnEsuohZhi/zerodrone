@@ -7568,7 +7568,7 @@
 		(uuid "da64b8a4-2be5-5e70-9e3c-c785cca5cc87")
 	)
 	(symbol
-		(lib_id "hw_a:AGND")
+		(lib_id "hw_a:PGND")
 		(at 36.83 528.32 90)
 		(unit 1)
 		(exclude_from_sim no)
@@ -7577,10 +7577,10 @@
 		(dnp no)
 		(uuid "dc479040-af43-5b86-956a-c53f7fa902c6")
 		(property "Reference" "#PWR_U7_41" (at 36.83 528.32 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Value" "AGND" (at 36.83 528.32 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "PGND" (at 36.83 528.32 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 36.83 528.32 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 36.83 528.32 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Description" "Power symbol AGND" (at 36.83 528.32 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "Power symbol PGND" (at 36.83 528.32 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(pin "1" (uuid "6c769963-23d9-53f4-91b6-98229e2d6da3"))
 		(instances
 			(project "hw_a_foc_mpc"
@@ -9203,7 +9203,7 @@
 		(uuid "5f3f6dff-5b6e-5163-9d6e-7fef0242ebef")
 	)
 	(symbol
-		(lib_id "hw_a:AGND")
+		(lib_id "hw_a:PGND")
 		(at 36.83 618.49 90)
 		(unit 1)
 		(exclude_from_sim no)
@@ -9212,10 +9212,10 @@
 		(dnp no)
 		(uuid "7ad9bc56-f253-59fa-a6f5-9d0290bd393d")
 		(property "Reference" "#PWR_U8_41" (at 36.83 618.49 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Value" "AGND" (at 36.83 618.49 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "PGND" (at 36.83 618.49 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 36.83 618.49 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 36.83 618.49 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Description" "Power symbol AGND" (at 36.83 618.49 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "Power symbol PGND" (at 36.83 618.49 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(pin "1" (uuid "25db1f8f-3fe4-516c-94ce-baf206617301"))
 		(instances
 			(project "hw_a_foc_mpc"
@@ -10838,7 +10838,7 @@
 		(uuid "abebd5e3-0a24-5252-b22a-3f9a50569346")
 	)
 	(symbol
-		(lib_id "hw_a:AGND")
+		(lib_id "hw_a:PGND")
 		(at 36.83 708.66 90)
 		(unit 1)
 		(exclude_from_sim no)
@@ -10847,10 +10847,10 @@
 		(dnp no)
 		(uuid "311066c4-61ac-521c-ac73-ead4c1c09779")
 		(property "Reference" "#PWR_U9_41" (at 36.83 708.66 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Value" "AGND" (at 36.83 708.66 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "PGND" (at 36.83 708.66 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 36.83 708.66 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 36.83 708.66 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Description" "Power symbol AGND" (at 36.83 708.66 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "Power symbol PGND" (at 36.83 708.66 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(pin "1" (uuid "a480a2fc-56dc-56cf-810a-9f4436b919f9"))
 		(instances
 			(project "hw_a_foc_mpc"
@@ -12473,7 +12473,7 @@
 		(uuid "5fc0d51f-3622-5018-b303-9d025acb830b")
 	)
 	(symbol
-		(lib_id "hw_a:AGND")
+		(lib_id "hw_a:PGND")
 		(at 36.83 798.83 90)
 		(unit 1)
 		(exclude_from_sim no)
@@ -12482,10 +12482,10 @@
 		(dnp no)
 		(uuid "55c04416-dbd3-547d-9efe-c2343b60ac2a")
 		(property "Reference" "#PWR_U10_41" (at 36.83 798.83 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Value" "AGND" (at 36.83 798.83 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "PGND" (at 36.83 798.83 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 36.83 798.83 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 36.83 798.83 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Description" "Power symbol AGND" (at 36.83 798.83 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "Power symbol PGND" (at 36.83 798.83 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(pin "1" (uuid "2d1964c1-95a8-54d8-8c05-faef8e9a8cd2"))
 		(instances
 			(project "hw_a_foc_mpc"

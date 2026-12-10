@@ -320,7 +320,7 @@ def build_components(syms: dict[str, Sym], rows) -> list[Comp]:
                       "33": "SPI2_MISO", "34": "SPI2_MOSI", "35": "SPI2_SCK",
                       "36": f"M{m}_nCS", "37": "+3V3_ANA",
                       "38": f"M{m}_SOC_RAW", "39": f"M{m}_SOB_RAW", "40": f"M{m}_SOA_RAW",
-                      "41": "AGND"},
+                      "41": "PGND"},
                      g, "DRV8316RRGFR"))
         # 每个驱动的外围
         base = 9 + (m - 1) * 20

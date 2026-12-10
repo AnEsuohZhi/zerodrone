@@ -72,10 +72,10 @@ STACKUP = [
 # 器件本体可以压到别面或伸出板外，只要焊盘不撞。
 ANCHORS = [
     ("U4",   0.00,   0.00,   0, "F"),   # STM32H743 LQFP-100
-    ("U7",   0.00,  12.53, 180, "F"),   # DRV8316R 上（OUT 朝 +y）
-    ("U9",   0.00, -12.53,   0, "F"),   # DRV8316R 下（OUT 朝 -y）
-    ("U8",  12.53,   0.00, 270, "F"),   # DRV8316R 右（OUT 朝 +x）
-    ("U10",-12.53,   0.00,  90, "F"),   # DRV8316R 左（OUT 朝 -x）
+    ("U7",   0.00,  12.53,   0, "F"),   # DRV8316R 上（OUT 朝 +y）
+    ("U9",   0.00, -12.53, 180, "F"),   # DRV8316R 下（OUT 朝 -y）
+    ("U8",  12.53,   0.00,  90, "F"),   # DRV8316R 右（OUT 朝 +x）
+    ("U10",-12.53,   0.00, 270, "F"),   # DRV8316R 左（OUT 朝 -x）
     ("J1",  -6.20,  15.20,   0, "F"),   # XT30 线束焊盘（上边左）
     ("J4", -16.00,  -8.00,  90, "F"),   # SWD 5 pad（左边下，竖排）
     ("J6",   7.00,  16.00,   0, "F"),   # 电机相线（上边右）
@@ -268,13 +268,16 @@ def pad_bbox(text: str):
 
 
 def rotate(x, y, deg):
-    """KiCad 实例旋转：封装坐标 +y 向下，板内坐标 +y 向上，故等价于 R(-θ)。
+    """封装局部坐标（+y 向下）-> 板内坐标（+y 向上）的旋转。
 
-    θ=90 时 (x,y) -> (y,-x)，与 kicad-cli 实际渲染一致（已用 pcbnew 实测校验）。
+    实测校验（pcbnew 读回 board_35x35）：
+      U7  rot 0   : (x, y) -> (x, -y)
+      U10 rot 270 : (x, y) -> (-y, -x)
+    即先翻转 y，再按 θ 逆时针旋转。
     """
     r = math.radians(deg)
     c, s = math.cos(r), math.sin(r)
-    return x * c + y * s, -x * s + y * c
+    return x * c + y * s, x * s - y * c
 
 
 def placed_pads(fp_text, cx, cy, rot, mirrored=False):
@@ -413,6 +416,32 @@ def inside_board(x0, y0, x1, y1, m=0.25):
     """矩形是否落在板内（含顶部延长段）。"""
     return (x0 >= -HALF + m and x1 <= HALF - m
             and y0 >= -HALF + m and y1 <= Y_TOP - m)
+
+
+def outline_polygon(inset: float, step: float = 1.0):
+    """板框内缩后的闭合多边形（页面坐标），用于铺铜。
+
+    inset 为负表示外扩；四角按 R 内缩后仍是圆角。
+    """
+    hx = HALF + inset            # 半宽
+    y0 = -HALF - inset           # 底边（板内坐标）
+    y1 = Y_TOP + inset           # 顶边
+    r = max(0.2, CORNER_R + inset)
+    pts = []
+
+    def arc(cx, cy, a0, a1):
+        n = max(3, int(abs(math.radians(a1 - a0)) * r / step) + 1)
+        for i in range(n + 1):
+            ang = math.radians(a0 + (a1 - a0) * i / n)
+            bx, by = cx + r * math.cos(ang), cy + r * math.sin(ang)
+            pts.append((CX + bx, CY - by))
+
+    # 逆时针（板内坐标 +y 上）：底边 -> 右下角 -> 右边 -> 右上 -> 顶边 -> 左上 -> 左边 -> 左下
+    arc(hx - r, y0 + r, -90, 0)          # 右下角
+    arc(hx - r, y1 - r, 0, 90)           # 右上角
+    arc(-hx + r, y1 - r, 90, 180)        # 左上角
+    arc(-hx + r, y0 + r, 180, 270)       # 左下角
+    return pts
 
 
 def newton_uuid(*parts):
@@ -604,6 +633,21 @@ def emit(bom, ref_pin_net, net_pins, placement):
             a(f'  (gr_arc (start {x0:g} {y0:g}) (mid {mx:g} {my:g}) (end {x1:g} {y1:g}) '
               f'(stroke (width 0.15) (type solid)) (layer "Edge.Cuts") (uuid "{u}"))')
 
+    # 电源/地平面：In1 = PGND，In2 = VBAT（整板，孔禁布区自动挖掉）
+    for layer, net, inset in (("In1.Cu", "PGND", 0.40), ("In2.Cu", "VBAT", 0.60)):
+        pts = outline_polygon(-inset)
+        a(f'  (zone (net {NETNO[net]}) (net_name "{net}") (layer "{layer}") '
+          f'(uuid "{newton_uuid("plane", layer, net)}")')
+        a("    (hatch edge 0.5)")
+        a("    (connect_pads yes (clearance 0.25))")
+        a("    (min_thickness 0.25)")
+        a("    (fill (thermal_gap 0.35) (thermal_bridge_width 0.4))")
+        a("    (polygon (pts")
+        for px, py in pts:
+            a(f"      (xy {px:.4f} {py:.4f})")
+        a("    ))")
+        a("  )")
+
     # 钻孔禁布（Ø4.5，全层）
     for hx in (-HOLE_XY, HOLE_XY):
         for hy in (-HOLE_XY, HOLE_XY):
@@ -659,6 +703,26 @@ def emit(bom, ref_pin_net, net_pins, placement):
         a(f"    (at {X:g} {Y:g} {rot})")
         a(body)
         a("  )")
+
+    # DRV8316R 的 PGND 引脚（12/15/18/21）用短铜皮并到散热焊盘，
+    # 散热焊盘上已有 15 个通孔过孔直达 In1 的 PGND 平面。
+    PGND_TIES = [((-2.35, 2.75), (-1.65, 2.75)),    # 12
+                 ((-0.75, 3.35), (-0.75, 2.65)),    # 15
+                 ((0.75, 3.35), (0.75, 2.65)),      # 18
+                 ((2.35, 2.75), (1.65, 2.75))]      # 21
+    for ref, x, y, rot, side in placement:
+        if not ref.startswith("U") or ref in ("U1", "U2", "U3", "U4", "U5", "U6"):
+            continue
+        c, s = math.cos(math.radians(rot)), math.sin(math.radians(rot))
+        for (lx0, ly0), (lx1, ly1) in PGND_TIES:
+            pts = []
+            for lx, ly in ((lx0, ly0), (lx1, ly1)):
+                bx, by = lx * c + ly * s, lx * s - ly * c
+                pts.append((CX + x + bx, CY - (y + by)))
+            a(f'  (segment (start {pts[0][0]:.4f} {pts[0][1]:.4f}) '
+              f'(end {pts[1][0]:.4f} {pts[1][1]:.4f}) (width 0.2) '
+              f'(layer "F.Cu") (net {NETNO["PGND"]}) '
+              f'(uuid "{newton_uuid("pgnd", ref, lx0, ly0)}"))')
 
     a(")")
     return "\n".join(lines) + "\n"

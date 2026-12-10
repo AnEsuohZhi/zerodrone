@@ -127,18 +127,40 @@ LQFP-100 的焊盘一直到 ±8.73 mm，外框 ±9.15 mm；四颗 DRV 又各占�
 
 ---
 
-## 7. 当前 DRC 状态
+## 7. 布线进度
+
+| 项 | 状态 |
+|---|---|
+| 叠层规划 | In1 = **PGND 整面**，In2 = **VBAT 整面**，F/B 走信号与功率 |
+| 平面铺铜 | ✅ 已铺（`scripts/fill_zones.py`，kicad-cli 的 `--refill-zones` 对空 zone 不生效，必须用 pcbnew 的 ZONE_FILLER） |
+| DRV 散热焊盘接地 | ✅ 每颗 DRV 的 15 个散热过孔直通 In1；PGND 引脚 12/15/18/21 用 0.2 mm 铜皮并到散热焊盘 |
+| 电机相线 | ⬜ 未走。方案：OUTA 走 F.Cu 直达相线焊盘；OUTB/OUTTC 在 DRV 与板边之间打孔下到 B.Cu 再上到焊盘（该处只剩 1.32 mm 宽的边条，三条 0.25 线并排过不去） |
+| 电源树（XT30→4×DRV VM→Buck→LDO） | ⬜ 未走。VM 引脚外侧被 XT30/USB 挤住，需要靠 In2 平面 + 局部短桩 |
+| 信号（QSPI/SPI/PWM/CSA/ELRS/SWD） | ⬜ 未走。CSA 12 根模拟线要 ≤20 mm 且避开 SW 节点 |
+| 未连接网络 | 185 → **158**（平面把 PGND/VBAT 的焊盘接上了） |
+
+### 几何上必须遵守的三条
+
+1. **DRV 的 OUT 只朝外**：`rot 0/90/180/270` 分别对应上/右/下/左（已按 pcbnew 实测的变换修正，
+   之前 180° 的符号错会让四颗 DRV 全部朝内）。
+2. **电机焊盘不在 DRV 正前方**，偏在板边一侧，所以 OUT→焊盘是「沿边走」的长线，
+   中间只有 1.32 mm 的边条，最多并排两条 0.25 mm 线。
+3. **USB 延长段下方没有平面**？有的：In1/In2 是整板铺铜，延长段也在内，Type-C 的 VBUS/GND
+   可以直接打孔到 In2/In1。
+
+> 重新生成 PCB 后必须再跑一次 `py -3 scripts/fill_zones.py board_35x35.kicad_pcb`，
+> 否则 zone 没有填充数据（KiCad 打开时会自己填，但导出的 SVG/Gerber 会是空的）。
 
 `kicad-cli pcb drc --severity-all board_35x35.kicad_pcb`：
 
 ```
 发现 9 条违规项        -> 全部是 lib_footprint_mismatch（warning）
-发现 185 个未连接的项目 -> 未布线，符合预期
+发现 158 个未连接的项目 -> 未布线，符合预期
 ```
 
 - **0 error**：无短路、无间距违规、无阻焊桥、无孔禁布侵入、无 courtyard 重叠、无板边间距。
 - `lib_footprint_mismatch`：板内嵌的封装带网表/隐藏文字，与库里副本必然不同，属正常。
-- 199 个未连接 = 还没布线；铺铜与走线完成后归零。
+- 158 个未连接 = 还没布完线；铺铜与走线完成后归零。
 
 自检脚本（不依赖 KiCad）：
 
