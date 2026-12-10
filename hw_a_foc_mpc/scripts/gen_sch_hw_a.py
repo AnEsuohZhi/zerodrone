@@ -42,7 +42,7 @@ NS = uuid.UUID("6f1d3c2a-8c1e-4f3b-9b6a-0d5c1e2f3a4b")
 ROOT_UUID = str(uuid.uuid5(NS, "hw_a_root"))
 PROJECT = "hw_a_foc_mpc"
 
-POWER_NETS = {"PGND", "AGND", "+5V", "+3V3_DIG", "+3V3_ANA", "VBAT", "VBUS_5V"}
+POWER_NETS = ("PGND", "AGND", "+5V", "+3V3_DIG", "+3V3_ANA", "VBAT", "VBUS_5V")
 STUB = 2.54
 NC = "<NC>"          # 显式 no_connect 标记
 
