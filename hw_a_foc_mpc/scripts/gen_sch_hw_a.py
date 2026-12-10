@@ -105,8 +105,8 @@ def mcu_nets(rows):
             net = MCU_FIXED[name]
         elif name == "VCAP":
             net = "VCAP1" if pin == "48" else "VCAP2"
-        elif func == "reserved":
-            net = None
+        elif func in ("reserved", "-", ""):
+            net = NC
         elif func == "nFAULT":
             net = "DRV_FAULT"
         elif func.startswith("DRV_CS"):

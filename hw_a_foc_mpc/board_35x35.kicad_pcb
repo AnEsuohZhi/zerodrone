@@ -36,131 +36,130 @@
   (net 1 "+3V3_ANA")
   (net 2 "+3V3_DIG")
   (net 3 "+5V")
-  (net 4 "-")
-  (net 5 "ADC_VBUS")
-  (net 6 "AGND")
-  (net 7 "BOOT0")
-  (net 8 "BOOT_5V")
-  (net 9 "DRV_EN")
-  (net 10 "DRV_FAULT")
-  (net 11 "EN_5V")
-  (net 12 "FB_5V")
-  (net 13 "HSE_IN")
-  (net 14 "HSE_OUT")
-  (net 15 "IMU_CS")
-  (net 16 "IMU_INT")
-  (net 17 "LED_A")
-  (net 18 "LED_K")
-  (net 19 "M1_A")
-  (net 20 "M1_AVDD")
-  (net 21 "M1_B")
-  (net 22 "M1_C")
-  (net 23 "M1_CP")
-  (net 24 "M1_CPH")
-  (net 25 "M1_CPL")
-  (net 26 "M1_FB_BK")
-  (net 27 "M1_PWM_A")
-  (net 28 "M1_PWM_B")
-  (net 29 "M1_PWM_C")
-  (net 30 "M1_SOA")
-  (net 31 "M1_SOA_RAW")
-  (net 32 "M1_SOB")
-  (net 33 "M1_SOB_RAW")
-  (net 34 "M1_SOC")
-  (net 35 "M1_SOC_RAW")
-  (net 36 "M1_SW_BK")
-  (net 37 "M1_nCS")
-  (net 38 "M1_nSLEEP")
-  (net 39 "M2_A")
-  (net 40 "M2_AVDD")
-  (net 41 "M2_B")
-  (net 42 "M2_C")
-  (net 43 "M2_CP")
-  (net 44 "M2_CPH")
-  (net 45 "M2_CPL")
-  (net 46 "M2_FB_BK")
-  (net 47 "M2_PWM_A")
-  (net 48 "M2_PWM_B")
-  (net 49 "M2_PWM_C")
-  (net 50 "M2_SOA")
-  (net 51 "M2_SOA_RAW")
-  (net 52 "M2_SOB")
-  (net 53 "M2_SOB_RAW")
-  (net 54 "M2_SOC")
-  (net 55 "M2_SOC_RAW")
-  (net 56 "M2_SW_BK")
-  (net 57 "M2_nCS")
-  (net 58 "M2_nSLEEP")
-  (net 59 "M3_A")
-  (net 60 "M3_AVDD")
-  (net 61 "M3_B")
-  (net 62 "M3_C")
-  (net 63 "M3_CP")
-  (net 64 "M3_CPH")
-  (net 65 "M3_CPL")
-  (net 66 "M3_FB_BK")
-  (net 67 "M3_PWM_A")
-  (net 68 "M3_PWM_B")
-  (net 69 "M3_PWM_C")
-  (net 70 "M3_SOA")
-  (net 71 "M3_SOA_RAW")
-  (net 72 "M3_SOB")
-  (net 73 "M3_SOB_RAW")
-  (net 74 "M3_SOC")
-  (net 75 "M3_SOC_RAW")
-  (net 76 "M3_SW_BK")
-  (net 77 "M3_nCS")
-  (net 78 "M3_nSLEEP")
-  (net 79 "M4_A")
-  (net 80 "M4_AVDD")
-  (net 81 "M4_B")
-  (net 82 "M4_C")
-  (net 83 "M4_CP")
-  (net 84 "M4_CPH")
-  (net 85 "M4_CPL")
-  (net 86 "M4_FB_BK")
-  (net 87 "M4_PWM_A")
-  (net 88 "M4_PWM_B")
-  (net 89 "M4_PWM_C")
-  (net 90 "M4_SOA")
-  (net 91 "M4_SOA_RAW")
-  (net 92 "M4_SOB")
-  (net 93 "M4_SOB_RAW")
-  (net 94 "M4_SOC")
-  (net 95 "M4_SOC_RAW")
-  (net 96 "M4_SW_BK")
-  (net 97 "M4_nCS")
-  (net 98 "M4_nSLEEP")
-  (net 99 "NRST")
-  (net 100 "PGND")
-  (net 101 "QSPI_CLK")
-  (net 102 "QSPI_IO0")
-  (net 103 "QSPI_IO1")
-  (net 104 "QSPI_IO2")
-  (net 105 "QSPI_IO3")
-  (net 106 "QSPI_NCS")
-  (net 107 "SPI1_MISO")
-  (net 108 "SPI1_MOSI")
-  (net 109 "SPI1_SCK")
-  (net 110 "SPI2_MISO")
-  (net 111 "SPI2_MOSI")
-  (net 112 "SPI2_SCK")
-  (net 113 "SWCLK")
-  (net 114 "SWDIO")
-  (net 115 "SW_5V")
-  (net 116 "UART2_RX")
-  (net 117 "UART2_TX")
-  (net 118 "UART3_RX")
-  (net 119 "UART3_TX")
-  (net 120 "USB_CC1")
-  (net 121 "USB_CC2")
-  (net 122 "USB_DM")
-  (net 123 "USB_DP")
-  (net 124 "VBAT")
-  (net 125 "VBAT_DIV")
-  (net 126 "VBUS_5V")
-  (net 127 "VCAP1")
-  (net 128 "VCAP2")
+  (net 4 "ADC_VBUS")
+  (net 5 "AGND")
+  (net 6 "BOOT0")
+  (net 7 "BOOT_5V")
+  (net 8 "DRV_EN")
+  (net 9 "DRV_FAULT")
+  (net 10 "EN_5V")
+  (net 11 "FB_5V")
+  (net 12 "HSE_IN")
+  (net 13 "HSE_OUT")
+  (net 14 "IMU_CS")
+  (net 15 "IMU_INT")
+  (net 16 "LED_A")
+  (net 17 "LED_K")
+  (net 18 "M1_A")
+  (net 19 "M1_AVDD")
+  (net 20 "M1_B")
+  (net 21 "M1_C")
+  (net 22 "M1_CP")
+  (net 23 "M1_CPH")
+  (net 24 "M1_CPL")
+  (net 25 "M1_FB_BK")
+  (net 26 "M1_PWM_A")
+  (net 27 "M1_PWM_B")
+  (net 28 "M1_PWM_C")
+  (net 29 "M1_SOA")
+  (net 30 "M1_SOA_RAW")
+  (net 31 "M1_SOB")
+  (net 32 "M1_SOB_RAW")
+  (net 33 "M1_SOC")
+  (net 34 "M1_SOC_RAW")
+  (net 35 "M1_SW_BK")
+  (net 36 "M1_nCS")
+  (net 37 "M1_nSLEEP")
+  (net 38 "M2_A")
+  (net 39 "M2_AVDD")
+  (net 40 "M2_B")
+  (net 41 "M2_C")
+  (net 42 "M2_CP")
+  (net 43 "M2_CPH")
+  (net 44 "M2_CPL")
+  (net 45 "M2_FB_BK")
+  (net 46 "M2_PWM_A")
+  (net 47 "M2_PWM_B")
+  (net 48 "M2_PWM_C")
+  (net 49 "M2_SOA")
+  (net 50 "M2_SOA_RAW")
+  (net 51 "M2_SOB")
+  (net 52 "M2_SOB_RAW")
+  (net 53 "M2_SOC")
+  (net 54 "M2_SOC_RAW")
+  (net 55 "M2_SW_BK")
+  (net 56 "M2_nCS")
+  (net 57 "M2_nSLEEP")
+  (net 58 "M3_A")
+  (net 59 "M3_AVDD")
+  (net 60 "M3_B")
+  (net 61 "M3_C")
+  (net 62 "M3_CP")
+  (net 63 "M3_CPH")
+  (net 64 "M3_CPL")
+  (net 65 "M3_FB_BK")
+  (net 66 "M3_PWM_A")
+  (net 67 "M3_PWM_B")
+  (net 68 "M3_PWM_C")
+  (net 69 "M3_SOA")
+  (net 70 "M3_SOA_RAW")
+  (net 71 "M3_SOB")
+  (net 72 "M3_SOB_RAW")
+  (net 73 "M3_SOC")
+  (net 74 "M3_SOC_RAW")
+  (net 75 "M3_SW_BK")
+  (net 76 "M3_nCS")
+  (net 77 "M3_nSLEEP")
+  (net 78 "M4_A")
+  (net 79 "M4_AVDD")
+  (net 80 "M4_B")
+  (net 81 "M4_C")
+  (net 82 "M4_CP")
+  (net 83 "M4_CPH")
+  (net 84 "M4_CPL")
+  (net 85 "M4_FB_BK")
+  (net 86 "M4_PWM_A")
+  (net 87 "M4_PWM_B")
+  (net 88 "M4_PWM_C")
+  (net 89 "M4_SOA")
+  (net 90 "M4_SOA_RAW")
+  (net 91 "M4_SOB")
+  (net 92 "M4_SOB_RAW")
+  (net 93 "M4_SOC")
+  (net 94 "M4_SOC_RAW")
+  (net 95 "M4_SW_BK")
+  (net 96 "M4_nCS")
+  (net 97 "M4_nSLEEP")
+  (net 98 "NRST")
+  (net 99 "PGND")
+  (net 100 "QSPI_CLK")
+  (net 101 "QSPI_IO0")
+  (net 102 "QSPI_IO1")
+  (net 103 "QSPI_IO2")
+  (net 104 "QSPI_IO3")
+  (net 105 "QSPI_NCS")
+  (net 106 "SPI1_MISO")
+  (net 107 "SPI1_MOSI")
+  (net 108 "SPI1_SCK")
+  (net 109 "SPI2_MISO")
+  (net 110 "SPI2_MOSI")
+  (net 111 "SPI2_SCK")
+  (net 112 "SWCLK")
+  (net 113 "SWDIO")
+  (net 114 "SW_5V")
+  (net 115 "UART2_RX")
+  (net 116 "UART2_TX")
+  (net 117 "UART3_RX")
+  (net 118 "UART3_TX")
+  (net 119 "USB_CC1")
+  (net 120 "USB_CC2")
+  (net 121 "USB_DM")
+  (net 122 "USB_DP")
+  (net 123 "VBAT")
+  (net 124 "VBAT_DIV")
+  (net 125 "VBUS_5V")
+  (net 126 "VCAP1")
+  (net 127 "VCAP2")
   (gr_line (start 134.5 132.5) (end 165.5 132.5) (stroke (width 0.15) (type solid)) (layer "Edge.Cuts") (uuid "a990629b-efef-5c49-a914-c2db6d7c96f6"))
   (gr_arc (start 165.5 132.5) (mid 166.914 133.086) (end 167.5 134.5) (stroke (width 0.15) (type solid)) (layer "Edge.Cuts") (uuid "f69b9390-f7d5-5e4d-94bb-24d9a81f80d1"))
   (gr_line (start 167.5 134.5) (end 167.5 165.5) (stroke (width 0.15) (type solid)) (layer "Edge.Cuts") (uuid "1b90be25-0661-5104-a2e9-2d7339246e19"))
@@ -797,7 +796,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "35722bd0-4ae2-55bc-ac35-c79b00796e88")
-		(net 104 "QSPI_IO2")
+		(net 103 "QSPI_IO2")
 	)
 	(pad "2" smd roundrect
 		(at -7.675 -5.5)
@@ -805,7 +804,6 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "b46afa60-8704-501e-8345-647b385c73e0")
-		(net 4 "-")
 	)
 	(pad "3" smd roundrect
 		(at -7.675 -5)
@@ -813,7 +811,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "5e5ba4e5-fa13-57fd-a2df-405040bab4e8")
-		(net 37 "M1_nCS")
+		(net 36 "M1_nCS")
 	)
 	(pad "4" smd roundrect
 		(at -7.675 -4.5)
@@ -821,7 +819,6 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "e60f917f-d4ee-5314-b16b-479c18ad49af")
-		(net 4 "-")
 	)
 	(pad "5" smd roundrect
 		(at -7.675 -4)
@@ -829,7 +826,6 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "f3c54eb3-bbd1-564b-9959-742f20dcf189")
-		(net 4 "-")
 	)
 	(pad "6" smd roundrect
 		(at -7.675 -3.5)
@@ -845,7 +841,6 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "5d5f937d-dd54-51eb-8b57-390f7a1eedde")
-		(net 4 "-")
 	)
 	(pad "8" smd roundrect
 		(at -7.675 -2.5)
@@ -853,7 +848,6 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "c68d4330-4981-5a27-b106-87aef29ac1b0")
-		(net 4 "-")
 	)
 	(pad "9" smd roundrect
 		(at -7.675 -2)
@@ -861,7 +855,6 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "2f19166e-9b71-599f-8b20-a0ef386f2a4c")
-		(net 4 "-")
 	)
 	(pad "10" smd roundrect
 		(at -7.675 -1.5)
@@ -869,7 +862,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "d5c6f815-8e44-58ea-bf2b-0258880fafbf")
-		(net 100 "PGND")
+		(net 99 "PGND")
 	)
 	(pad "11" smd roundrect
 		(at -7.675 -1)
@@ -885,7 +878,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "db1d6494-6b5c-5fa4-aa8e-5e4519fde614")
-		(net 13 "HSE_IN")
+		(net 12 "HSE_IN")
 	)
 	(pad "13" smd roundrect
 		(at -7.675 0)
@@ -893,7 +886,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "07095ff1-c0eb-53d4-b451-3ab0652843e9")
-		(net 14 "HSE_OUT")
+		(net 13 "HSE_OUT")
 	)
 	(pad "14" smd roundrect
 		(at -7.675 0.5)
@@ -901,7 +894,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "d67dc78e-3412-5080-a54d-3b1243dab6a5")
-		(net 99 "NRST")
+		(net 98 "NRST")
 	)
 	(pad "15" smd roundrect
 		(at -7.675 1)
@@ -909,7 +902,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "7176f87c-6e02-5c92-bbdb-c864693e4c70")
-		(net 94 "M4_SOC")
+		(net 93 "M4_SOC")
 	)
 	(pad "16" smd roundrect
 		(at -7.675 1.5)
@@ -917,7 +910,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "23047a4e-f0a6-5de1-8bfb-65ae764632b9")
-		(net 34 "M1_SOC")
+		(net 33 "M1_SOC")
 	)
 	(pad "17" smd roundrect
 		(at -7.675 2)
@@ -925,7 +918,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "324914c0-def6-5d2d-b139-4bdd893536c2")
-		(net 54 "M2_SOC")
+		(net 53 "M2_SOC")
 	)
 	(pad "18" smd roundrect
 		(at -7.675 2.5)
@@ -933,7 +926,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "9ac464b2-aa78-5d04-b595-726f43a2adae")
-		(net 74 "M3_SOC")
+		(net 73 "M3_SOC")
 	)
 	(pad "19" smd roundrect
 		(at -7.675 3)
@@ -941,7 +934,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "dffba6ad-2937-50ce-9ca8-73332d706b6e")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "20" smd roundrect
 		(at -7.675 3.5)
@@ -965,7 +958,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "6077044d-3f2b-5977-88a1-e19578adfa9a")
-		(net 30 "M1_SOA")
+		(net 29 "M1_SOA")
 	)
 	(pad "23" smd roundrect
 		(at -7.675 5)
@@ -973,7 +966,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "c56a5294-308b-54fb-b282-638a6ab707dc")
-		(net 50 "M2_SOA")
+		(net 49 "M2_SOA")
 	)
 	(pad "24" smd roundrect
 		(at -7.675 5.5)
@@ -981,7 +974,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "cf5ac9e4-f4bf-5a25-9d3f-5629beca52a7")
-		(net 70 "M3_SOA")
+		(net 69 "M3_SOA")
 	)
 	(pad "25" smd roundrect
 		(at -7.675 6)
@@ -989,7 +982,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "522742da-6e2a-5529-bc1c-15a5c3c659e3")
-		(net 90 "M4_SOA")
+		(net 89 "M4_SOA")
 	)
 	(pad "26" smd roundrect
 		(at -6 7.675)
@@ -997,7 +990,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "d56bdd67-80d3-5022-a3f3-e1c17f244deb")
-		(net 100 "PGND")
+		(net 99 "PGND")
 	)
 	(pad "27" smd roundrect
 		(at -5.5 7.675)
@@ -1013,7 +1006,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "a46eed49-ffdb-528d-8775-318e98789e01")
-		(net 92 "M4_SOB")
+		(net 91 "M4_SOB")
 	)
 	(pad "29" smd roundrect
 		(at -4.5 7.675)
@@ -1021,7 +1014,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "e0cf3c64-96d7-5ddd-8167-c495ee1c381d")
-		(net 5 "ADC_VBUS")
+		(net 4 "ADC_VBUS")
 	)
 	(pad "30" smd roundrect
 		(at -4 7.675)
@@ -1029,7 +1022,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "c6b63e71-542a-5597-870d-c535819f0908")
-		(net 87 "M4_PWM_A")
+		(net 86 "M4_PWM_A")
 	)
 	(pad "31" smd roundrect
 		(at -3.5 7.675)
@@ -1037,7 +1030,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "b759b0af-042e-5d60-8f21-384b7256676b")
-		(net 88 "M4_PWM_B")
+		(net 87 "M4_PWM_B")
 	)
 	(pad "32" smd roundrect
 		(at -3 7.675)
@@ -1045,7 +1038,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "e521578c-b989-59d7-914b-ec8502a1b3e7")
-		(net 32 "M1_SOB")
+		(net 31 "M1_SOB")
 	)
 	(pad "33" smd roundrect
 		(at -2.5 7.675)
@@ -1053,7 +1046,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "4cf7ca63-4708-51c3-8e63-ac3fd88aa612")
-		(net 52 "M2_SOB")
+		(net 51 "M2_SOB")
 	)
 	(pad "34" smd roundrect
 		(at -2 7.675)
@@ -1061,7 +1054,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "7b5e776a-c9e5-5e7e-a31f-45613b0732b2")
-		(net 89 "M4_PWM_C")
+		(net 88 "M4_PWM_C")
 	)
 	(pad "35" smd roundrect
 		(at -1.5 7.675)
@@ -1069,7 +1062,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "9abb80b2-e637-5c56-8c59-ef13f16dff62")
-		(net 72 "M3_SOB")
+		(net 71 "M3_SOB")
 	)
 	(pad "36" smd roundrect
 		(at -1 7.675)
@@ -1077,7 +1070,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "5eb75c6a-99d4-50d1-9018-700fc1592326")
-		(net 101 "QSPI_CLK")
+		(net 100 "QSPI_CLK")
 	)
 	(pad "37" smd roundrect
 		(at -0.5 7.675)
@@ -1085,7 +1078,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "d27258fc-3ea4-5f52-9edc-2004fea900b9")
-		(net 57 "M2_nCS")
+		(net 56 "M2_nCS")
 	)
 	(pad "38" smd roundrect
 		(at 0 7.675)
@@ -1093,7 +1086,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "f4e9495d-7b14-5e87-b36d-0d986a4dd3f4")
-		(net 77 "M3_nCS")
+		(net 76 "M3_nCS")
 	)
 	(pad "39" smd roundrect
 		(at 0.5 7.675)
@@ -1101,7 +1094,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "20581f26-d579-517a-8151-1c1bbfb33c58")
-		(net 97 "M4_nCS")
+		(net 96 "M4_nCS")
 	)
 	(pad "40" smd roundrect
 		(at 1 7.675)
@@ -1109,7 +1102,6 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "0baf246d-0c3d-59be-8726-998474bfb8e0")
-		(net 4 "-")
 	)
 	(pad "41" smd roundrect
 		(at 1.5 7.675)
@@ -1117,7 +1109,6 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "bbe7ff3e-4201-52d7-a695-c573de302662")
-		(net 4 "-")
 	)
 	(pad "42" smd roundrect
 		(at 2 7.675)
@@ -1125,7 +1116,6 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "4f5cf2b6-7fea-5d74-a585-624c7aa5425c")
-		(net 4 "-")
 	)
 	(pad "43" smd roundrect
 		(at 2.5 7.675)
@@ -1133,7 +1123,6 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "4718274a-226d-5d03-8fbc-5cd7f99eef2f")
-		(net 4 "-")
 	)
 	(pad "44" smd roundrect
 		(at 3 7.675)
@@ -1141,7 +1130,6 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "b72161c2-af9e-54d7-89a7-4f87a7e4bb82")
-		(net 4 "-")
 	)
 	(pad "45" smd roundrect
 		(at 3.5 7.675)
@@ -1149,7 +1137,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "fed2618a-5905-5e17-840e-9e4e2164ec03")
-		(net 18 "LED_K")
+		(net 17 "LED_K")
 	)
 	(pad "46" smd roundrect
 		(at 4 7.675)
@@ -1157,7 +1145,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "ce3bfe4a-1f4d-5b66-96a0-0bd508b968d5")
-		(net 106 "QSPI_NCS")
+		(net 105 "QSPI_NCS")
 	)
 	(pad "47" smd roundrect
 		(at 4.5 7.675)
@@ -1165,7 +1153,6 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "f8bfb626-fafb-5f78-b8ea-dd57a7147e46")
-		(net 4 "-")
 	)
 	(pad "48" smd roundrect
 		(at 5 7.675)
@@ -1173,7 +1160,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "a7061935-c36b-514b-8086-3d73f3cdcc42")
-		(net 127 "VCAP1")
+		(net 126 "VCAP1")
 	)
 	(pad "49" smd roundrect
 		(at 5.5 7.675)
@@ -1181,7 +1168,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "902120c2-922b-56a2-a5fe-09d2cf77385e")
-		(net 100 "PGND")
+		(net 99 "PGND")
 	)
 	(pad "50" smd roundrect
 		(at 6 7.675)
@@ -1197,7 +1184,6 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "197cec44-18e4-56e8-88e7-4ec2f67f7511")
-		(net 4 "-")
 	)
 	(pad "52" smd roundrect
 		(at 7.675 5.5)
@@ -1205,7 +1191,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "e6cde72b-6609-5467-ae9d-fc3fd7382297")
-		(net 112 "SPI2_SCK")
+		(net 111 "SPI2_SCK")
 	)
 	(pad "53" smd roundrect
 		(at 7.675 5)
@@ -1213,7 +1199,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "bfe834c4-44d7-53d9-8d35-40ee2a39b1dd")
-		(net 110 "SPI2_MISO")
+		(net 109 "SPI2_MISO")
 	)
 	(pad "54" smd roundrect
 		(at 7.675 4.5)
@@ -1221,7 +1207,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "5d3dc5bc-42cb-5da0-9252-29b7994afc10")
-		(net 111 "SPI2_MOSI")
+		(net 110 "SPI2_MOSI")
 	)
 	(pad "55" smd roundrect
 		(at 7.675 4)
@@ -1229,7 +1215,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "50f07a83-e95d-5a13-bf48-773b7852c6ca")
-		(net 119 "UART3_TX")
+		(net 118 "UART3_TX")
 	)
 	(pad "56" smd roundrect
 		(at 7.675 3.5)
@@ -1237,7 +1223,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "cae97d32-b827-513d-8fea-aa12a0d72797")
-		(net 118 "UART3_RX")
+		(net 117 "UART3_RX")
 	)
 	(pad "57" smd roundrect
 		(at 7.675 3)
@@ -1245,7 +1231,6 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "c1d8db88-cfc4-58df-8b1f-60bdbae0f44e")
-		(net 4 "-")
 	)
 	(pad "58" smd roundrect
 		(at 7.675 2.5)
@@ -1253,7 +1238,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "3318dce5-49f4-5e35-b895-08fc1b730254")
-		(net 102 "QSPI_IO0")
+		(net 101 "QSPI_IO0")
 	)
 	(pad "59" smd roundrect
 		(at 7.675 2)
@@ -1261,7 +1246,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "7e538132-2ea4-5e8a-94f5-57643295f5ea")
-		(net 103 "QSPI_IO1")
+		(net 102 "QSPI_IO1")
 	)
 	(pad "60" smd roundrect
 		(at 7.675 1.5)
@@ -1269,7 +1254,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "cca69c52-e08c-5579-9e28-3108bb1e2a9e")
-		(net 105 "QSPI_IO3")
+		(net 104 "QSPI_IO3")
 	)
 	(pad "61" smd roundrect
 		(at 7.675 1)
@@ -1277,7 +1262,6 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "9dbf3c2b-814d-5d1a-8edd-ffe81d5c24a0")
-		(net 4 "-")
 	)
 	(pad "62" smd roundrect
 		(at 7.675 0.5)
@@ -1285,7 +1269,6 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "43297928-f3f7-55cd-b956-af4c40aab177")
-		(net 4 "-")
 	)
 	(pad "63" smd roundrect
 		(at 7.675 0)
@@ -1293,7 +1276,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "f9cdb97a-1c8a-515d-aac6-5bfb057d03ff")
-		(net 47 "M2_PWM_A")
+		(net 46 "M2_PWM_A")
 	)
 	(pad "64" smd roundrect
 		(at 7.675 -0.5)
@@ -1301,7 +1284,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "2c6c3cdf-4239-5bed-a221-e2abe9019320")
-		(net 48 "M2_PWM_B")
+		(net 47 "M2_PWM_B")
 	)
 	(pad "65" smd roundrect
 		(at 7.675 -1)
@@ -1309,7 +1292,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "f86ce5e8-0935-5429-a574-122692321a01")
-		(net 49 "M2_PWM_C")
+		(net 48 "M2_PWM_C")
 	)
 	(pad "66" smd roundrect
 		(at 7.675 -1.5)
@@ -1317,7 +1300,6 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "eaebe10d-78f9-54f6-ac18-68640a162ca8")
-		(net 4 "-")
 	)
 	(pad "67" smd roundrect
 		(at 7.675 -2)
@@ -1325,7 +1307,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "32027001-93a3-5897-a433-57511c28f6b9")
-		(net 27 "M1_PWM_A")
+		(net 26 "M1_PWM_A")
 	)
 	(pad "68" smd roundrect
 		(at 7.675 -2.5)
@@ -1333,7 +1315,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "7574b59f-7322-5e24-82c6-13ecfd818fc2")
-		(net 28 "M1_PWM_B")
+		(net 27 "M1_PWM_B")
 	)
 	(pad "69" smd roundrect
 		(at 7.675 -3)
@@ -1341,7 +1323,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "dc72c366-5ed8-5576-a23c-781ed21f494f")
-		(net 29 "M1_PWM_C")
+		(net 28 "M1_PWM_C")
 	)
 	(pad "70" smd roundrect
 		(at 7.675 -3.5)
@@ -1349,7 +1331,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "c1126621-09e2-5189-b899-ac18d12145fb")
-		(net 122 "USB_DM")
+		(net 121 "USB_DM")
 	)
 	(pad "71" smd roundrect
 		(at 7.675 -4)
@@ -1357,7 +1339,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "b63aafb5-2445-5a60-a771-e9744525fd41")
-		(net 123 "USB_DP")
+		(net 122 "USB_DP")
 	)
 	(pad "72" smd roundrect
 		(at 7.675 -4.5)
@@ -1365,7 +1347,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "31afc008-1e7f-5aa7-92ca-c64dc8885e14")
-		(net 114 "SWDIO")
+		(net 113 "SWDIO")
 	)
 	(pad "73" smd roundrect
 		(at 7.675 -5)
@@ -1373,7 +1355,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "55fba1cd-ff42-58e9-81a8-41ece1e0c590")
-		(net 128 "VCAP2")
+		(net 127 "VCAP2")
 	)
 	(pad "74" smd roundrect
 		(at 7.675 -5.5)
@@ -1381,7 +1363,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "b600811c-e3e5-595e-86a5-3c7715765335")
-		(net 100 "PGND")
+		(net 99 "PGND")
 	)
 	(pad "75" smd roundrect
 		(at 7.675 -6)
@@ -1397,7 +1379,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "1b89ba6a-7a88-52a4-b7d9-0be51104fafb")
-		(net 113 "SWCLK")
+		(net 112 "SWCLK")
 	)
 	(pad "77" smd roundrect
 		(at 5.5 -7.675)
@@ -1405,7 +1387,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "be804a53-2d3a-56e6-b933-762e86cb46ec")
-		(net 15 "IMU_CS")
+		(net 14 "IMU_CS")
 	)
 	(pad "78" smd roundrect
 		(at 5 -7.675)
@@ -1413,7 +1395,6 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "f0e1fe1c-fc34-5218-82f5-a25cce5041cb")
-		(net 4 "-")
 	)
 	(pad "79" smd roundrect
 		(at 4.5 -7.675)
@@ -1421,7 +1402,6 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "949a83c2-7c32-597a-bc16-3baf3cc52c51")
-		(net 4 "-")
 	)
 	(pad "80" smd roundrect
 		(at 4 -7.675)
@@ -1429,7 +1409,6 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "ca975fcb-1ee6-523a-bc79-5eadea061045")
-		(net 4 "-")
 	)
 	(pad "81" smd roundrect
 		(at 3.5 -7.675)
@@ -1437,7 +1416,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "f2ce3ac7-7d15-5aaa-a51e-5b98a4b01f04")
-		(net 10 "DRV_FAULT")
+		(net 9 "DRV_FAULT")
 	)
 	(pad "82" smd roundrect
 		(at 3 -7.675)
@@ -1445,7 +1424,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "a073c99e-ffe0-5299-83df-81f7f475b2aa")
-		(net 9 "DRV_EN")
+		(net 8 "DRV_EN")
 	)
 	(pad "83" smd roundrect
 		(at 2.5 -7.675)
@@ -1453,7 +1432,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "a90785cd-8330-51f6-b4a4-339388d5e2eb")
-		(net 16 "IMU_INT")
+		(net 15 "IMU_INT")
 	)
 	(pad "84" smd roundrect
 		(at 2 -7.675)
@@ -1461,7 +1440,6 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "0f59da08-b288-5488-91f0-3e3bfb0bfa8f")
-		(net 4 "-")
 	)
 	(pad "85" smd roundrect
 		(at 1.5 -7.675)
@@ -1469,7 +1447,6 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "61691c93-a13d-5b24-8887-c5c8daf47bbb")
-		(net 4 "-")
 	)
 	(pad "86" smd roundrect
 		(at 1 -7.675)
@@ -1477,7 +1454,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "d01ab1af-3f3c-58e2-9e01-c772296f826d")
-		(net 117 "UART2_TX")
+		(net 116 "UART2_TX")
 	)
 	(pad "87" smd roundrect
 		(at 0.5 -7.675)
@@ -1485,7 +1462,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "250dad16-7785-5780-981e-af626c73f7c5")
-		(net 116 "UART2_RX")
+		(net 115 "UART2_RX")
 	)
 	(pad "88" smd roundrect
 		(at 0 -7.675)
@@ -1493,7 +1470,6 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "a825a5bd-0f10-5154-8723-e5366b28d1f2")
-		(net 4 "-")
 	)
 	(pad "89" smd roundrect
 		(at -0.5 -7.675)
@@ -1501,7 +1477,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "b3b09496-7a56-55d5-9421-523e8f822d6f")
-		(net 109 "SPI1_SCK")
+		(net 108 "SPI1_SCK")
 	)
 	(pad "90" smd roundrect
 		(at -1 -7.675)
@@ -1509,7 +1485,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "f3ee21f9-80d9-54d4-a4d3-af764e16c947")
-		(net 107 "SPI1_MISO")
+		(net 106 "SPI1_MISO")
 	)
 	(pad "91" smd roundrect
 		(at -1.5 -7.675)
@@ -1517,7 +1493,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "a67d598a-cedb-589f-943d-ed22821e030e")
-		(net 108 "SPI1_MOSI")
+		(net 107 "SPI1_MOSI")
 	)
 	(pad "92" smd roundrect
 		(at -2 -7.675)
@@ -1525,7 +1501,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "01ed0c2c-df18-56fb-8be7-9a19bb1296fb")
-		(net 67 "M3_PWM_A")
+		(net 66 "M3_PWM_A")
 	)
 	(pad "93" smd roundrect
 		(at -2.5 -7.675)
@@ -1533,7 +1509,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "a75e2150-9fbc-5e81-b3c3-d945617f19c0")
-		(net 68 "M3_PWM_B")
+		(net 67 "M3_PWM_B")
 	)
 	(pad "94" smd roundrect
 		(at -3 -7.675)
@@ -1541,7 +1517,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "9003d268-630a-52cd-8c90-a0bdfe5e2369")
-		(net 7 "BOOT0")
+		(net 6 "BOOT0")
 	)
 	(pad "95" smd roundrect
 		(at -3.5 -7.675)
@@ -1549,7 +1525,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "19b094b7-4cf2-5519-bd6d-7c3825a8a5aa")
-		(net 69 "M3_PWM_C")
+		(net 68 "M3_PWM_C")
 	)
 	(pad "96" smd roundrect
 		(at -4 -7.675)
@@ -1557,7 +1533,6 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "b1abc82b-5ca7-517c-ac47-2443ade4156c")
-		(net 4 "-")
 	)
 	(pad "97" smd roundrect
 		(at -4.5 -7.675)
@@ -1565,7 +1540,6 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "8f9011bc-273b-5773-8a32-bcb960567aa9")
-		(net 4 "-")
 	)
 	(pad "98" smd roundrect
 		(at -5 -7.675)
@@ -1573,7 +1547,6 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "033858fe-8742-5a86-949a-a996fc0ccaf5")
-		(net 4 "-")
 	)
 	(pad "99" smd roundrect
 		(at -5.5 -7.675)
@@ -1581,7 +1554,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "06314b11-4355-5b1d-a882-7538e342ed87")
-		(net 100 "PGND")
+		(net 99 "PGND")
 	)
 	(pad "100" smd roundrect
 		(at -6 -7.675)
@@ -1671,7 +1644,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "4d6747c2-4be7-5ee3-9e3a-13d358bcce11")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "3" smd roundrect
 		(at -2.35 -1.75 180)
@@ -1680,7 +1653,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "fe242a15-253a-5252-999c-e3c99bcc0a77")
-		(net 26 "M1_FB_BK")
+		(net 25 "M1_FB_BK")
 	)
 	(pad "4" smd roundrect
 		(at -2.35 -1.25 180)
@@ -1689,7 +1662,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "720ccd86-9072-553d-9a7e-b66041da2b21")
-		(net 100 "PGND")
+		(net 99 "PGND")
 	)
 	(pad "5" smd roundrect
 		(at -2.35 -0.75 180)
@@ -1698,7 +1671,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "d4a2d145-1633-57ad-9b0f-d20dfa528d47")
-		(net 36 "M1_SW_BK")
+		(net 35 "M1_SW_BK")
 	)
 	(pad "6" smd roundrect
 		(at -2.35 -0.25 180)
@@ -1707,7 +1680,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "c9dab571-2c28-548a-815f-a0662edb18b4")
-		(net 25 "M1_CPL")
+		(net 24 "M1_CPL")
 	)
 	(pad "7" smd roundrect
 		(at -2.35 0.25 180)
@@ -1716,7 +1689,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "f2bdbeca-f09a-5b82-82c7-9d98a3c568e3")
-		(net 24 "M1_CPH")
+		(net 23 "M1_CPH")
 	)
 	(pad "8" smd roundrect
 		(at -2.35 0.75 180)
@@ -1725,7 +1698,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "521479c4-7f51-517e-9ac4-f17ae7e0c72a")
-		(net 23 "M1_CP")
+		(net 22 "M1_CP")
 	)
 	(pad "9" smd roundrect
 		(at -2.35 1.25 180)
@@ -1734,7 +1707,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "f598a37c-3f07-5fa0-b28b-a6e5570694f2")
-		(net 124 "VBAT")
+		(net 123 "VBAT")
 	)
 	(pad "10" smd roundrect
 		(at -2.35 1.75 180)
@@ -1743,7 +1716,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "04312fa6-5aba-537f-a9e4-bc20d43f929e")
-		(net 124 "VBAT")
+		(net 123 "VBAT")
 	)
 	(pad "11" smd roundrect
 		(at -2.35 2.25 180)
@@ -1752,7 +1725,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "52168bf4-512d-5c9a-ba58-43b85993811f")
-		(net 124 "VBAT")
+		(net 123 "VBAT")
 	)
 	(pad "12" smd roundrect
 		(at -2.35 2.75 180)
@@ -1761,7 +1734,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "f92d5093-170e-576c-aefd-7d6b9af4103e")
-		(net 100 "PGND")
+		(net 99 "PGND")
 	)
 	(pad "13" smd roundrect
 		(at -1.75 3.35 180)
@@ -1770,7 +1743,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "39dce47b-97af-5bab-a89a-f93d40348499")
-		(net 19 "M1_A")
+		(net 18 "M1_A")
 	)
 	(pad "14" smd roundrect
 		(at -1.25 3.35 180)
@@ -1779,7 +1752,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "967e176b-dfba-5aba-9705-35ae9933bb2a")
-		(net 19 "M1_A")
+		(net 18 "M1_A")
 	)
 	(pad "15" smd roundrect
 		(at -0.75 3.35 180)
@@ -1788,7 +1761,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "20402391-96c5-5d2d-b9ed-738726aac2b1")
-		(net 100 "PGND")
+		(net 99 "PGND")
 	)
 	(pad "16" smd roundrect
 		(at -0.25 3.35 180)
@@ -1797,7 +1770,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "942cf7b0-b313-5539-b105-9e70bf3af67d")
-		(net 21 "M1_B")
+		(net 20 "M1_B")
 	)
 	(pad "17" smd roundrect
 		(at 0.25 3.35 180)
@@ -1806,7 +1779,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "c09c232b-97e6-5104-b150-6890dc529fa0")
-		(net 21 "M1_B")
+		(net 20 "M1_B")
 	)
 	(pad "18" smd roundrect
 		(at 0.75 3.35 180)
@@ -1815,7 +1788,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "f701449f-dc7d-5e01-b26a-8f8576f95786")
-		(net 100 "PGND")
+		(net 99 "PGND")
 	)
 	(pad "19" smd roundrect
 		(at 1.25 3.35 180)
@@ -1824,7 +1797,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "2eb7d271-cb7f-5331-8263-7df945b45766")
-		(net 22 "M1_C")
+		(net 21 "M1_C")
 	)
 	(pad "20" smd roundrect
 		(at 1.75 3.35 180)
@@ -1833,7 +1806,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "7728866a-9119-5666-968f-f8b549c61b33")
-		(net 22 "M1_C")
+		(net 21 "M1_C")
 	)
 	(pad "21" smd roundrect
 		(at 2.35 2.75 180)
@@ -1842,7 +1815,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "770add66-beab-515d-b868-9c5d0636249e")
-		(net 100 "PGND")
+		(net 99 "PGND")
 	)
 	(pad "22" smd roundrect
 		(at 2.35 2.25 180)
@@ -1851,7 +1824,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "8b763b77-b124-550a-9acb-47bb2982de85")
-		(net 10 "DRV_FAULT")
+		(net 9 "DRV_FAULT")
 	)
 	(pad "23" smd roundrect
 		(at 2.35 1.75 180)
@@ -1860,7 +1833,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "650b97e6-8c69-5273-beae-c1e658d97d04")
-		(net 38 "M1_nSLEEP")
+		(net 37 "M1_nSLEEP")
 	)
 	(pad "24" smd roundrect
 		(at 2.35 1.25 180)
@@ -1877,7 +1850,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "97bdb693-079c-5d99-aa63-ed1ecfe12181")
-		(net 20 "M1_AVDD")
+		(net 19 "M1_AVDD")
 	)
 	(pad "26" smd roundrect
 		(at 2.35 0.25 180)
@@ -1886,7 +1859,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "a7029f8b-518b-542c-aee9-a15048bbda6f")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "27" smd roundrect
 		(at 2.35 -0.25 180)
@@ -1895,7 +1868,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "6cb476d3-9660-5ac4-b550-52034d868574")
-		(net 27 "M1_PWM_A")
+		(net 26 "M1_PWM_A")
 	)
 	(pad "28" smd roundrect
 		(at 2.35 -0.75 180)
@@ -1904,7 +1877,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "11273942-78a0-567b-adf1-ed70455ab053")
-		(net 9 "DRV_EN")
+		(net 8 "DRV_EN")
 	)
 	(pad "29" smd roundrect
 		(at 2.35 -1.25 180)
@@ -1913,7 +1886,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "af230453-d015-5ecb-a7c3-b5d86aac4703")
-		(net 28 "M1_PWM_B")
+		(net 27 "M1_PWM_B")
 	)
 	(pad "30" smd roundrect
 		(at 2.35 -1.75 180)
@@ -1922,7 +1895,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "9330e0e8-c28e-5bce-a932-c1e69e8c4335")
-		(net 9 "DRV_EN")
+		(net 8 "DRV_EN")
 	)
 	(pad "31" smd roundrect
 		(at 2.35 -2.25 180)
@@ -1931,7 +1904,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "819368cd-2544-5811-8514-7dafa3c8167e")
-		(net 29 "M1_PWM_C")
+		(net 28 "M1_PWM_C")
 	)
 	(pad "32" smd roundrect
 		(at 2.35 -2.75 180)
@@ -1940,7 +1913,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "06391d86-903b-5bed-b684-9f8dfda721cc")
-		(net 9 "DRV_EN")
+		(net 8 "DRV_EN")
 	)
 	(pad "33" smd roundrect
 		(at 1.75 -3.35 180)
@@ -1949,7 +1922,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "e3d7471b-f33c-5a23-9e7d-d4eb025b46cb")
-		(net 110 "SPI2_MISO")
+		(net 109 "SPI2_MISO")
 	)
 	(pad "34" smd roundrect
 		(at 1.25 -3.35 180)
@@ -1958,7 +1931,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "26abb92a-d446-58cb-b273-9c4170bcdfac")
-		(net 111 "SPI2_MOSI")
+		(net 110 "SPI2_MOSI")
 	)
 	(pad "35" smd roundrect
 		(at 0.75 -3.35 180)
@@ -1967,7 +1940,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "14c6a448-01ec-52b5-9168-7c6fd67eead3")
-		(net 112 "SPI2_SCK")
+		(net 111 "SPI2_SCK")
 	)
 	(pad "36" smd roundrect
 		(at 0.25 -3.35 180)
@@ -1976,7 +1949,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "b91074b3-11a7-5138-9dc2-05b5b2e1e8e7")
-		(net 37 "M1_nCS")
+		(net 36 "M1_nCS")
 	)
 	(pad "37" smd roundrect
 		(at -0.25 -3.35 180)
@@ -1994,7 +1967,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "92151aaa-59db-5eb6-b2fb-fd89536ab442")
-		(net 35 "M1_SOC_RAW")
+		(net 34 "M1_SOC_RAW")
 	)
 	(pad "39" smd roundrect
 		(at -1.25 -3.35 180)
@@ -2003,7 +1976,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "f76ec1b8-45b7-51a4-8d55-48ed97c7e958")
-		(net 33 "M1_SOB_RAW")
+		(net 32 "M1_SOB_RAW")
 	)
 	(pad "40" smd roundrect
 		(at -1.75 -3.35 180)
@@ -2012,7 +1985,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "4f9977fc-57cb-58d8-949c-38b9b62f174f")
-		(net 31 "M1_SOA_RAW")
+		(net 30 "M1_SOA_RAW")
 	)
 	(pad "41" smd rect
 		(at 0 0 180)
@@ -2021,7 +1994,7 @@
 		(property pad_prop_heatsink)
 		(zone_connect 2)
 		(uuid "6b236164-773d-5b31-a958-3e23f7c29d05")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "41" thru_hole circle
 		(at -1 -2 180)
@@ -2029,7 +2002,7 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(uuid "deeb5a24-82d9-544c-aff3-d3cc5e5a3481")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "41" thru_hole circle
 		(at -1 -1 180)
@@ -2037,7 +2010,7 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(uuid "80c292ab-895e-5b35-ad8f-ce707ace008b")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "41" thru_hole circle
 		(at -1 0 180)
@@ -2045,7 +2018,7 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(uuid "7356626b-8f29-5e2f-be1d-2caffc795989")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "41" thru_hole circle
 		(at -1 1 180)
@@ -2053,7 +2026,7 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(uuid "20ebd506-0ebc-52c2-a21a-77a0d319f7e9")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "41" thru_hole circle
 		(at -1 2 180)
@@ -2061,7 +2034,7 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(uuid "f274077f-8797-518a-ab1e-faf07fa2fcf4")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "41" thru_hole circle
 		(at 0 -2 180)
@@ -2069,7 +2042,7 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(uuid "4a8ebef5-84c6-550a-9ab6-895f188d3b81")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "41" thru_hole circle
 		(at 0 -1 180)
@@ -2077,7 +2050,7 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(uuid "ea8de57d-42f7-5d6b-aa3b-1761b8170b3d")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "41" thru_hole circle
 		(at 0 0 180)
@@ -2085,7 +2058,7 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(uuid "8ca5713a-d204-546f-b4ec-7e60ad5b0c19")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "41" thru_hole circle
 		(at 0 1 180)
@@ -2093,7 +2066,7 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(uuid "18f5479a-d599-5dfa-b82f-8aacdad3dfdc")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "41" thru_hole circle
 		(at 0 2 180)
@@ -2101,7 +2074,7 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(uuid "89deecbb-169f-50eb-807b-cf1985fc371c")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "41" thru_hole circle
 		(at 1 -2 180)
@@ -2109,7 +2082,7 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(uuid "3424fc6c-b695-52e0-9ca1-2b1a5890a92d")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "41" thru_hole circle
 		(at 1 -1 180)
@@ -2117,7 +2090,7 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(uuid "39397bbe-93da-5cf6-a7d4-5abb0b05cda4")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "41" thru_hole circle
 		(at 1 0 180)
@@ -2125,7 +2098,7 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(uuid "55a02cfd-9ebb-53a6-a532-99ddcc3ee5a9")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "41" thru_hole circle
 		(at 1 1 180)
@@ -2133,7 +2106,7 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(uuid "e2f3d3f7-b537-5fa5-95e7-6c7cffe20e3a")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "41" thru_hole circle
 		(at 1 2 180)
@@ -2141,7 +2114,7 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(uuid "03441c72-3a2e-58c8-9d21-95fc2649385b")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 
   )
@@ -2212,7 +2185,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "cd9a54ef-6495-51d9-828f-031ed712900e")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "3" smd roundrect
 		(at -2.35 -1.75)
@@ -2221,7 +2194,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "b34e8066-596f-5372-9f2f-f9ecd6110eab")
-		(net 66 "M3_FB_BK")
+		(net 65 "M3_FB_BK")
 	)
 	(pad "4" smd roundrect
 		(at -2.35 -1.25)
@@ -2230,7 +2203,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "850f0547-453d-5280-a5c4-e82ee3d6e687")
-		(net 100 "PGND")
+		(net 99 "PGND")
 	)
 	(pad "5" smd roundrect
 		(at -2.35 -0.75)
@@ -2239,7 +2212,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "0abbe011-141b-564d-9bba-27a0cfd30f0d")
-		(net 76 "M3_SW_BK")
+		(net 75 "M3_SW_BK")
 	)
 	(pad "6" smd roundrect
 		(at -2.35 -0.25)
@@ -2248,7 +2221,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "9091d331-76c7-556a-9fdd-fa918acdaf7e")
-		(net 65 "M3_CPL")
+		(net 64 "M3_CPL")
 	)
 	(pad "7" smd roundrect
 		(at -2.35 0.25)
@@ -2257,7 +2230,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "f7f63526-1571-51f6-8678-f188e1ea0fad")
-		(net 64 "M3_CPH")
+		(net 63 "M3_CPH")
 	)
 	(pad "8" smd roundrect
 		(at -2.35 0.75)
@@ -2266,7 +2239,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "cffdabb8-53e3-56b1-945a-7418cfc25585")
-		(net 63 "M3_CP")
+		(net 62 "M3_CP")
 	)
 	(pad "9" smd roundrect
 		(at -2.35 1.25)
@@ -2275,7 +2248,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "46591e79-b207-5f14-8e4d-9549d827ab8b")
-		(net 124 "VBAT")
+		(net 123 "VBAT")
 	)
 	(pad "10" smd roundrect
 		(at -2.35 1.75)
@@ -2284,7 +2257,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "2b09c1f2-08ce-5411-868b-80e5450cc0d9")
-		(net 124 "VBAT")
+		(net 123 "VBAT")
 	)
 	(pad "11" smd roundrect
 		(at -2.35 2.25)
@@ -2293,7 +2266,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "fff071da-d896-5c23-aad2-878c4baba97b")
-		(net 124 "VBAT")
+		(net 123 "VBAT")
 	)
 	(pad "12" smd roundrect
 		(at -2.35 2.75)
@@ -2302,7 +2275,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "695a1641-86f4-5e8c-b31d-062cafafb4aa")
-		(net 100 "PGND")
+		(net 99 "PGND")
 	)
 	(pad "13" smd roundrect
 		(at -1.75 3.35)
@@ -2311,7 +2284,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "b0a4ba60-e70e-593a-b116-9ce96369bb29")
-		(net 59 "M3_A")
+		(net 58 "M3_A")
 	)
 	(pad "14" smd roundrect
 		(at -1.25 3.35)
@@ -2320,7 +2293,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "9f9a87f4-d27d-5ecc-8bda-77b30c40e5cc")
-		(net 59 "M3_A")
+		(net 58 "M3_A")
 	)
 	(pad "15" smd roundrect
 		(at -0.75 3.35)
@@ -2329,7 +2302,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "2c6ac94d-f031-58fd-8081-237b26d3355d")
-		(net 100 "PGND")
+		(net 99 "PGND")
 	)
 	(pad "16" smd roundrect
 		(at -0.25 3.35)
@@ -2338,7 +2311,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "14524980-15f5-5ee7-bc67-e71efa684a6b")
-		(net 61 "M3_B")
+		(net 60 "M3_B")
 	)
 	(pad "17" smd roundrect
 		(at 0.25 3.35)
@@ -2347,7 +2320,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "8a1ef9a0-4f54-506c-b1e3-789afd82e1a4")
-		(net 61 "M3_B")
+		(net 60 "M3_B")
 	)
 	(pad "18" smd roundrect
 		(at 0.75 3.35)
@@ -2356,7 +2329,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "fd30de85-36f0-5afd-8966-9efc5c3156ff")
-		(net 100 "PGND")
+		(net 99 "PGND")
 	)
 	(pad "19" smd roundrect
 		(at 1.25 3.35)
@@ -2365,7 +2338,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "5216bcd4-e36d-51ef-b94d-e37169222fc1")
-		(net 62 "M3_C")
+		(net 61 "M3_C")
 	)
 	(pad "20" smd roundrect
 		(at 1.75 3.35)
@@ -2374,7 +2347,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "98a0f797-8e08-5f87-969a-a6139dab416d")
-		(net 62 "M3_C")
+		(net 61 "M3_C")
 	)
 	(pad "21" smd roundrect
 		(at 2.35 2.75)
@@ -2383,7 +2356,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "0b9645d2-53bd-51a3-aa15-b5af970029bb")
-		(net 100 "PGND")
+		(net 99 "PGND")
 	)
 	(pad "22" smd roundrect
 		(at 2.35 2.25)
@@ -2392,7 +2365,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "6114a073-de81-59f1-8aff-b25340aea4c6")
-		(net 10 "DRV_FAULT")
+		(net 9 "DRV_FAULT")
 	)
 	(pad "23" smd roundrect
 		(at 2.35 1.75)
@@ -2401,7 +2374,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "a4218efb-3476-5555-907f-a78485d90d56")
-		(net 78 "M3_nSLEEP")
+		(net 77 "M3_nSLEEP")
 	)
 	(pad "24" smd roundrect
 		(at 2.35 1.25)
@@ -2418,7 +2391,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "fb708646-a5cc-5427-a415-6fb9f5f8b2ff")
-		(net 60 "M3_AVDD")
+		(net 59 "M3_AVDD")
 	)
 	(pad "26" smd roundrect
 		(at 2.35 0.25)
@@ -2427,7 +2400,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "219a81ca-bd60-50e4-bfde-cd925d2ae21b")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "27" smd roundrect
 		(at 2.35 -0.25)
@@ -2436,7 +2409,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "bf894703-982d-5370-9e5a-7c23055ae817")
-		(net 67 "M3_PWM_A")
+		(net 66 "M3_PWM_A")
 	)
 	(pad "28" smd roundrect
 		(at 2.35 -0.75)
@@ -2445,7 +2418,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "cd77698e-a5ab-51c5-b961-7fb5ff7756f5")
-		(net 9 "DRV_EN")
+		(net 8 "DRV_EN")
 	)
 	(pad "29" smd roundrect
 		(at 2.35 -1.25)
@@ -2454,7 +2427,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "1a04df66-a500-5919-aeee-1fbdc295da0b")
-		(net 68 "M3_PWM_B")
+		(net 67 "M3_PWM_B")
 	)
 	(pad "30" smd roundrect
 		(at 2.35 -1.75)
@@ -2463,7 +2436,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "0390478b-9832-5b8c-bc6f-32d3c1365cea")
-		(net 9 "DRV_EN")
+		(net 8 "DRV_EN")
 	)
 	(pad "31" smd roundrect
 		(at 2.35 -2.25)
@@ -2472,7 +2445,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "19028859-a93d-5d76-9347-2469d0e56881")
-		(net 69 "M3_PWM_C")
+		(net 68 "M3_PWM_C")
 	)
 	(pad "32" smd roundrect
 		(at 2.35 -2.75)
@@ -2481,7 +2454,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "2883f6ec-a5a2-5ef6-a27f-7d2f24a1f0ad")
-		(net 9 "DRV_EN")
+		(net 8 "DRV_EN")
 	)
 	(pad "33" smd roundrect
 		(at 1.75 -3.35)
@@ -2490,7 +2463,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "ab71e863-4b08-5222-904e-9103e3a73219")
-		(net 110 "SPI2_MISO")
+		(net 109 "SPI2_MISO")
 	)
 	(pad "34" smd roundrect
 		(at 1.25 -3.35)
@@ -2499,7 +2472,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "bb2baa0c-6bb5-58e4-9169-d6ae23ed6ad4")
-		(net 111 "SPI2_MOSI")
+		(net 110 "SPI2_MOSI")
 	)
 	(pad "35" smd roundrect
 		(at 0.75 -3.35)
@@ -2508,7 +2481,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "5cc86c9c-fffd-5bb4-b4a2-c3081968037a")
-		(net 112 "SPI2_SCK")
+		(net 111 "SPI2_SCK")
 	)
 	(pad "36" smd roundrect
 		(at 0.25 -3.35)
@@ -2517,7 +2490,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "c570f824-be98-56b8-bdd4-26c0873eca09")
-		(net 77 "M3_nCS")
+		(net 76 "M3_nCS")
 	)
 	(pad "37" smd roundrect
 		(at -0.25 -3.35)
@@ -2535,7 +2508,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "856e056f-2b74-5f4c-972c-0df869585bd2")
-		(net 75 "M3_SOC_RAW")
+		(net 74 "M3_SOC_RAW")
 	)
 	(pad "39" smd roundrect
 		(at -1.25 -3.35)
@@ -2544,7 +2517,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "cf1f9b3f-688f-5bae-b171-3ca5c3238532")
-		(net 73 "M3_SOB_RAW")
+		(net 72 "M3_SOB_RAW")
 	)
 	(pad "40" smd roundrect
 		(at -1.75 -3.35)
@@ -2553,7 +2526,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "e58b40c8-4ce5-5b82-a52e-272d9fb05ff3")
-		(net 71 "M3_SOA_RAW")
+		(net 70 "M3_SOA_RAW")
 	)
 	(pad "41" smd rect
 		(at 0 0)
@@ -2562,7 +2535,7 @@
 		(property pad_prop_heatsink)
 		(zone_connect 2)
 		(uuid "690e6d59-f166-5038-9498-0b16d43e02b8")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "41" thru_hole circle
 		(at -1 -2)
@@ -2570,7 +2543,7 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(uuid "6f52f5f1-9d60-5633-b0f4-9be6c99ba896")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "41" thru_hole circle
 		(at -1 -1)
@@ -2578,7 +2551,7 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(uuid "0582a384-85b0-5e2c-97e8-719c3a2364fa")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "41" thru_hole circle
 		(at -1 0)
@@ -2586,7 +2559,7 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(uuid "94a19fad-ac59-521e-8dec-2e3de91f93e0")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "41" thru_hole circle
 		(at -1 1)
@@ -2594,7 +2567,7 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(uuid "10ae8f3a-3294-5c73-9a81-e6a38b98e789")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "41" thru_hole circle
 		(at -1 2)
@@ -2602,7 +2575,7 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(uuid "7316c633-6371-528a-9582-d6483dcb076d")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "41" thru_hole circle
 		(at 0 -2)
@@ -2610,7 +2583,7 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(uuid "7fe0cbfc-f407-5d8c-bdd4-980cc04fd4f4")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "41" thru_hole circle
 		(at 0 -1)
@@ -2618,7 +2591,7 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(uuid "580a6cda-46ea-5daf-859d-f352a8680fe8")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "41" thru_hole circle
 		(at 0 0)
@@ -2626,7 +2599,7 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(uuid "7dc5e0ad-d8dc-5faa-9594-1e170c360e56")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "41" thru_hole circle
 		(at 0 1)
@@ -2634,7 +2607,7 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(uuid "e709bec0-6a99-5bbc-8893-d6230e8c2975")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "41" thru_hole circle
 		(at 0 2)
@@ -2642,7 +2615,7 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(uuid "23b46d22-2f64-5dc6-813a-6e7661a2f3b8")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "41" thru_hole circle
 		(at 1 -2)
@@ -2650,7 +2623,7 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(uuid "aea1a50a-eda7-55af-9435-32c8e725eb0f")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "41" thru_hole circle
 		(at 1 -1)
@@ -2658,7 +2631,7 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(uuid "90671e7b-c424-5e00-97a6-a717fa7d7f05")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "41" thru_hole circle
 		(at 1 0)
@@ -2666,7 +2639,7 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(uuid "62e3a005-7175-5322-a4c5-de539f99ec87")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "41" thru_hole circle
 		(at 1 1)
@@ -2674,7 +2647,7 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(uuid "fa34c566-71d6-57d7-980b-2a8c4a17b54c")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "41" thru_hole circle
 		(at 1 2)
@@ -2682,7 +2655,7 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(uuid "d623115f-601d-5d36-9827-1d97722dca76")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 
   )
@@ -2753,7 +2726,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "bb54b669-5e92-5c12-b108-8f1594a7d6cd")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "3" smd roundrect
 		(at -2.35 -1.75 270)
@@ -2762,7 +2735,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "c1b203ff-f78f-52f7-9b10-f1300e78053d")
-		(net 46 "M2_FB_BK")
+		(net 45 "M2_FB_BK")
 	)
 	(pad "4" smd roundrect
 		(at -2.35 -1.25 270)
@@ -2771,7 +2744,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "12f6b310-5e46-58a5-83e1-41c518ee8776")
-		(net 100 "PGND")
+		(net 99 "PGND")
 	)
 	(pad "5" smd roundrect
 		(at -2.35 -0.75 270)
@@ -2780,7 +2753,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "588c372d-b1d8-5d75-a48d-f2d45acae800")
-		(net 56 "M2_SW_BK")
+		(net 55 "M2_SW_BK")
 	)
 	(pad "6" smd roundrect
 		(at -2.35 -0.25 270)
@@ -2789,7 +2762,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "4161102b-ca7a-5bca-b318-cb3e682a04ab")
-		(net 45 "M2_CPL")
+		(net 44 "M2_CPL")
 	)
 	(pad "7" smd roundrect
 		(at -2.35 0.25 270)
@@ -2798,7 +2771,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "c96928a7-7d35-50ec-9f1d-bb895d6eb9b1")
-		(net 44 "M2_CPH")
+		(net 43 "M2_CPH")
 	)
 	(pad "8" smd roundrect
 		(at -2.35 0.75 270)
@@ -2807,7 +2780,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "22708acd-b0d8-55cc-82b1-47138a6e8243")
-		(net 43 "M2_CP")
+		(net 42 "M2_CP")
 	)
 	(pad "9" smd roundrect
 		(at -2.35 1.25 270)
@@ -2816,7 +2789,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "dbdde517-7b4d-5187-89b9-bf3554692ff0")
-		(net 124 "VBAT")
+		(net 123 "VBAT")
 	)
 	(pad "10" smd roundrect
 		(at -2.35 1.75 270)
@@ -2825,7 +2798,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "20e7321c-bafe-5817-8159-0d58435f2e45")
-		(net 124 "VBAT")
+		(net 123 "VBAT")
 	)
 	(pad "11" smd roundrect
 		(at -2.35 2.25 270)
@@ -2834,7 +2807,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "4877093e-7c01-591b-9c16-69038162f25e")
-		(net 124 "VBAT")
+		(net 123 "VBAT")
 	)
 	(pad "12" smd roundrect
 		(at -2.35 2.75 270)
@@ -2843,7 +2816,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "2b82508e-acf1-5feb-9e79-f6671ecff504")
-		(net 100 "PGND")
+		(net 99 "PGND")
 	)
 	(pad "13" smd roundrect
 		(at -1.75 3.35 270)
@@ -2852,7 +2825,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "dc0ae2a5-c070-5b94-975a-50f3ff3948be")
-		(net 39 "M2_A")
+		(net 38 "M2_A")
 	)
 	(pad "14" smd roundrect
 		(at -1.25 3.35 270)
@@ -2861,7 +2834,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "5011bb10-6678-5b15-ba0b-38929badb370")
-		(net 39 "M2_A")
+		(net 38 "M2_A")
 	)
 	(pad "15" smd roundrect
 		(at -0.75 3.35 270)
@@ -2870,7 +2843,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "fa3122a6-6f04-54c9-b083-3629621167b1")
-		(net 100 "PGND")
+		(net 99 "PGND")
 	)
 	(pad "16" smd roundrect
 		(at -0.25 3.35 270)
@@ -2879,7 +2852,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "7f3c5ac3-5d9f-5138-b445-c7d28f0f2ac6")
-		(net 41 "M2_B")
+		(net 40 "M2_B")
 	)
 	(pad "17" smd roundrect
 		(at 0.25 3.35 270)
@@ -2888,7 +2861,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "818c48c4-d310-5d6f-a99f-be8b6acc7c6d")
-		(net 41 "M2_B")
+		(net 40 "M2_B")
 	)
 	(pad "18" smd roundrect
 		(at 0.75 3.35 270)
@@ -2897,7 +2870,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "9169ff87-3ca7-5085-9c2f-235e9e20a4e2")
-		(net 100 "PGND")
+		(net 99 "PGND")
 	)
 	(pad "19" smd roundrect
 		(at 1.25 3.35 270)
@@ -2906,7 +2879,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "6a4cdd5c-9666-5f14-a082-ddee6605c481")
-		(net 42 "M2_C")
+		(net 41 "M2_C")
 	)
 	(pad "20" smd roundrect
 		(at 1.75 3.35 270)
@@ -2915,7 +2888,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "9a232db8-0133-5b8d-954d-67ad098c57a0")
-		(net 42 "M2_C")
+		(net 41 "M2_C")
 	)
 	(pad "21" smd roundrect
 		(at 2.35 2.75 270)
@@ -2924,7 +2897,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "395048b6-2e53-59d5-8134-6773654c456f")
-		(net 100 "PGND")
+		(net 99 "PGND")
 	)
 	(pad "22" smd roundrect
 		(at 2.35 2.25 270)
@@ -2933,7 +2906,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "16ece394-2bc6-53f8-8df2-749394b5acc5")
-		(net 10 "DRV_FAULT")
+		(net 9 "DRV_FAULT")
 	)
 	(pad "23" smd roundrect
 		(at 2.35 1.75 270)
@@ -2942,7 +2915,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "f6ddae90-3012-5225-9b79-605aa62abf7d")
-		(net 58 "M2_nSLEEP")
+		(net 57 "M2_nSLEEP")
 	)
 	(pad "24" smd roundrect
 		(at 2.35 1.25 270)
@@ -2959,7 +2932,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "e6adca1d-b0ea-502f-868e-953df81bc496")
-		(net 40 "M2_AVDD")
+		(net 39 "M2_AVDD")
 	)
 	(pad "26" smd roundrect
 		(at 2.35 0.25 270)
@@ -2968,7 +2941,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "6b9abbc2-be06-5f1c-9232-2e3c526260e4")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "27" smd roundrect
 		(at 2.35 -0.25 270)
@@ -2977,7 +2950,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "51be6ea6-d46f-51cc-bae9-00ecc003a0f5")
-		(net 47 "M2_PWM_A")
+		(net 46 "M2_PWM_A")
 	)
 	(pad "28" smd roundrect
 		(at 2.35 -0.75 270)
@@ -2986,7 +2959,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "e35e6758-fe1b-5982-9307-fbc40cc82de1")
-		(net 9 "DRV_EN")
+		(net 8 "DRV_EN")
 	)
 	(pad "29" smd roundrect
 		(at 2.35 -1.25 270)
@@ -2995,7 +2968,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "6f93c8a1-67f1-5c0a-9a80-22815251e2ff")
-		(net 48 "M2_PWM_B")
+		(net 47 "M2_PWM_B")
 	)
 	(pad "30" smd roundrect
 		(at 2.35 -1.75 270)
@@ -3004,7 +2977,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "d30451a5-2fda-59fd-b99d-8a56bf382b3c")
-		(net 9 "DRV_EN")
+		(net 8 "DRV_EN")
 	)
 	(pad "31" smd roundrect
 		(at 2.35 -2.25 270)
@@ -3013,7 +2986,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "592d603f-4fb6-5e67-9992-d78b81573196")
-		(net 49 "M2_PWM_C")
+		(net 48 "M2_PWM_C")
 	)
 	(pad "32" smd roundrect
 		(at 2.35 -2.75 270)
@@ -3022,7 +2995,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "0149042b-34e6-5eaa-bcbc-80381bfa0715")
-		(net 9 "DRV_EN")
+		(net 8 "DRV_EN")
 	)
 	(pad "33" smd roundrect
 		(at 1.75 -3.35 270)
@@ -3031,7 +3004,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "907eeb05-f427-55c7-b100-52d1d01db847")
-		(net 110 "SPI2_MISO")
+		(net 109 "SPI2_MISO")
 	)
 	(pad "34" smd roundrect
 		(at 1.25 -3.35 270)
@@ -3040,7 +3013,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "4b5a91fe-a6b8-5a23-9199-ff34848f711f")
-		(net 111 "SPI2_MOSI")
+		(net 110 "SPI2_MOSI")
 	)
 	(pad "35" smd roundrect
 		(at 0.75 -3.35 270)
@@ -3049,7 +3022,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "996103a7-ea58-5c12-93ea-19d87722de74")
-		(net 112 "SPI2_SCK")
+		(net 111 "SPI2_SCK")
 	)
 	(pad "36" smd roundrect
 		(at 0.25 -3.35 270)
@@ -3058,7 +3031,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "01c09e79-598e-5eb6-a71c-0562abca8613")
-		(net 57 "M2_nCS")
+		(net 56 "M2_nCS")
 	)
 	(pad "37" smd roundrect
 		(at -0.25 -3.35 270)
@@ -3076,7 +3049,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "daae8a5c-8c48-5bdb-872c-ec689dee57a0")
-		(net 55 "M2_SOC_RAW")
+		(net 54 "M2_SOC_RAW")
 	)
 	(pad "39" smd roundrect
 		(at -1.25 -3.35 270)
@@ -3085,7 +3058,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "020358fb-2960-5233-b24a-366e7b242ac4")
-		(net 53 "M2_SOB_RAW")
+		(net 52 "M2_SOB_RAW")
 	)
 	(pad "40" smd roundrect
 		(at -1.75 -3.35 270)
@@ -3094,7 +3067,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "f4e3fbe8-cf25-57a8-9883-2b799e98ae8c")
-		(net 51 "M2_SOA_RAW")
+		(net 50 "M2_SOA_RAW")
 	)
 	(pad "41" smd rect
 		(at 0 0 270)
@@ -3103,7 +3076,7 @@
 		(property pad_prop_heatsink)
 		(zone_connect 2)
 		(uuid "1393c6b8-1666-5b74-a526-056643bdd4d2")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "41" thru_hole circle
 		(at -1 -2 270)
@@ -3111,7 +3084,7 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(uuid "33a1c3d0-e5d9-5f37-a605-193ee82e73c9")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "41" thru_hole circle
 		(at -1 -1 270)
@@ -3119,7 +3092,7 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(uuid "efffd764-39f1-54a5-8ae1-90d7aec56f33")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "41" thru_hole circle
 		(at -1 0 270)
@@ -3127,7 +3100,7 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(uuid "2bdba31c-e8e9-55c1-8afd-8a9527b9ba48")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "41" thru_hole circle
 		(at -1 1 270)
@@ -3135,7 +3108,7 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(uuid "a9ade4e1-5282-5d98-a2af-98d923c37008")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "41" thru_hole circle
 		(at -1 2 270)
@@ -3143,7 +3116,7 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(uuid "c1df8232-e870-5b25-925e-70b2c66a083c")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "41" thru_hole circle
 		(at 0 -2 270)
@@ -3151,7 +3124,7 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(uuid "1740d556-ec24-5a47-896a-360c3668094c")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "41" thru_hole circle
 		(at 0 -1 270)
@@ -3159,7 +3132,7 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(uuid "db2d1f2e-85fa-5f6f-a765-c714d24ad6e8")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "41" thru_hole circle
 		(at 0 0 270)
@@ -3167,7 +3140,7 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(uuid "ebacdb0d-05a9-5be6-b8df-95c0c8cc716c")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "41" thru_hole circle
 		(at 0 1 270)
@@ -3175,7 +3148,7 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(uuid "7ffcd2ba-3fd9-5a84-9d14-54a7ec6b5a23")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "41" thru_hole circle
 		(at 0 2 270)
@@ -3183,7 +3156,7 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(uuid "0f0f4720-e297-5406-a209-c36a775d9697")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "41" thru_hole circle
 		(at 1 -2 270)
@@ -3191,7 +3164,7 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(uuid "1b9681b5-1c79-54cb-99a2-7beb95724188")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "41" thru_hole circle
 		(at 1 -1 270)
@@ -3199,7 +3172,7 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(uuid "f4950189-6d5c-545b-927b-15a2f9638618")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "41" thru_hole circle
 		(at 1 0 270)
@@ -3207,7 +3180,7 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(uuid "9b79ce92-06fa-5834-bb20-751fc1b85587")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "41" thru_hole circle
 		(at 1 1 270)
@@ -3215,7 +3188,7 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(uuid "b1e8602b-2373-5363-b389-a3c60c8caba7")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "41" thru_hole circle
 		(at 1 2 270)
@@ -3223,7 +3196,7 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(uuid "831225fa-3dc2-5f3d-b364-d2eb7cb12d4d")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 
   )
@@ -3294,7 +3267,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "010a2c04-947d-5b64-b556-f9be86cfdc29")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "3" smd roundrect
 		(at -2.35 -1.75 90)
@@ -3303,7 +3276,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "4cdd7755-3ea7-503f-9514-8743ebbfc5a3")
-		(net 86 "M4_FB_BK")
+		(net 85 "M4_FB_BK")
 	)
 	(pad "4" smd roundrect
 		(at -2.35 -1.25 90)
@@ -3312,7 +3285,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "5c32e847-8c1a-5c19-940a-4ac8b7d92af8")
-		(net 100 "PGND")
+		(net 99 "PGND")
 	)
 	(pad "5" smd roundrect
 		(at -2.35 -0.75 90)
@@ -3321,7 +3294,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "06693b62-974d-51c2-aac8-a6902f96358c")
-		(net 96 "M4_SW_BK")
+		(net 95 "M4_SW_BK")
 	)
 	(pad "6" smd roundrect
 		(at -2.35 -0.25 90)
@@ -3330,7 +3303,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "1272a262-28e2-56c9-88ae-88df340e6cc4")
-		(net 85 "M4_CPL")
+		(net 84 "M4_CPL")
 	)
 	(pad "7" smd roundrect
 		(at -2.35 0.25 90)
@@ -3339,7 +3312,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "7780ab47-4b63-5708-8caf-702cd4535c92")
-		(net 84 "M4_CPH")
+		(net 83 "M4_CPH")
 	)
 	(pad "8" smd roundrect
 		(at -2.35 0.75 90)
@@ -3348,7 +3321,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "8d0d2a07-e4fe-577b-a562-b116106eeae6")
-		(net 83 "M4_CP")
+		(net 82 "M4_CP")
 	)
 	(pad "9" smd roundrect
 		(at -2.35 1.25 90)
@@ -3357,7 +3330,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "be45fd99-a2e9-5449-b237-530dfa9d33d1")
-		(net 124 "VBAT")
+		(net 123 "VBAT")
 	)
 	(pad "10" smd roundrect
 		(at -2.35 1.75 90)
@@ -3366,7 +3339,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "6a41cb33-0a59-55c4-945b-06896021672c")
-		(net 124 "VBAT")
+		(net 123 "VBAT")
 	)
 	(pad "11" smd roundrect
 		(at -2.35 2.25 90)
@@ -3375,7 +3348,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "303403b7-13f2-5636-9bc3-1bc72308d07a")
-		(net 124 "VBAT")
+		(net 123 "VBAT")
 	)
 	(pad "12" smd roundrect
 		(at -2.35 2.75 90)
@@ -3384,7 +3357,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "96eb8bf1-a480-5788-b71e-7fe6a1c5c2f0")
-		(net 100 "PGND")
+		(net 99 "PGND")
 	)
 	(pad "13" smd roundrect
 		(at -1.75 3.35 90)
@@ -3393,7 +3366,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "a54c81f9-f5f7-50a4-b02d-9232cbc518b3")
-		(net 79 "M4_A")
+		(net 78 "M4_A")
 	)
 	(pad "14" smd roundrect
 		(at -1.25 3.35 90)
@@ -3402,7 +3375,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "f9f5e9b8-3a12-518e-87af-46e8dfbf625d")
-		(net 79 "M4_A")
+		(net 78 "M4_A")
 	)
 	(pad "15" smd roundrect
 		(at -0.75 3.35 90)
@@ -3411,7 +3384,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "cae63fe6-2e21-5585-bcdf-83237182acd2")
-		(net 100 "PGND")
+		(net 99 "PGND")
 	)
 	(pad "16" smd roundrect
 		(at -0.25 3.35 90)
@@ -3420,7 +3393,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "06c47357-e6fe-5e7d-a3cc-0873d675c26a")
-		(net 81 "M4_B")
+		(net 80 "M4_B")
 	)
 	(pad "17" smd roundrect
 		(at 0.25 3.35 90)
@@ -3429,7 +3402,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "e2599fa9-dda5-506f-a9a8-d8c286f44807")
-		(net 81 "M4_B")
+		(net 80 "M4_B")
 	)
 	(pad "18" smd roundrect
 		(at 0.75 3.35 90)
@@ -3438,7 +3411,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "33356e84-a0a4-5e1b-8bf5-c2d2fb44381f")
-		(net 100 "PGND")
+		(net 99 "PGND")
 	)
 	(pad "19" smd roundrect
 		(at 1.25 3.35 90)
@@ -3447,7 +3420,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "d691afae-39aa-504c-90d7-394d3f61e3e4")
-		(net 82 "M4_C")
+		(net 81 "M4_C")
 	)
 	(pad "20" smd roundrect
 		(at 1.75 3.35 90)
@@ -3456,7 +3429,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "1835b300-152a-574d-912f-d54d951bdd7f")
-		(net 82 "M4_C")
+		(net 81 "M4_C")
 	)
 	(pad "21" smd roundrect
 		(at 2.35 2.75 90)
@@ -3465,7 +3438,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "b6320064-a639-5c1f-8f29-3ef85465cfd7")
-		(net 100 "PGND")
+		(net 99 "PGND")
 	)
 	(pad "22" smd roundrect
 		(at 2.35 2.25 90)
@@ -3474,7 +3447,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "3bd757e4-f49b-5c15-98d9-7ea0542f81f0")
-		(net 10 "DRV_FAULT")
+		(net 9 "DRV_FAULT")
 	)
 	(pad "23" smd roundrect
 		(at 2.35 1.75 90)
@@ -3483,7 +3456,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "bd511112-eac2-5adc-89dc-ac13e025f829")
-		(net 98 "M4_nSLEEP")
+		(net 97 "M4_nSLEEP")
 	)
 	(pad "24" smd roundrect
 		(at 2.35 1.25 90)
@@ -3500,7 +3473,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "52a471af-88cb-506c-b0a0-731b9f503d47")
-		(net 80 "M4_AVDD")
+		(net 79 "M4_AVDD")
 	)
 	(pad "26" smd roundrect
 		(at 2.35 0.25 90)
@@ -3509,7 +3482,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "6de24003-70d9-58f5-8dc0-fb88c306ae4a")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "27" smd roundrect
 		(at 2.35 -0.25 90)
@@ -3518,7 +3491,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "11f88f15-a88f-55cd-8691-14adfed6b800")
-		(net 87 "M4_PWM_A")
+		(net 86 "M4_PWM_A")
 	)
 	(pad "28" smd roundrect
 		(at 2.35 -0.75 90)
@@ -3527,7 +3500,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "b30bb748-6b3a-58d2-b5f1-c7ed9504e977")
-		(net 9 "DRV_EN")
+		(net 8 "DRV_EN")
 	)
 	(pad "29" smd roundrect
 		(at 2.35 -1.25 90)
@@ -3536,7 +3509,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "f19f3b19-c17f-5342-8765-f922e00916d7")
-		(net 88 "M4_PWM_B")
+		(net 87 "M4_PWM_B")
 	)
 	(pad "30" smd roundrect
 		(at 2.35 -1.75 90)
@@ -3545,7 +3518,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "2b46555e-1e8a-591f-b067-573685b79f13")
-		(net 9 "DRV_EN")
+		(net 8 "DRV_EN")
 	)
 	(pad "31" smd roundrect
 		(at 2.35 -2.25 90)
@@ -3554,7 +3527,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "47270398-82e8-5de0-b593-5c0ac050fe61")
-		(net 89 "M4_PWM_C")
+		(net 88 "M4_PWM_C")
 	)
 	(pad "32" smd roundrect
 		(at 2.35 -2.75 90)
@@ -3563,7 +3536,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "76e198b3-b194-5511-854f-fd36ffd15cbe")
-		(net 9 "DRV_EN")
+		(net 8 "DRV_EN")
 	)
 	(pad "33" smd roundrect
 		(at 1.75 -3.35 90)
@@ -3572,7 +3545,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "4ce0500f-0cdb-51b3-abfb-d3e37250908d")
-		(net 110 "SPI2_MISO")
+		(net 109 "SPI2_MISO")
 	)
 	(pad "34" smd roundrect
 		(at 1.25 -3.35 90)
@@ -3581,7 +3554,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "6e38dca4-58de-5c1f-9815-f96f227b8220")
-		(net 111 "SPI2_MOSI")
+		(net 110 "SPI2_MOSI")
 	)
 	(pad "35" smd roundrect
 		(at 0.75 -3.35 90)
@@ -3590,7 +3563,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "db0b3580-a7ae-50f1-a540-6f4163f92976")
-		(net 112 "SPI2_SCK")
+		(net 111 "SPI2_SCK")
 	)
 	(pad "36" smd roundrect
 		(at 0.25 -3.35 90)
@@ -3599,7 +3572,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "aefbbafa-f4e3-50c6-ac46-d4bed6b3b2c9")
-		(net 97 "M4_nCS")
+		(net 96 "M4_nCS")
 	)
 	(pad "37" smd roundrect
 		(at -0.25 -3.35 90)
@@ -3617,7 +3590,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "365ed7e6-0a79-5f29-8708-eca72ffe8e71")
-		(net 95 "M4_SOC_RAW")
+		(net 94 "M4_SOC_RAW")
 	)
 	(pad "39" smd roundrect
 		(at -1.25 -3.35 90)
@@ -3626,7 +3599,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "cbbab36e-f137-53fb-8cad-89dd1a61f3ed")
-		(net 93 "M4_SOB_RAW")
+		(net 92 "M4_SOB_RAW")
 	)
 	(pad "40" smd roundrect
 		(at -1.75 -3.35 90)
@@ -3635,7 +3608,7 @@
 		(roundrect_rratio 0.25)
 		(solder_mask_margin 0.05)
 		(uuid "8b9364d4-c214-5c02-9429-30e778508e5b")
-		(net 91 "M4_SOA_RAW")
+		(net 90 "M4_SOA_RAW")
 	)
 	(pad "41" smd rect
 		(at 0 0 90)
@@ -3644,7 +3617,7 @@
 		(property pad_prop_heatsink)
 		(zone_connect 2)
 		(uuid "1c046fb1-9801-5b0f-9873-dd7e4ac086b8")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "41" thru_hole circle
 		(at -1 -2 90)
@@ -3652,7 +3625,7 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(uuid "33cd25ab-3577-588b-8822-6bb2125882e4")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "41" thru_hole circle
 		(at -1 -1 90)
@@ -3660,7 +3633,7 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(uuid "d426a360-4940-558d-adda-9c61043db334")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "41" thru_hole circle
 		(at -1 0 90)
@@ -3668,7 +3641,7 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(uuid "8e89502b-a42d-5e53-ad1d-8739144ba9d8")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "41" thru_hole circle
 		(at -1 1 90)
@@ -3676,7 +3649,7 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(uuid "6de840a3-7341-5ae3-a544-45e201ebe1bb")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "41" thru_hole circle
 		(at -1 2 90)
@@ -3684,7 +3657,7 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(uuid "9cf9404f-eb77-5be6-bd60-edaa02b37177")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "41" thru_hole circle
 		(at 0 -2 90)
@@ -3692,7 +3665,7 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(uuid "e5720cc7-15ea-5c10-8cba-5a70705950c1")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "41" thru_hole circle
 		(at 0 -1 90)
@@ -3700,7 +3673,7 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(uuid "34de1a7a-ac80-5711-af56-c2df4b003874")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "41" thru_hole circle
 		(at 0 0 90)
@@ -3708,7 +3681,7 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(uuid "241fa5fb-2b2c-5246-9a0d-8c78b43f0a69")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "41" thru_hole circle
 		(at 0 1 90)
@@ -3716,7 +3689,7 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(uuid "5e5afe57-1e3c-5868-bb5b-3f589519da55")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "41" thru_hole circle
 		(at 0 2 90)
@@ -3724,7 +3697,7 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(uuid "d12289a0-cabe-5d0d-8dd0-76df27637b0c")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "41" thru_hole circle
 		(at 1 -2 90)
@@ -3732,7 +3705,7 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(uuid "dc53f4bf-20a2-5e47-ac2d-d75408fe7feb")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "41" thru_hole circle
 		(at 1 -1 90)
@@ -3740,7 +3713,7 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(uuid "d3d041f8-c80a-5d92-82c2-58bfd4418c37")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "41" thru_hole circle
 		(at 1 0 90)
@@ -3748,7 +3721,7 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(uuid "f6e4616d-5979-5625-a48b-620d2d655f3f")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "41" thru_hole circle
 		(at 1 1 90)
@@ -3756,7 +3729,7 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(uuid "30e7efda-c8b3-5e81-a997-8176d3dcb7ac")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "41" thru_hole circle
 		(at 1 2 90)
@@ -3764,7 +3737,7 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(uuid "61fed68e-8344-5399-8881-45344e12c754")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 
   )
@@ -3819,7 +3792,7 @@
 		(layers "*.Cu" "*.Mask")
 		(drill 1.2)
 		(uuid "b5f61b6b-6d86-558a-ae10-3601be03241b")
-		(net 124 "VBAT")
+		(net 123 "VBAT")
 	)
 	(pad "2" thru_hole circle
 		(at 2 0)
@@ -3827,7 +3800,7 @@
 		(layers "*.Cu" "*.Mask")
 		(drill 1.2)
 		(uuid "fd7e58ba-da41-533f-97da-2a118ae04050")
-		(net 100 "PGND")
+		(net 99 "PGND")
 	)
 
   )
@@ -3890,7 +3863,7 @@
 		(layers "*.Cu" "*.Mask")
 		(drill 0.5)
 		(uuid "e8553554-1f3f-58f1-9b41-92668c3e614a")
-		(net 100 "PGND")
+		(net 99 "PGND")
 	)
 	(pad "3" thru_hole circle
 		(at 0 0 90)
@@ -3898,7 +3871,7 @@
 		(layers "*.Cu" "*.Mask")
 		(drill 0.5)
 		(uuid "5f9403c3-c799-549d-ae43-57397ebeb47c")
-		(net 114 "SWDIO")
+		(net 113 "SWDIO")
 	)
 	(pad "4" thru_hole circle
 		(at 1.6 0 90)
@@ -3906,7 +3879,7 @@
 		(layers "*.Cu" "*.Mask")
 		(drill 0.5)
 		(uuid "b2b73b89-853f-56a4-a691-6062aaa8e997")
-		(net 113 "SWCLK")
+		(net 112 "SWCLK")
 	)
 	(pad "5" thru_hole circle
 		(at 3.2 0 90)
@@ -3914,7 +3887,7 @@
 		(layers "*.Cu" "*.Mask")
 		(drill 0.5)
 		(uuid "16b273fb-97e3-5446-9716-7fd13603610b")
-		(net 99 "NRST")
+		(net 98 "NRST")
 	)
 
   )
@@ -3993,7 +3966,7 @@
 		(layers "*.Cu" "*.Mask")
 		(drill 0.7)
 		(uuid "c5d67801-d982-50c9-a1c7-b652fa81383e")
-		(net 19 "M1_A")
+		(net 18 "M1_A")
 	)
 	(pad "2" thru_hole circle
 		(at 0 0)
@@ -4001,7 +3974,7 @@
 		(layers "*.Cu" "*.Mask")
 		(drill 0.7)
 		(uuid "ec78c866-7962-5067-8d36-334d19ee0fc7")
-		(net 21 "M1_B")
+		(net 20 "M1_B")
 	)
 	(pad "3" thru_hole circle
 		(at 1.6 0)
@@ -4009,7 +3982,7 @@
 		(layers "*.Cu" "*.Mask")
 		(drill 0.7)
 		(uuid "0fbbddff-28a3-5618-804c-21d5379c3e88")
-		(net 22 "M1_C")
+		(net 21 "M1_C")
 	)
 
   )
@@ -4072,7 +4045,7 @@
 		(layers "*.Cu" "*.Mask")
 		(drill 0.5)
 		(uuid "7557dd0b-629f-5018-b3b4-d3c114fb9266")
-		(net 100 "PGND")
+		(net 99 "PGND")
 	)
 	(pad "3" thru_hole circle
 		(at 0.8 0)
@@ -4080,7 +4053,7 @@
 		(layers "*.Cu" "*.Mask")
 		(drill 0.5)
 		(uuid "1d1160ff-b70f-5379-8380-efc26d1db6bd")
-		(net 117 "UART2_TX")
+		(net 116 "UART2_TX")
 	)
 	(pad "4" thru_hole circle
 		(at 2.4 0)
@@ -4088,7 +4061,7 @@
 		(layers "*.Cu" "*.Mask")
 		(drill 0.5)
 		(uuid "4aa4ab7e-ae26-5acd-9248-cb49eaeabc92")
-		(net 116 "UART2_RX")
+		(net 115 "UART2_RX")
 	)
 
   )
@@ -4151,7 +4124,7 @@
 		(layers "*.Cu" "*.Mask")
 		(drill 0.5)
 		(uuid "c3b86a10-6b40-535a-9db7-5dc63f219042")
-		(net 100 "PGND")
+		(net 99 "PGND")
 	)
 	(pad "3" thru_hole circle
 		(at 0.8 0)
@@ -4159,7 +4132,7 @@
 		(layers "*.Cu" "*.Mask")
 		(drill 0.5)
 		(uuid "a70bc336-eeeb-52da-bc1e-c0d496ccebc9")
-		(net 119 "UART3_TX")
+		(net 118 "UART3_TX")
 	)
 	(pad "4" thru_hole circle
 		(at 2.4 0)
@@ -4167,7 +4140,7 @@
 		(layers "*.Cu" "*.Mask")
 		(drill 0.5)
 		(uuid "19412b91-a507-5cce-b2d3-63038ceb6ef3")
-		(net 118 "UART3_RX")
+		(net 117 "UART3_RX")
 	)
 
   )
@@ -4246,7 +4219,7 @@
 		(layers "*.Cu" "*.Mask")
 		(drill 0.7)
 		(uuid "7fa73b86-c9d4-5c46-9ad3-22d729061dd2")
-		(net 59 "M3_A")
+		(net 58 "M3_A")
 	)
 	(pad "2" thru_hole circle
 		(at 0 0)
@@ -4254,7 +4227,7 @@
 		(layers "*.Cu" "*.Mask")
 		(drill 0.7)
 		(uuid "5b1926f0-f0ea-5934-89b4-6343446da8e4")
-		(net 61 "M3_B")
+		(net 60 "M3_B")
 	)
 	(pad "3" thru_hole circle
 		(at 1.6 0)
@@ -4262,7 +4235,7 @@
 		(layers "*.Cu" "*.Mask")
 		(drill 0.7)
 		(uuid "0203ce56-fb0d-5c1d-8b98-b5f4a50e86bd")
-		(net 62 "M3_C")
+		(net 61 "M3_C")
 	)
 
   )
@@ -4341,7 +4314,7 @@
 		(layers "*.Cu" "*.Mask")
 		(drill 0.7)
 		(uuid "2d08da2a-dc2c-5bf5-9d19-c63a40fe4afd")
-		(net 39 "M2_A")
+		(net 38 "M2_A")
 	)
 	(pad "2" thru_hole circle
 		(at 0 0 90)
@@ -4349,7 +4322,7 @@
 		(layers "*.Cu" "*.Mask")
 		(drill 0.7)
 		(uuid "6ab34f3f-d5fc-5fd2-91f5-5cae5b11b78d")
-		(net 41 "M2_B")
+		(net 40 "M2_B")
 	)
 	(pad "3" thru_hole circle
 		(at 1.6 0 90)
@@ -4357,7 +4330,7 @@
 		(layers "*.Cu" "*.Mask")
 		(drill 0.7)
 		(uuid "ee12f6a8-ba77-5e86-821c-9dd2aecdbf93")
-		(net 42 "M2_C")
+		(net 41 "M2_C")
 	)
 
   )
@@ -4436,7 +4409,7 @@
 		(layers "*.Cu" "*.Mask")
 		(drill 0.7)
 		(uuid "272752ea-0bb9-5396-8d2e-2bb449f7f1ab")
-		(net 79 "M4_A")
+		(net 78 "M4_A")
 	)
 	(pad "2" thru_hole circle
 		(at 0 0 90)
@@ -4444,7 +4417,7 @@
 		(layers "*.Cu" "*.Mask")
 		(drill 0.7)
 		(uuid "ba224c28-3e12-5978-80f2-b58532e6d19b")
-		(net 81 "M4_B")
+		(net 80 "M4_B")
 	)
 	(pad "3" thru_hole circle
 		(at 1.6 0 90)
@@ -4452,7 +4425,7 @@
 		(layers "*.Cu" "*.Mask")
 		(drill 0.7)
 		(uuid "9d4a11ef-aa8f-514d-8c04-22c114518b64")
-		(net 82 "M4_C")
+		(net 81 "M4_C")
 	)
 
   )
@@ -4514,7 +4487,7 @@
 		(layers "B.Cu" "B.Paste" "B.Mask")
 		(roundrect_rratio 0.25)
 		(uuid "0eab15bc-623e-5c70-b314-dabb323c40f9")
-		(net 107 "SPI1_MISO")
+		(net 106 "SPI1_MISO")
 	)
 	(pad "2" smd roundrect
 		(at 0.9 -1)
@@ -4536,7 +4509,7 @@
 		(layers "B.Cu" "B.Paste" "B.Mask")
 		(roundrect_rratio 0.25)
 		(uuid "078e4f75-bbdd-5034-a1e1-c648f9ebd43f")
-		(net 16 "IMU_INT")
+		(net 15 "IMU_INT")
 	)
 	(pad "5" smd roundrect
 		(at 0.9 0.5)
@@ -4552,7 +4525,7 @@
 		(layers "B.Cu" "B.Paste" "B.Mask")
 		(roundrect_rratio 0.25)
 		(uuid "8cf9da5f-755e-56ba-bfeb-bb2df9fa4bfb")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "7" smd roundrect
 		(at 0.9 1.5)
@@ -4560,7 +4533,7 @@
 		(layers "B.Cu" "B.Paste" "B.Mask")
 		(roundrect_rratio 0.25)
 		(uuid "42ba31ec-603c-55bf-bf20-e5ed21a91251")
-		(net 6 "AGND")
+		(net 5 "AGND")
 	)
 	(pad "8" smd roundrect
 		(at -0.9 1.5)
@@ -4597,7 +4570,7 @@
 		(layers "B.Cu" "B.Paste" "B.Mask")
 		(roundrect_rratio 0.25)
 		(uuid "3481663d-fc72-5f1c-9a0c-14d88097ef6e")
-		(net 15 "IMU_CS")
+		(net 14 "IMU_CS")
 	)
 	(pad "13" smd roundrect
 		(at -0.9 -1)
@@ -4605,7 +4578,7 @@
 		(layers "B.Cu" "B.Paste" "B.Mask")
 		(roundrect_rratio 0.25)
 		(uuid "e0cf4ef5-132f-5dc9-b0dc-cd7602e91c28")
-		(net 109 "SPI1_SCK")
+		(net 108 "SPI1_SCK")
 	)
 	(pad "14" smd roundrect
 		(at -0.9 -1.5)
@@ -4613,7 +4586,7 @@
 		(layers "B.Cu" "B.Paste" "B.Mask")
 		(roundrect_rratio 0.25)
 		(uuid "9ada7506-4553-5f75-ba2b-19274081949f")
-		(net 108 "SPI1_MOSI")
+		(net 107 "SPI1_MOSI")
 	)
 
   )
@@ -4705,7 +4678,7 @@
 		(layers "B.Cu" "B.Mask" "B.Paste")
 		(roundrect_rratio 0.208333)
 		(uuid "6f20c47c-0612-5729-8cf8-c4c1d103281c")
-		(net 13 "HSE_IN")
+		(net 12 "HSE_IN")
 	)
 	(pad "2" smd roundrect
 		(at -1.1 0.85)
@@ -4713,7 +4686,7 @@
 		(layers "B.Cu" "B.Mask" "B.Paste")
 		(roundrect_rratio 0.208333)
 		(uuid "95729a50-cec2-5ef0-bac1-8408bad4ac80")
-		(net 14 "HSE_OUT")
+		(net 13 "HSE_OUT")
 	)
 	(pad "3" smd roundrect
 		(at -1.1 -0.85)
@@ -4978,7 +4951,7 @@
 		(layers "B.Cu" "B.Mask" "B.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "e554af24-d7e5-51cd-bd4d-6d1d3153ee56")
-		(net 106 "QSPI_NCS")
+		(net 105 "QSPI_NCS")
 	)
 	(pad "2" smd roundrect
 		(at 3.5875 -0.635)
@@ -4986,7 +4959,7 @@
 		(layers "B.Cu" "B.Mask" "B.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "b0ea9fe4-71ed-59b6-aa8a-ce73fbc85ea8")
-		(net 103 "QSPI_IO1")
+		(net 102 "QSPI_IO1")
 	)
 	(pad "3" smd roundrect
 		(at 3.5875 0.635)
@@ -4994,7 +4967,7 @@
 		(layers "B.Cu" "B.Mask" "B.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "e0b24ec4-06e2-516b-94c3-9ffe5ab23f57")
-		(net 104 "QSPI_IO2")
+		(net 103 "QSPI_IO2")
 	)
 	(pad "4" smd roundrect
 		(at 3.5875 1.905)
@@ -5002,7 +4975,7 @@
 		(layers "B.Cu" "B.Mask" "B.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "d46e0f1d-68ef-565c-9082-04316a6c0b02")
-		(net 100 "PGND")
+		(net 99 "PGND")
 	)
 	(pad "5" smd roundrect
 		(at -3.5875 1.905)
@@ -5010,7 +4983,7 @@
 		(layers "B.Cu" "B.Mask" "B.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "be04b1be-e762-5fd1-bcb2-11ebfa2f327f")
-		(net 102 "QSPI_IO0")
+		(net 101 "QSPI_IO0")
 	)
 	(pad "6" smd roundrect
 		(at -3.5875 0.635)
@@ -5018,7 +4991,7 @@
 		(layers "B.Cu" "B.Mask" "B.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "383e20d7-c719-5056-aa3d-6440f50a57ca")
-		(net 101 "QSPI_CLK")
+		(net 100 "QSPI_CLK")
 	)
 	(pad "7" smd roundrect
 		(at -3.5875 -0.635)
@@ -5026,7 +4999,7 @@
 		(layers "B.Cu" "B.Mask" "B.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "5bd55bca-6fa8-5c05-a240-e7612f02426f")
-		(net 105 "QSPI_IO3")
+		(net 104 "QSPI_IO3")
 	)
 	(pad "8" smd roundrect
 		(at -3.5875 -1.905)
@@ -5285,7 +5258,7 @@
 		(layers "B.Cu" "B.Mask" "B.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "c6059dd7-921b-5410-b7e6-e99d650f58a1")
-		(net 100 "PGND")
+		(net 99 "PGND")
 	)
 	(pad "2" smd roundrect
 		(at 1.1375 0)
@@ -5293,7 +5266,7 @@
 		(layers "B.Cu" "B.Mask" "B.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "c57714c3-6191-5233-93e4-f1f4ceaae03f")
-		(net 115 "SW_5V")
+		(net 114 "SW_5V")
 	)
 	(pad "3" smd roundrect
 		(at 1.1375 0.95)
@@ -5301,7 +5274,7 @@
 		(layers "B.Cu" "B.Mask" "B.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "b46ce747-4a74-5ecf-a2eb-f47c3d0c6098")
-		(net 124 "VBAT")
+		(net 123 "VBAT")
 	)
 	(pad "4" smd roundrect
 		(at -1.1375 0.95)
@@ -5309,7 +5282,7 @@
 		(layers "B.Cu" "B.Mask" "B.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "89d1fdda-23ed-531c-90b9-aae019dde24c")
-		(net 12 "FB_5V")
+		(net 11 "FB_5V")
 	)
 	(pad "5" smd roundrect
 		(at -1.1375 0)
@@ -5317,7 +5290,7 @@
 		(layers "B.Cu" "B.Mask" "B.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "8ac2d75f-2774-5e5f-bfc9-8523bba763a6")
-		(net 11 "EN_5V")
+		(net 10 "EN_5V")
 	)
 	(pad "6" smd roundrect
 		(at -1.1375 -0.95)
@@ -5325,7 +5298,7 @@
 		(layers "B.Cu" "B.Mask" "B.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "ba767416-a0c0-50ea-b0e4-f57a6015b885")
-		(net 8 "BOOT_5V")
+		(net 7 "BOOT_5V")
 	)
 	(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23-6.step"
 		(offset
@@ -5586,7 +5559,7 @@
 		(layers "B.Cu" "B.Mask" "B.Paste")
 		(uuid "560373e3-8d14-4aa6-a1a0-39f4d5a427d6")
 		(uuid "95cdfc5e-b9fd-567f-beb0-b89f4d81ae17")
-		(net 115 "SW_5V")
+		(net 114 "SW_5V")
 	)
 	(pad "2" smd rect
 		(at -2.75 0)
@@ -5898,7 +5871,7 @@
 		(layers "B.Cu" "B.Mask" "B.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "248ed89c-dc7f-56d0-a75e-91da55656ec4")
-		(net 100 "PGND")
+		(net 99 "PGND")
 	)
 	(pad "3" smd roundrect
 		(at 1.1375 0.95)
@@ -6225,7 +6198,7 @@
 		(layers "B.Cu" "B.Mask" "B.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "93f439b4-cd9e-5c49-9cdd-25ad1eb5cdb4")
-		(net 100 "PGND")
+		(net 99 "PGND")
 	)
 	(pad "3" smd roundrect
 		(at 1.1375 0.95)
@@ -6498,7 +6471,7 @@
 		(roundrect_rratio 0.1086956522)
 		(uuid "4c545c05-8272-419a-979f-2ddaea156b0f")
 		(uuid "66b3bb00-aece-5798-89cd-0294f023e234")
-		(net 124 "VBAT")
+		(net 123 "VBAT")
 	)
 	(pad "2" smd roundrect
 		(at -2.15 0 90)
@@ -6507,7 +6480,7 @@
 		(roundrect_rratio 0.1086956522)
 		(uuid "5eaf5a49-7165-4f57-975c-242c3a4d2fd0")
 		(uuid "d4dd5d18-676f-573e-9565-ef6191d91495")
-		(net 100 "PGND")
+		(net 99 "PGND")
 	)
 	(model "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SMB.step"
 		(offset
@@ -6866,7 +6839,7 @@
 		(layers "B.Cu" "B.Mask" "B.Paste")
 		(roundrect_rratio 0.1)
 		(uuid "091d8e08-4101-554f-88de-d27227787b0d")
-		(net 124 "VBAT")
+		(net 123 "VBAT")
 	)
 	(pad "2" smd roundrect
 		(at -3.25 0)
@@ -6874,7 +6847,7 @@
 		(layers "B.Cu" "B.Mask" "B.Paste")
 		(roundrect_rratio 0.1)
 		(uuid "f6c1ad92-2175-57f8-aaaf-dd2db911c30d")
-		(net 100 "PGND")
+		(net 99 "PGND")
 	)
 	(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/CP_Elec_8x10.step"
 		(offset

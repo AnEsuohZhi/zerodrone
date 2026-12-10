@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>方案 A · 35×35 主板：原理图 / PCB / 飞线</title>
+<style>
+  :root { color-scheme: light; }
+  body { margin: 0; background: #f4f5f7; font: 14px/1.7 "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; color: #1b1b1b; }
+  header { padding: 20px 28px 12px; background: #fff; border-bottom: 1px solid #e2e4e8; }
+  h1 { margin: 0 0 6px; font-size: 20px; }
+  .sub { color: #666; font-size: 13px; }
+  main { max-width: 1240px; margin: 0 auto; padding: 20px 20px 60px; }
+  section { background: #fff; border: 1px solid #e2e4e8; border-radius: 10px; margin: 18px 0; overflow: hidden; }
+  section > h2 { margin: 0; padding: 12px 18px; font-size: 15px; background: #fafbfc; border-bottom: 1px solid #eceef1; }
+  .body { padding: 14px 18px 18px; }
+  .note { margin: 0 0 12px; color: #444; font-size: 13px; }
+  .note b { color: #c62828; }
+  img { width: 100%; height: auto; border: 1px solid #eceef1; border-radius: 6px; background: #fff; display: block; }
+  .row { display: flex; gap: 14px; flex-wrap: wrap; }
+  .row > div { flex: 1 1 320px; }
+  code { background: #f2f3f5; padding: 1px 5px; border-radius: 4px; font-size: 12.5px; }
+  ul { margin: 6px 0 0 18px; padding: 0; }
+  li { margin: 3px 0; }
+  .tag { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 999px; background: #e8f5e9; color: #2e7d32; margin-left: 8px; vertical-align: 2px; }
+  .tag.warn { background: #fff3e0; color: #e65100; }
+</style>
+</head>
+<body>
+<header>
+  <h1>方案 A · 35×35 mm 四层主板</h1>
+  <div class="sub">STM32H743VIT6 + 4× DRV8316R（无感 FOC）· 143 元件 / 127 网络 · 生成物由 <code>hw_a_foc_mpc/scripts/</code> 直出</div>
+</header>
+
+<main>
+
+<section>
+  <h2>1. 原理图<span class="tag">ERC 0 error / 0 warning</span></h2>
+  <div class="body">
+    <p class="note">一张 User 页（762 × 990.6 mm），按功能分 13 个框：电源输入、5V Buck、3V3 LDO、USB、MCU、QSPI Flash、传感器、4 路 DRV8316、电流采样、时钟、对外接口、调试。
+      下面直接内嵌 PDF（可滚轮缩放）：<a href="sch/board_35x35.pdf">sch/board_35x35.pdf</a>；矢量整页 <a href="sch/board_35x35.svg">sch/board_35x35.svg</a>。</p>
+    <object data="sch/board_35x35.pdf" type="application/pdf" style="width:100%;height:920px;border:1px solid #eceef1;border-radius:6px;background:#fff">
+      <p>浏览器不支持内嵌 PDF，请直接打开 <a href="sch/board_35x35.pdf">sch/board_35x35.pdf</a>。</p>
+    </object>
+  </div>
+</section>
+
+<section>
+  <h2>2. PCB 顶面<span class="tag warn">只做了预摆放，未布线</span></h2>
+  <div class="body">
+    <p class="note">F.Cu（红）+ F.SilkS（黄）+ 板框。MCU 居中，四颗 DRV 贴四条边中点、OUT 朝外；四角是 Ø4.5 安装孔禁布。</p>
+    <img src="pcb/top.svg" alt="PCB 顶面">
+  </div>
+</section>
+
+<section>
+  <h2>3. PCB 底面<span class="tag warn">只做了预摆放，未布线</span></h2>
+  <div class="body">
+    <p class="note">B.Cu + B.SilkS（已镜像，方便对着看）。IMU、25 MHz、Flash、Buck + 电感、双 LDO、TVS、470 µF 全在这里。</p>
+    <img src="pcb/bottom.svg" alt="PCB 底面">
+  </div>
+</section>
+
+<section>
+  <h2>4. 飞线图（布线前必连关系）<span class="tag warn">还没有走线</span></h2>
+  <div class="body">
+    <p class="note">每条线 = 同一网络必须连通的两个焊盘（最小生成树，不是实际走线路径）。
+      粗线是电源/地，细线是信号。当前 <b>0 条实际走线</b>：DRC 里 174 个未连接网络就是这张图要消掉的东西。</p>
+    <img src="pcb/ratsnest.svg" alt="飞线图">
+  </div>
+</section>
+
+<section>
+  <h2>5. USB Type-C 冲突</h2>
+  <div class="body">
+    <p class="note">全板穷举后没有任何一个合法位置，详见 <a href="usb_conflict.svg">usb_conflict.svg</a>。</p>
+    <img src="usb_conflict.svg" alt="USB 冲突">
+  </div>
+</section>
+
+<section>
+  <h2>文件索引</h2>
+  <div class="body">
+    <ul>
+      <li><code>hw_a_foc_mpc/board_35x35.kicad_sch</code> / <code>.kicad_pcb</code> / <code>.kicad_pro</code> — KiCad 工程</li>
+      <li><code>hw_a_foc_mpc/hw_a.kicad_sym</code> + <code>hw_a.pretty/</code> — 自建符号库与封装库</li>
+      <li><code>hw_a_foc_mpc/netlist_hw_a.csv</code>、<code>bom_hw_a.csv</code>、<code>pinout_h743.csv</code>、<code>board_pins.h</code></li>
+      <li><code>hw_a_foc_mpc/PLACEMENT.md</code> — 板框/叠层/预摆放规则与已知冲突</li>
+      <li><code>hw_a_foc_mpc/erc.rpt</code>、<code>drc.rpt</code> — 当前检查结果</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+</body>
+</html>
