@@ -27,8 +27,8 @@
 </head>
 <body>
 <header>
-  <h1>方案 A · 35×35 mm 四层主板</h1>
-  <div class="sub">STM32H743VIT6 + 4× DRV8316R（无感 FOC）· 143 元件 / 127 网络 · 生成物由 <code>hw_a_foc_mpc/scripts/</code> 直出</div>
+  <h1>方案 A · 35×46 mm 四层主板（35 方体 + 11 mm 顶部延长段）</h1>
+  <div class="sub">STM32H743VIT6 + 4× DRV8316R（无感 FOC）· 143 元件 / 127 网络 · 25.5 安装孔位不变 · 生成物由 <code>hw_a_foc_mpc/scripts/</code> 直出</div>
 </header>
 
 <main>
@@ -47,8 +47,8 @@
 <section>
   <h2>2. PCB 顶面<span class="tag warn">只做了预摆放，未布线</span></h2>
   <div class="body">
-    <p class="note">F.Cu（红）+ F.SilkS（黄）+ 板框。MCU 居中，四颗 DRV 贴四条边中点、OUT 朝外；四角是 Ø4.5 安装孔禁布。</p>
-    <img src="pcb/top.svg" alt="PCB 顶面">
+    <p class="note">F.Cu（红）+ F.SilkS（黄）+ 板框。MCU 居中，四颗 DRV 贴四条边中点、OUT 朝外；四角是 Ø4.5 安装孔禁布；顶部 11 mm 延长段上放 Type-C 座子。</p>
+    <img src="pcb/top_crop.svg" alt="PCB 顶面">
   </div>
 </section>
 
@@ -56,7 +56,7 @@
   <h2>3. PCB 底面<span class="tag warn">只做了预摆放，未布线</span></h2>
   <div class="body">
     <p class="note">B.Cu + B.SilkS（已镜像，方便对着看）。IMU、25 MHz、Flash、Buck + 电感、双 LDO、TVS、470 µF 全在这里。</p>
-    <img src="pcb/bottom.svg" alt="PCB 底面">
+    <img src="pcb/bottom_crop.svg" alt="PCB 底面">
   </div>
 </section>
 
@@ -70,10 +70,12 @@
 </section>
 
 <section>
-  <h2>5. USB Type-C 冲突</h2>
+  <h2>5. USB Type-C：顶部延长段<span class="tag">DRC 0 error</span></h2>
   <div class="body">
-    <p class="note">全板穷举后没有任何一个合法位置，详见 <a href="usb_conflict.svg">usb_conflict.svg</a>。</p>
-    <img src="usb_conflict.svg" alt="USB 冲突">
+    <p class="note">35×35 上放不下 16P 座子（全板扫描合法中心点 0 个，最大空白 7.90×7.90）。
+      最终把上边整条延长 11 mm，座子落在延长段中央、插口朝板外出线；25.5 安装孔位完全不动。
+      冲突推导过程见 <a href="usb_conflict.svg">usb_conflict.svg</a>。</p>
+    <img src="usb_conflict.svg" alt="USB 冲突推导">
   </div>
 </section>
 

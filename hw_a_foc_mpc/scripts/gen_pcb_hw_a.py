@@ -37,13 +37,18 @@ NETLIST = PROJ / "netlist_hw_a.csv"
 BOM = PROJ / "bom_hw_a.csv"
 
 # ---------------------------------------------------------------- 板参数
-BOARD = 35.0
+BOARD = 35.0                    # 板宽（X）
+BOARD_H = 46.0                  # 板高（Y）：35 方体 + 11 顶部延长段
 HALF = BOARD / 2.0
+Y_TOP = -HALF + BOARD_H         # 28.5，延长段顶边
 CX = CY = 150.0                 # 板心在图纸上的位置
 HOLE_XY = 12.75                 # 25.5 / 2
 HOLE_DRILL = 2.2
 KEEPOUT_R = 2.25                # Ø4.5 全层禁布
 CORNER_R = 2.0
+
+# Type-C 座子放在顶部延长段上，插口朝 +y 出板
+J2_AT = (0.0, 23.3)
 
 # 叠层：0.07 + 0.10 + 0.035 + 1.19 + 0.035 + 0.10 + 0.07 = 1.6 mm
 STACKUP = [
@@ -105,7 +110,7 @@ HOLE_GAP = 0.35     # 焊盘到 Ø4.5 禁布圆的额外余量（覆盖 courtyar
 
 def _valid(pads, crtyd, others, side):
     for _n, x0, y0, x1, y1, _t in pads:
-        if x0 < -HALF + EDGE or x1 > HALF - EDGE or y0 < -HALF + EDGE or y1 > HALF - EDGE:
+        if not inside_board(x0, y0, x1, y1, EDGE):
             return False
         for hx in (-HOLE_XY, HOLE_XY):
             for hy in (-HOLE_XY, HOLE_XY):
@@ -178,6 +183,9 @@ def solve(bom, pads_cache):
         if best is None:
             raise RuntimeError(f"{ref} 在 35x35 上找不到合法位置")
         commit(ref, best[0], best[1], rot, side)
+
+    # Type-C 座子放在顶部耳朵上（不走方形区的搜位，手动定）
+    commit("J2", J2_AT[0], J2_AT[1], 180, "F")
 
     return placement, sides, pads_by_ref
 
@@ -333,7 +341,7 @@ def check(pads_by_ref, sides, margin=0.20):
 
     for ref, pads in pads_by_ref.items():
         for num, x0, y0, x1, y1, _thru in pads:
-            if x0 < -HALF + edge or x1 > HALF - edge or y0 < -HALF + edge or y1 > HALF - edge:
+            if not inside_board(x0, y0, x1, y1, 0.25):
                 problems.append(
                     f"出板 {ref}.{num}: x[{x0:.2f},{x1:.2f}] y[{y0:.2f},{y1:.2f}]")
                 break
@@ -384,20 +392,27 @@ def smooth_rect():
 
 
 def outline_segments():
+    """板框：35 x BOARD_H 的圆角矩形（R2 四角）。"""
     a = HALF - CORNER_R
+    t = Y_TOP - CORNER_R
     r = CORNER_R
     k = r / math.sqrt(2.0)          # 45° 圆弧中点：圆心 + k（x/y 同号）
-    segs = [
-        ("line", (-a, HALF), None, (a, HALF)),
-        ("arc", (a, HALF), (a + k, a + k), (HALF, a)),
-        ("line", (HALF, a), None, (HALF, -a)),
+    return [
+        ("line", (-a, Y_TOP), None, (a, Y_TOP)),
+        ("arc", (a, Y_TOP), (a + k, t + k), (HALF, t)),
+        ("line", (HALF, t), None, (HALF, -a)),
         ("arc", (HALF, -a), (a + k, -a - k), (a, -HALF)),
         ("line", (a, -HALF), None, (-a, -HALF)),
         ("arc", (-a, -HALF), (-a - k, -a - k), (-HALF, -a)),
-        ("line", (-HALF, -a), None, (-HALF, a)),
-        ("arc", (-HALF, a), (-a - k, a + k), (-a, HALF)),
+        ("line", (-HALF, -a), None, (-HALF, t)),
+        ("arc", (-HALF, t), (-a - k, t + k), (-a, Y_TOP)),
     ]
-    return segs
+
+
+def inside_board(x0, y0, x1, y1, m=0.25):
+    """矩形是否落在板内（含顶部延长段）。"""
+    return (x0 >= -HALF + m and x1 <= HALF - m
+            and y0 >= -HALF + m and y1 <= Y_TOP - m)
 
 
 def newton_uuid(*parts):
@@ -654,7 +669,8 @@ def main():
     bom = load_bom()
 
     pads_cache, missing = {}, []
-    for ref in [a[0] for a in ANCHORS] + [a[0] for a in AUTO]:
+    refs = [a[0] for a in ANCHORS] + [a[0] for a in AUTO] + ["J2"]
+    for ref in refs:
         value, fp = bom[ref]
         path = resolve(fp)
         if not path.exists():

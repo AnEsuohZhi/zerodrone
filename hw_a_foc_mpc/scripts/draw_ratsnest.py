@@ -112,12 +112,16 @@ def main():
             nets.setdefault(p["net"], []).append(p)
 
     S = 9.0                       # px per mm
+    BH = 46.0                     # 板高：35 方体 + 11 延长段
     W = 35 * S + 80
-    H = 35 * S + 150
-    ox, oy = 40 + 17.5 * S, 40 + 17.5 * S
+    H = BH * S + 150
+    ox, oy = 40 + 17.5 * S, 40 + BH / 2 * S
+
+    YC = CY + (HALF - (BH - HALF)) / 2      # 板高中心在页面上的 y（121.5..167.5 -> 144.5）
 
     def m(x, y):
-        return ox + (x - CX) * S, oy - (y - CY) * S
+        # 入参是 board_35x35.kicad_pcb 的页面坐标（+y 向下），直接平移
+        return ox + (x - CX) * S, oy + (y - YC) * S
 
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" '
            f'width="{W * 2:.0f}" height="{H * 2:.0f}">',
@@ -126,8 +130,9 @@ def main():
            'markerHeight="3.5" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#1565c0"/></marker></defs>']
 
     # 板框（圆角矩形，35 x 35，R2）
-    x0, y0 = m(CX - HALF, CY + HALF)
-    x1, y1 = m(CX + HALF, CY - HALF)
+    Y_TOP = 28.5                       # 板高 46：35 方体 + 11 延长段
+    x0, y0 = m(CX - HALF, CY - Y_TOP)      # 顶边（页面 y 更小）
+    x1, y1 = m(CX + HALF, CY + HALF)       # 底边
     out.append(f'<rect x="{x0:.1f}" y="{y0:.1f}" width="{x1 - x0:.1f}" '
                f'height="{y1 - y0:.1f}" rx="{2.0 * S:.1f}" ry="{2.0 * S:.1f}" '
                f'fill="#fcfcfc" stroke="#111" stroke-width="1.8"/>')
