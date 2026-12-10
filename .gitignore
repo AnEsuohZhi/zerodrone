@@ -8,19 +8,16 @@ refs/
 
 # 仿真产物
 sim/out/
+archive/**/out/
 *.png
 *.csv
 *.json
-!bom/bom_a.csv
-!bom/bom_b.csv
-!bom/bom_b0.csv
 !shared/out/*.json
-!hw_b0/**/fabrication-toolkit-options.json
-!docs/b0/images/*.png
+!archive/**/fabrication-toolkit-options.json
+!archive/**/images/*.png
 
 # KiCad / 制板产物
-hw/build/
-hw_b0/**/build/
+build/
 *.kicad_prl
 *.kicad_pcb-bak
 *.bak
