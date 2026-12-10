@@ -7,22 +7,25 @@
 - [x] 核实 DRV8316 关键参数：3-PWM 模式下 `INLx` 仅作使能；CSA 增益 0.15/0.3/0.6/1.2 V/A，
   输出以 `VREF/2` 为中点（0.3 V/A 仅 ±5.5 A，6 A/轴须用 0.15 V/A）；三路均为**低边采样**
 
-## 待架构定稿（等用户给完整方案 A 架构）
+## 架构已定稿（2026-12-10）
 
-- [ ] 电源树：2S → 5 V（TPS54302）→ 3.3 V_DIG / 3.3 V_IMU（LP5907）
-- [ ] 四轴 PWM 分配：每轴 3 路，共 12 路；ADC 触发源只认 TIM1/2/3/4/6/8/15
-- [ ] 四轴电流采样：3× SOx/轴 → ADC1/2/3 同步注入组，中点触发；低占空比窗口约束
-- [ ] 母线电压采样：10k/3.3k 分压（8.4 V → 2.08 V）+ 100 nF
-- [ ] 保护：入口 TVS、母线欠压、`nFAULT`、`DRVOFF`、过流档位（16/24 A）
-- [ ] SPI 总线：4 颗 DRV8316 共用 SPI2 + 4 个独立 `nSCS`
+- [x] 电源树：3S 9.9–12.6 V → TPS54302 5 V → AP2112K 3V3_DIG / TPS7A2033 3V3_ANA
+- [x] 四轴 PWM：12 路，TIM1 (PA8/9/10)、TIM8 (PC6/7/8)、TIM3 (PA6/7/PB0)、TIM4 (PB6/7/8)
+- [x] 三路全采：ADC1/2/3 各 4 通道注入，TIM1_TRGO 谷底触发；VBUS 移 ADC1 常规组（PA5）
+- [x] 母线分压：10k/3.0k（12.6 V → 2.91 V）
+- [x] 保护：入口 SMBJ15CA、`nFAULT` 线与（PD0）、`DRV_EN`（PD1）、CSA 0.15 V/A
+- [x] SPI2 共用 + 4 个独立 CS（PE4/PE7/PE8/PE9）
+- [x] 引脚表与 `board_pins.h`：`hw_a_foc_mpc/pinout_h743.*`
 
 ## 待执行
 
-- [ ] 引脚分配表（按 STM32H743VIT6 LQFP-100 数据手册逐脚核对）
+- [ ] 核对 TIM8/TIM3/TIM4 的 ITR 从模式映射（RM0433）
+- [ ] KiCad 10 原理图（电源树 → MCU 最小系统 → IMU/Flash/接口 → 4×DRV8316）→ ERC
+- [ ] PCB 35×35 板框 + 25.5 孔位 + 4 层规则 + 四角预摆放 → DRC
+- [ ] `bom/bom_hw_a.csv`（含 LCSC 编号）
 - [ ] 更新 `shared/airframe_105mm.yaml`：删除 MT6701 避让/磁铁
 - [ ] 重写 `bom/parts_db.yaml` 的 `scheme_a_foc_mpc` 段
-- [ ] KiCad 10 原理图 → PCB 布局 → `kicad-cli pcb drc` → Gerber/STEP
-- [ ] 仿真：`sim/vehicle.py` 的无感磁链观测器内环（替换旧编码器内环）
+- [ ] 仿真：`sim/vehicle.py` 无感磁链观测器内环
 
 ## 沿用约束
 

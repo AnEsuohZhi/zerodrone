@@ -15,7 +15,9 @@
 #define BOARD_SYSCLK_HZ        480000000UL
 
 /* ---------------- 相电流采样 ---------------- */
-/* ADC1 注入组：4 轴 A 相；ADC2 注入组：4 轴 B 相；C 相由软件重构 */
+/* 三路全采：ADC1 注入 = 4 轴 A 相；ADC2 注入 = 4 轴 B 相；ADC3 注入 = 4 轴 C 相。
+ * 三路 ADC 均由 TIM1_TRGO（计数谷底）触发，注入序列各 4 个转换。
+ * 注意：SVM 某相钳位 100% 时该相下桥不导通，必须插入 min-pulse（见 pinout 2.1.1）。 */
 #define ADC_INJ_LEN                  4u
 
 #define M1_SOA_PORT             GPIOA
@@ -50,17 +52,31 @@
 #define M4_SOB_PIN              4u      /* PA4  ADC2_INP18 */
 #define M4_SOB_ADC_CH           ADC_CHANNEL_18
 
-/* ---------------- 母线 / 温度 ---------------- */
-#define ADC_VBUS_PORT           GPIOC
-#define ADC_VBUS_PIN            0u      /* PC0  ADC3_INP10 */
-#define ADC_VBUS_ADC_CH         ADC_CHANNEL_10
+/* ADC3 只有 4 个模拟脚，全部给 SOC：PC0/PC1/PC2_C/PC3_C */
+#define M1_SOC_PORT             GPIOC
+#define M1_SOC_PIN              1u      /* PC1  ADC3_INP11 */
+#define M1_SOC_ADC_CH           ADC_CHANNEL_11
+
+#define M2_SOC_PORT             GPIOC
+#define M2_SOC_PIN              2u      /* PC2_C ADC3_INP0 */
+#define M2_SOC_ADC_CH           ADC_CHANNEL_0
+
+#define M3_SOC_PORT             GPIOC
+#define M3_SOC_PIN              3u      /* PC3_C ADC3_INP1 */
+#define M3_SOC_ADC_CH           ADC_CHANNEL_1
+
+#define M4_SOC_PORT             GPIOC
+#define M4_SOC_PIN              0u      /* PC0  ADC3_INP10 */
+#define M4_SOC_ADC_CH           ADC_CHANNEL_10
+
+/* ---------------- 母线电压 ---------------- */
+/* ADC3 已被 SOC 占满，VBUS 走 ADC1 常规组 + DMA */
+#define ADC_VBUS_PORT           GPIOA
+#define ADC_VBUS_PIN            5u      /* PA5  ADC1_INP19 */
+#define ADC_VBUS_ADC_CH         ADC_CHANNEL_19
 #define VBUS_DIV_R_TOP_OHM      10000u
 #define VBUS_DIV_R_BOT_OHM      3000u
 #define VBUS_FULL_SCALE_V       12.6f
-
-#define ADC_NTC_PORT            GPIOC
-#define ADC_NTC_PIN             1u      /* PC1  ADC3_INP11 */
-#define ADC_NTC_ADC_CH          ADC_CHANNEL_11
 
 /* ---------------- PWM（3-PWM 模式，中心对齐，20 kHz） ---------------- */
 #define FOC_PWM_HZ              20000u
