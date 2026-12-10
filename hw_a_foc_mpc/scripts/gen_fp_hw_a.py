@@ -256,9 +256,27 @@ def mounting_hole():
                      ref_at=(0, -3.0), val_at=(0, 3.0))
 
 
+
+def motor_pads_smd():
+    """电机相线焊盘：3 个 1.1 x 1.0 贴片盘，1.6 间距，正对 DRV 的 OUT 排。
+
+    贴板边放置（0.11 mm 边距），相线从 DRV 的 OUT 焊盘 0.7 mm 直连过来，
+    不再需要沿 1.32 mm 的边条并排走三根线。
+    """
+    PITCH, PW, PH = 1.6, 1.1, 1.0
+    body = [fp_rect(-PITCH - PW / 2, -PH / 2, PITCH + PW / 2, PH / 2, "F.Fab", 0.08),
+            fp_circle(-PITCH - PW / 2 + 0.12, -PH / 2 + 0.12, 0.1, "F.Fab", 0.06, True)]
+    for i, x in enumerate((-PITCH, 0.0, PITCH)):
+        body.append(pad(str(i + 1), "roundrect", x, 0, PW, PH,
+                        extra="\t\t(roundrect_rratio 0.2)\n"))
+    return footprint("Pad_Motor_3x1.6mm",
+                     "3x motor phase SMD pads, 1.6mm pitch, 1.1x1.0mm, flush to board edge",
+                     "motor pad phase smd", "".join(body),
+                     ref_at=(0, -1.6), val_at=(0, 1.6))
+
 def main():
     OUT.mkdir(exist_ok=True)
-    items = [drv8316r(), icm42688(), motor_pads(), power_pads(), net_tie(),
+    items = [drv8316r(), icm42688(), motor_pads(), motor_pads_smd(), power_pads(), net_tie(),
              mounting_hole(), pad_row(4), pad_row(5)]
     for text in items:
         name = text.split('"')[1]

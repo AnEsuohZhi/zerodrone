@@ -69,6 +69,18 @@ NET_RE = re.compile(r'\(net (\d+) "([^"]*)"\)')
 
 
 def parse_pads(text):
+    """优先读 pcbnew 导出的 pads.json（绝对坐标，唯一真值）。"""
+    import json
+    pj = PCB.parent / "pads.json"
+    if pj.exists():
+        data = json.loads(pj.read_text(encoding="utf-8"))
+        for p in data:
+            p["ang"] = 0.0            # 已按轴对齐矩形处理（见下）
+        return data
+    return _parse_pads_text(text)
+
+
+def _parse_pads_text(text):
     pads = []
     for fm in re.finditer(r'\(footprint "([^"]+)"\s*\(layer "(F|B)\.Cu"\)\s*'
                           r'\(uuid "[^"]*"\)\s*\(at ([-0-9.]+) ([-0-9.]+)(?: ([-0-9.]+))?\)', text):
@@ -277,18 +289,20 @@ def main():
     # 所有焊盘先占位
     for p in pads:
         net = p["net"] or None
-        hw, hh = p["w"] / 2, p["h"] / 2
-        r = math.radians(p["ang"])
-        c, s = abs(math.cos(r)), abs(math.sin(r))
-        ex, ey = hw * c + hh * s, hw * s + hh * c
-        halo = HALO
-        lyr = (0, 1) if p["thru"] else ((0,) if p["side"] == "F" else (1,))
-        if net is None:
-            grid.mark_rect(p["x"] - ex, p["y"] - ey, p["x"] + ex, p["y"] + ey, "", HALO,
-                           layers=lyr, hard=True)
+        if "x0" in p:                      # pcbnew 导出的包围盒
+            x0, y0, x1, y1 = p["x0"], p["y0"], p["x1"], p["y1"]
+            lyr = (0, 1) if p["thru"] else ((0,) if p["layer"] == "F.Cu" else (1,))
         else:
-            grid.mark_rect(p["x"] - ex, p["y"] - ey, p["x"] + ex, p["y"] + ey, net, halo,
-                           layers=lyr)
+            hw, hh = p["w"] / 2, p["h"] / 2
+            r = math.radians(p["ang"])
+            c, s = abs(math.cos(r)), abs(math.sin(r))
+            ex, ey = hw * c + hh * s, hw * s + hh * c
+            x0, y0, x1, y1 = p["x"] - ex, p["y"] - ey, p["x"] + ex, p["y"] + ey
+            lyr = (0, 1) if p["thru"] else ((0,) if p["side"] == "F" else (1,))
+        if net is None:
+            grid.mark_rect(x0, y0, x1, y1, "", HALO, layers=lyr, hard=True)
+        else:
+            grid.mark_rect(x0, y0, x1, y1, net, HALO, layers=lyr)
 
     print(f"焊盘 {len(pads)}，有网焊盘 {sum(1 for p in pads if p['net'])}，网络 {len(nets)}")
     only = None
@@ -296,7 +310,10 @@ def main():
         only = set(sys.argv[sys.argv.index("--only") + 1].split(","))
     sig = sorted([n for n in nets if n not in MOTOR | POWER_NETS | PLANE_NETS],
                  key=lambda n: len(nets[n]))
-    order = ([n for n in nets if n in MOTOR] +
+    # 每颗 DRV 先走最外侧的 C 相，再 B、A：C 相路径最长、最容易先被堵死
+    motor_order = [f"M{m}_{ph}" for m in range(1, 5) for ph in "CBA"
+                   if f"M{m}_{ph}" in nets]
+    order = (motor_order +
              [n for n in nets if n in POWER_NETS] + sig)
     if only is not None:
         order = [n for n in order if n in only]

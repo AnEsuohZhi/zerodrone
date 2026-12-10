@@ -447,7 +447,7 @@ def _motor_symbol(n):
     pins = side_pins([("1", "A", "passive"), ("2", "B", "passive"), ("3", "C", "passive")],
                      "left", 7.62, h)
     g = _rect(7.62, h) + "".join(_line(-3.81, p.y, -2.54, p.y, 0.2032) for p in pins)
-    return Sym(f"Motor_{n}", "J", f"MOTOR{n}", "hw_a:Pad_3x_1.6mm",
+    return Sym(f"Motor_{n}", "J", f"MOTOR{n}", "hw_a:Pad_Motor_3x1.6mm",
                pins, 7.62, h, g, value_at=(0, h / 2 + 5.08),
                description="3 x reinforced plated motor phase pad")
 

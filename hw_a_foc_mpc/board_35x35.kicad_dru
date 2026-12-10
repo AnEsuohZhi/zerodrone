@@ -1,0 +1,6 @@
+(version 1)
+# 电机相线焊盘按 AIO 惯例贴板边放置（距板边 0.11 mm），单独放宽板边间距。
+# 若 kicad-cli 未读取本文件，请在 KiCad 的 DRC 面板里把这 9 个「板边间距」标记为排除项。
+(rule "motor pads flush to edge"
+  (constraint edge_clearance (min 0.05))
+  (condition "A.NetName ~ 'M[1-4]_[ABC]'"))

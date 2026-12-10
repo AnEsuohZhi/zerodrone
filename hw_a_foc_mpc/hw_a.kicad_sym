@@ -704,7 +704,7 @@
 		(duplicate_pin_numbers_are_jumpers no)
 		(property "Reference" "J" (at 0 8.89 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Value" "MOTOR1" (at 0 10.16 0) (show_name no) (do_not_autoplace no)  (effects (font (size 1.27 1.27))))
-		(property "Footprint" "hw_a:Pad_3x_1.6mm" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "hw_a:Pad_Motor_3x1.6mm" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Description" "3 x reinforced plated motor phase pad" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 		(symbol "Motor_1_0_1"
@@ -727,7 +727,7 @@
 		(duplicate_pin_numbers_are_jumpers no)
 		(property "Reference" "J" (at 0 8.89 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Value" "MOTOR2" (at 0 10.16 0) (show_name no) (do_not_autoplace no)  (effects (font (size 1.27 1.27))))
-		(property "Footprint" "hw_a:Pad_3x_1.6mm" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "hw_a:Pad_Motor_3x1.6mm" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Description" "3 x reinforced plated motor phase pad" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 		(symbol "Motor_2_0_1"
@@ -750,7 +750,7 @@
 		(duplicate_pin_numbers_are_jumpers no)
 		(property "Reference" "J" (at 0 8.89 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Value" "MOTOR3" (at 0 10.16 0) (show_name no) (do_not_autoplace no)  (effects (font (size 1.27 1.27))))
-		(property "Footprint" "hw_a:Pad_3x_1.6mm" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "hw_a:Pad_Motor_3x1.6mm" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Description" "3 x reinforced plated motor phase pad" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 		(symbol "Motor_3_0_1"
@@ -773,7 +773,7 @@
 		(duplicate_pin_numbers_are_jumpers no)
 		(property "Reference" "J" (at 0 8.89 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Value" "MOTOR4" (at 0 10.16 0) (show_name no) (do_not_autoplace no)  (effects (font (size 1.27 1.27))))
-		(property "Footprint" "hw_a:Pad_3x_1.6mm" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "hw_a:Pad_Motor_3x1.6mm" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Description" "3 x reinforced plated motor phase pad" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 		(symbol "Motor_4_0_1"

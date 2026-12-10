@@ -84,10 +84,10 @@ J2,USB_C_16P,,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,1,04 USB Type-C,
 J3,ELRS,,hw_a:Pad_Row_4x1.6mm,1,07 外部接口,ELRS 2.4G：5V/GND/TX/RX,待核对
 J4,SWD,,hw_a:Pad_Row_5x1.6mm,1,07 外部接口,调试/烧录焊盘,待核对
 J5,UART3,,hw_a:Pad_Row_4x1.6mm,1,07 外部接口,调试串口,待核对
-J6,MOTOR1,,hw_a:Pad_3x_1.6mm,1,07 外部接口,机臂三相焊盘,待核对
-J7,MOTOR2,,hw_a:Pad_3x_1.6mm,1,07 外部接口,机臂三相焊盘,待核对
-J8,MOTOR3,,hw_a:Pad_3x_1.6mm,1,07 外部接口,机臂三相焊盘,待核对
-J9,MOTOR4,,hw_a:Pad_3x_1.6mm,1,07 外部接口,机臂三相焊盘,待核对
+J6,MOTOR1,,hw_a:Pad_Motor_3x1.6mm,1,07 外部接口,机臂三相焊盘,待核对
+J7,MOTOR2,,hw_a:Pad_Motor_3x1.6mm,1,07 外部接口,机臂三相焊盘,待核对
+J8,MOTOR3,,hw_a:Pad_Motor_3x1.6mm,1,07 外部接口,机臂三相焊盘,待核对
+J9,MOTOR4,,hw_a:Pad_Motor_3x1.6mm,1,07 外部接口,机臂三相焊盘,待核对
 L1,10uH/3A,XAL6060-103,Inductor_SMD:L_6.3x6.3_H3,1,02 3S->5V Buck,,待核对
 NT1,AGND-PGND,,hw_a:NetTie_2,1,09 公共偏置 / 地汇合,全板唯一 AGND/PGND 汇合点,待核对
 R1,73.2k 1%,,Resistor_SMD:R_0402_1005Metric,1,02 3S->5V Buck,,待核对
