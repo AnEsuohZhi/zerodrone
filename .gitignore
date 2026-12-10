@@ -19,6 +19,10 @@ archive/**/out/
 !hw_a_foc_mpc/*.csv
 !bom/*.csv
 
+# 制板文件（Gerber/钻孔/坐标）随项目入库，便于评审与拼版
+!hw_a_foc_mpc/fabrication/*
+!hw_a_foc_mpc/fabrication/**
+
 # KiCad / 制板产物
 build/
 *.kicad_prl
