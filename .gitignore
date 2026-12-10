@@ -15,6 +15,9 @@ archive/**/out/
 !shared/out/*.json
 !archive/**/fabrication-toolkit-options.json
 !archive/**/images/*.png
+# 方案 A 的网表/BOM/引脚表是设计产物，需要入库
+!hw_a_foc_mpc/*.csv
+!bom/*.csv
 
 # KiCad / 制板产物
 build/

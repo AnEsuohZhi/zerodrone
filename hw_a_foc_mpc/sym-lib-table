@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "hw_a")(type "KiCad")(uri "${KIPRJMOD}/hw_a.kicad_sym")(options "")(descr "hw_a 35x35 无感 FOC AIO 自建符号库"))
+)

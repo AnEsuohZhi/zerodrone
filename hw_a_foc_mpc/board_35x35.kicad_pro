@@ -1,0 +1,36 @@
+{
+  "board": {
+    "design_settings": {
+      "defaults": {
+        "board_outline_line_width": 0.1,
+        "copper_line_width": 0.2,
+        "silk_line_width": 0.12
+      }
+    }
+  },
+  "meta": {
+    "filename": "board_35x35.kicad_pro",
+    "version": 1
+  },
+  "libraries": {
+    "pinned_footprint_libs": [],
+    "pinned_symbol_libs": [],
+    "trusted_libraries": []
+  },
+  "schematic": {
+    "annotate_start_num": 0,
+    "drawing": {
+      "default_line_thickness": 6.0,
+      "default_text_size": 50.0
+    },
+    "legacy_lib_dir": "",
+    "legacy_lib_list": []
+  },
+  "sheets": [
+    [
+      "4504600a-9d27-58b3-b0b6-10fc88deffc4",
+      "Root"
+    ]
+  ],
+  "text_variables": {}
+}

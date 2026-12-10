@@ -34,22 +34,22 @@ airframe:
     motors_g: 14.0
     props_g: 4.0
   variants:
-    A:
-      encoder_keepout_diameter_mm: 5.0   # MT6701 局部避让，仅 B.Cu
-      encoder_keepout_layers: 1
-      encoder_mpn: MT6701QT-STD
+    A:                     # 无感 FOC：无编码器、无 BEMF 分压，只采母线电压 + 三相电流
+      encoder_keepout_diameter_mm: 0.0
+      encoder_keepout_layers: 0
+      encoder_mpn: null
     B:
       encoder_keepout_diameter_mm: 0.0
       encoder_keepout_layers: 0
 
 battery:
   chemistry: LiPo
-  cells: 2
-  capacity_mah: 350-450
-  voltage_nominal_v: 7.4
-  voltage_max_v: 8.4
+  cells: 3
+  capacity_mah: 450-650
+  voltage_nominal_v: 11.1
+  voltage_max_v: 12.6
   connector: XT30
-  mass_g: 22-26
+  mass_g: 40-55
 
 limits:
   tilt_max_deg: 35.0
