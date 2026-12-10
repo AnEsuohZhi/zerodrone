@@ -22,6 +22,7 @@
 from __future__ import annotations
 
 import csv
+import json
 import math
 import re
 import sys
@@ -184,8 +185,14 @@ def solve(bom, pads_cache):
             raise RuntimeError(f"{ref} 在 35x35 上找不到合法位置")
         commit(ref, best[0], best[1], rot, side)
 
-    # Type-C 座子放在顶部耳朵上（不走方形区的搜位，手动定）
+    # Type-C 座子放在顶部延长段上（不走方形区的搜位，手动定）
     commit("J2", J2_AT[0], J2_AT[1], 180, "F")
+
+    # 114 个无源器件：位置由 place_passives.py 算好（纯几何 + 网表），这里直接落板
+    pj = PROJ / "passives.json"
+    if pj.exists():
+        for ref, x, y, rot, side in json.loads(pj.read_text(encoding="utf-8")):
+            commit(ref, x, y, rot, side)
 
     return placement, sides, pads_by_ref
 
@@ -735,6 +742,9 @@ def main():
 
     pads_cache, missing = {}, []
     refs = [a[0] for a in ANCHORS] + [a[0] for a in AUTO] + ["J2"]
+    pj = PROJ / "passives.json"
+    if pj.exists():
+        refs += [r[0] for r in json.loads(pj.read_text(encoding="utf-8"))]
     for ref in refs:
         value, fp = bom[ref]
         path = resolve(fp)

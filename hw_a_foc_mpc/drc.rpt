@@ -1,5 +1,5 @@
 ** Drc report for board_35x35.kicad_pcb **
-** Created on 2026-12-11T01:20:31 **
+** Created on 2026-12-11T02:03:43 **
 ** Report includes: Errors, Warnings, Exclusions **
 
 ** Found 18 DRC violations **
@@ -674,7 +674,7 @@
     @(140.8200 mm, 148.2500 mm): Pad 20 [M4_C] of U10 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(147.5500 mm, 130.7450 mm): Pad B4 [VBUS_5V] of J2 on F.Cu
+    @(147.5500 mm, 130.7450 mm): Pad A9 [VBUS_5V] of J2 on F.Cu
     @(152.4500 mm, 130.7450 mm): Pad A4 [VBUS_5V] of J2 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
