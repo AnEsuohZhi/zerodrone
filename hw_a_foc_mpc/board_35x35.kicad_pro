@@ -12,6 +12,9 @@
         "silk_overlap": "warning",
         "copper_edge_clearance": "warning",
         "lib_footprint_mismatch": "warning"
+      },
+      "rules": {
+        "min_track_width": 0.1
       }
     }
   },

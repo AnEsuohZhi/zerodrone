@@ -44,3 +44,8 @@ Thumbs.db
 # 制板文件（Gerber/钻孔/坐标/zip）随项目入库（必须放最后，否则被上面的 *.zip/*.drl 覆盖）
 !hw_a_foc_mpc/fabrication/*
 !hw_a_foc_mpc/fabrication/**
+
+# 本地工具（freerouting 原生二进制等，~22MB）
+.tools/
+*.dsn
+*.ses

@@ -1,0 +1,6 @@
+ses=True size=88886
+tracks before=1062
+ImportSpecctraSES(board, path) -> True
+tracks after=1062
+zone fill ok
+saved
