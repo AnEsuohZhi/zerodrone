@@ -27,7 +27,7 @@ HALF = 17.5
 Y_TOP = 28.5
 HOLE = 12.75
 KEEPOUT = 2.25
-GAP = 0.60
+GAP = 0.85
 
 PAD_RE = re.compile(
     r'\(pad "([^"]*)" (?:smd|thru_hole|np_thru_hole) \w+\s*\n\s*'
@@ -87,23 +87,28 @@ def overlap(a, b, gap=GAP):
 
 
 def main():
-    pads = json.loads((PROJ / "pads.json").read_text(encoding="utf-8"))
-    # 上一次算出来的无源器件位置要先排除，否则会把它们当成已有器件、越摆越挤
+    # 上一次算出的无源器件位置要先排除，否则会把它们当成已有器件（越摆越挤）
     pj_old = PROJ / "passives.json"
     skip_refs = set()
     if pj_old.exists():
         skip_refs = {r[0] for r in json.loads(pj_old.read_text(encoding="utf-8"))}
 
+    occ_path = PROJ / "occupancy.json"
+    rows = json.loads(occ_path.read_text(encoding="utf-8"))
+
     net_pads, occupied, placed = {}, [], set()
-    for p in pads:
-        if p["ref"] in skip_refs:
+    for r in rows:
+        if r["ref"] in skip_refs:
             continue
-        placed.add(p["ref"])
-        bx, by = p["x"] - CX, CY - p["y"]
-        if p["net"]:
-            net_pads.setdefault(p["net"], []).append((bx, by))
-        lay = "TH" if p["thru"] else ("F" if p["layer"] == "F.Cu" else "B")
-        occupied.append((p["x0"] - CX, CY - p["y1"], p["x1"] - CX, CY - p["y0"], lay))
+        if r["ref"]:
+            placed.add(r["ref"])
+        # 页面坐标 -> 板内坐标（+y 上）
+        bx0, by0 = r["x0"] - CX, CY - r["y1"]
+        bx1, by1 = r["x1"] - CX, CY - r["y0"]
+        occupied.append((bx0, by0, bx1, by1, set(r["layers"])))
+        if r["kind"] == "pad" and r["net"]:
+            net_pads.setdefault(r["net"], []).append(
+                ((bx0 + bx1) / 2, (by0 + by1) / 2))
 
     pin_net = {}
     with (PROJ / "netlist_hw_a.csv").open(encoding="utf-8") as f:
@@ -176,17 +181,17 @@ def main():
                                 if not inside_panel(x0, y0, x1, y1):
                                     good = False
                                     break
-                                for ox0, oy0, ox1, oy1, lay in occupied:
-                                    if lay == "TH" or lay == side:
-                                        if overlap((x0, y0, x1, y1), (ox0, oy0, ox1, oy1)):
-                                            good = False
-                                            break
+                                for ox0, oy0, ox1, oy1, lays in occupied:
+                                    if side in lays and overlap((x0, y0, x1, y1),
+                                                                (ox0, oy0, ox1, oy1)):
+                                        good = False
+                                        break
                                 if not good:
                                     break
                             if good:
                                 result.append([ref, round(x, 2), round(y, 2), round(rot, 1), side])
                                 for _, x0, y0, x1, y1 in rects:
-                                    occupied.append((x0, y0, x1, y1, side))
+                                    occupied.append((x0, y0, x1, y1, {side}))
                                 for pin, net in pins:
                                     net_pads.setdefault(net, []).append((x, y))
                                 done = True

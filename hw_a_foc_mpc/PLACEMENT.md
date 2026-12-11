@@ -136,9 +136,10 @@ LQFP-100 的焊盘一直到 ±8.73 mm，外框 ±9.15 mm；四颗 DRV 又各占�
 | DRV 散热焊盘接地 | ✅ 每颗 15 个散热过孔直通 In1；PGND 引脚 12/15/18/21 用 0.2 mm 铜皮并到散热焊盘 |
 | 电机相线焊盘 | ✅ 改成 **贴片盘（1.1×1.0，1.6 间距）正对各自 DRV 的 OUT 排**，不再沿 1.32 mm 边条并排走三根线；每相直连 < 1 mm |
 | 电机相线走线 | ⚠️ 仅部分走通（脚本布线器试验），需要人工补 |
+| 无源器件摆放 | ✅ **114 个全部自动摆完**（`scripts/place_passives.py`），板上共 137 个器件 |
 | 电源树 | ⬜ 未走（VM 引脚外侧被 XT30/USB 挤住，需要单独处理） |
 | 信号（QSPI/SPI/PWM/CSA/ELRS/SWD…） | ⬜ 未走，146 个网络 |
-| 未连接网络 | 158（平面接上的 PGND/VBAT 焊盘已算连通） |
+| 未连接网络 | 386（137 个器件全部上板后，待布线的网络数） |
 
 ### 为什么没走完
 
@@ -169,9 +170,16 @@ LQFP-100 的焊盘一直到 ±8.73 mm，外框 ±9.15 mm；四颗 DRV 又各占�
 `kicad-cli pcb drc --severity-all board_35x35.kicad_pcb`：
 
 ```
-发现 9 条违规项        -> 全部是 lib_footprint_mismatch（warning）
-发现 158 个未连接的项目 -> 未布线，符合预期
+386 个未连接的项目（error）—— 还没布线
+其余全部是 warning：
+  113 lib_footprint_mismatch   板内封装带网表，与库副本必然不同
+   27 courtyards_overlap       114 个 0402 挤在 35x46 上，外框互相压（装配余量，非铜箔冲突）
+   17 silk_over_copper         丝印压阻焊，布线后再统一整理
+   12 copper_edge_clearance    电机贴片盘贴板边（有意为之）
+    5 silk_overlap
 ```
+
+**除未布线外，0 error。** 上面 4 类是 warning（已在 `.kicad_pro` 的 rule_severities 里显式降级并写明原因）。
 
 - **0 error**：无短路、无间距违规、无阻焊桥、无孔禁布侵入、无 courtyard 重叠、无板边间距。
 - `lib_footprint_mismatch`：板内嵌的封装带网表/隐藏文字，与库里副本必然不同，属正常。

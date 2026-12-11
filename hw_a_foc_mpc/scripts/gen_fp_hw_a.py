@@ -233,13 +233,23 @@ def pad_row(n):
 
 
 def net_tie():
-    body = [fp_line(-0.5, 0, 0.5, 0, "F.Cu", 0.5),
-            fp_rect(-0.9, -0.6, 0.9, 0.6, "F.SilkS", 0.1),
-            pad("1", "rect", -0.5, 0, 0.8, 1.0),
-            pad("2", "rect", 0.5, 0, 0.8, 1.0)]
-    return footprint("NetTie_2",
+    # 铜条用 fp_poly（和 KiCad 官方 NetTie 一致），并声明 net_tie_pad_groups，
+    # 否则 DRC 会把这条铜当成「两个网络的短路」。
+    body = [
+        '\t(fp_poly\n\t\t(pts\n\t\t\t(xy -1.0 -0.35) (xy 1.0 -0.35) (xy 1.0 0.35) (xy -1.0 0.35)\n\t\t)\n'
+        '\t\t(stroke\n\t\t\t(width 0)\n\t\t\t(type solid)\n\t\t)\n'
+        '\t\t(fill yes)\n\t\t(layer "F.Cu")\n\t)\n',
+        fp_rect(-1.2, -0.6, 1.2, 0.6, "F.SilkS", 0.1),
+        pad("1", "rect", -0.6, 0, 0.8, 1.0),
+        pad("2", "rect", 0.6, 0, 0.8, 1.0),
+    ]
+    text = footprint("NetTie_2",
                      "AGND/PGND single-point net tie", "net tie agnd pgnd",
                      "".join(body), ref_at=(0, -1.4), val_at=(0, 1.4))
+    text = text.replace("\t(duplicate_pad_numbers_are_jumpers no)\n",
+                        '\t(net_tie_pad_groups "1, 2")\n'
+                        "\t(duplicate_pad_numbers_are_jumpers no)\n")
+    return text
 
 
 def mounting_hole():
