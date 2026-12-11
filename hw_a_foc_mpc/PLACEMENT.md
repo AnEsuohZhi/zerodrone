@@ -156,6 +156,34 @@ LQFP-100 的焊盘一直到 ±8.73 mm，外框 ±9.15 mm；四颗 DRV 又各占�
 > 里给了分层规划、14 类网络的走线顺序、逐网络清单、MCU 扇出提示，
 > 以及**还没摆放的 114 个器件清单**（这些器件不放，很多网络只有一端，走不了）。
 
+## 7.5 自动布线管线（Freerouting）
+
+KiCad 10 没有内置布线器；官方路径是 Specctra DSN/SES 往返。已封装成一条命令：
+
+```powershell
+# 用 KiCad 自带的 python（有 pcbnew），不需要 GUI
+& "C:\Users\AnEsuoh\AppData\Local\Programs\KiCad\10.0\bin\python.exe" `
+  scripts\autoroute.py --passes 20
+```
+
+内部四步：
+
+| 步骤 | 做的事 | 工具 |
+|---|---|---|
+| 1 | 导出 `autoroute.dsn` | `pcbnew.ExportSpecctraDSN` |
+| 2 | 自动布线 | `freerouting-cli.exe -de x.dsn -do x.ses --router.autorouter.max_passes=N --gui.enabled=false` |
+| 3 | 导回 + 重新铺铜 | `pcbnew.ImportSpecctraSES` + `ZONE_FILLER` |
+| 4 | DRC 统计 | `kicad-cli pcb drc` |
+
+**Freerouting 位置**：`.tools/freerouting/freerouting-cli.exe`（v2.6.0 原生 CLI，22 MB，无需 Java）。
+环境变量 `FREEROUTING` 可覆盖路径。
+
+注意事项：
+
+- v2.6.0 会读 `.kicad_dru`（间距/爬电/板边），但**不认** `rule_severities` 里的降级设置；
+- SES 导入会**重建全部走线**，所以已手布的关键网络要么在 DSN 里保留（会自动保留），要么导入后重画；
+- 跑完必须重新 `fill_zones.py`（zone 填充数据会被 SES 导入清掉）。
+
 ### 三条可选路线
 
 | 路线 | 做法 | 工作量 |
